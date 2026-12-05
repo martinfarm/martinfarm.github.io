@@ -226,7 +226,6 @@ const configured=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('PASTE
 async function init(){
   if(!configured){setStatus('☁️ Local only – cloud not set up','warn');return}
   try{await window.appReady}catch(e){return}
-  $('authOverlay').classList.add('open');
   setStatus('☁️ Connecting…','warn');
   const app=initializeApp(firebaseConfig);
   const auth=getAuth(app);
@@ -263,7 +262,7 @@ async function init(){
     localStorage.setItem('mf_uid',uid);
     col=collection(fs,'users',uid,'records');
     let first=true;
-    unsub=onSnapshot(col,async snap=>{
+    unsub=onSnapshot(col,{includeMetadataChanges:true},async snap=>{
       for(const ch of snap.docChanges()){if(ch.type==='removed')await idbDelete(ch.doc.id);else await idbPut(ch.doc.data())}
       if(first){first=false;await migrateLocal(snap)}
       await render();
