@@ -40,9 +40,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 .legend span{display:inline-block;margin-right:14px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
 @media(max-width:600px){header{padding:15px}main{padding:0 12px;margin:16px auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:21px}}
+#authOverlay{display:none;position:fixed;inset:0;background:var(--green);z-index:30;align-items:center;justify-content:center;padding:16px}#authOverlay.open{display:flex}.authbox{background:#fff;border-radius:14px;padding:24px;width:min(380px,100%)}.authbox h2{margin:0 0 6px}
 </style></head>
 <body>
-<header><div><h1>🐄 Martin Farm V1.2</h1><p>Simple farm records · Kenya · KES</p></div><div class="actions"><button class="secondary" id="exportBtn">Download backup</button><button class="secondary" id="importBtn">Restore backup</button><input id="importFile" type="file" accept="application/json" hidden></div></header>
+<header><div><h1>🐄 Martin Farm V1.2</h1><p>Simple farm records · Kenya · KES</p></div><div class="actions"><span id="syncStatus" class="tag">☁️ Local only</span><button class="secondary" id="exportBtn">Download backup</button><button class="secondary" id="importBtn">Restore backup</button><input id="importFile" type="file" accept="application/json" hidden><button class="secondary" id="signOutBtn" style="display:none">Sign out</button></div></header>
 <nav id="nav">
 <button class="active" data-page="dashboard">Dashboard</button><button data-page="animals">Animals</button><button data-page="milk">Milk</button><button data-page="health">Health & treatment</button><button data-page="breeding">Breeding</button><button data-page="expenses">Expenses</button><button data-page="sales">Sales</button><button data-page="reports">Reports</button>
 </nav>
@@ -61,15 +62,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <section class="page" id="expenses"><div class="toolbar"><h2>Farm expenses</h2><button onclick="openForm('expense')">+ Add expense</button></div><div class="cards" id="expenseMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Animal</th><th>Amount (KES)</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
 <section class="page" id="sales"><div class="toolbar"><h2>Animal sales</h2><button onclick="openForm('sale')">+ Record sale</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Buyer</th><th>Price (KES)</th><th>Payment status</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
 <section class="page" id="reports"><h2>Farm reports</h2><div class="cards" id="reportMetrics"></div><div class="panel"><h3>About your records</h3><p class="muted">These totals are calculated from the records you enter. They are not estimates of animal market value or accounting profit.</p><button onclick="exportCSV()">Export records to CSV</button></div></section>
-</main><footer>Records are stored in this browser on this device. Download a backup regularly.</footer>
+</main><footer>Records sync to your Martin Farm cloud account and are also kept on this device. Download a backup now and then for an extra copy.</footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h3 id="formTitle" style="margin:0">Add record</h3><button class="secondary" onclick="closeModal()">Close</button></div><form id="recordForm"><div id="formFields"></div><div class="actions"><button type="submit" id="saveBtn">Save record</button><button type="button" class="secondary" onclick="closeModal()">Cancel</button></div></form><div id="viewBox" style="display:none"></div></div></div>
+<div id="authOverlay"><div class="authbox"><h2>🐄 Martin Farm</h2><p class="muted" style="margin-top:0">Sign in to sync your farm records across your devices.</p><form id="authForm"><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="authPass" type="password" required minlength="6" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="secondary" id="signUpBtn">Create account</button></div></form><p style="margin:12px 0 0"><button type="button" class="small secondary" id="resetBtn">Forgot password?</button></p><p id="authMsg" style="color:var(--red);font-size:13px;min-height:18px"></p></div></div>
 <script>
 const DB_NAME='SahiwalFarmManager', STORE='records'; // DB name kept so existing data carries over
 let db, currentType='', editing=null;
 function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'key'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
 function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-function save(obj){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(obj);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
-function remove(key){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+function idbPut(obj){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(obj);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+function idbClear(){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+const idbAll=()=>all();
+window.cloud={set(){},del(){}};
+async function save(obj){await idbPut(obj);window.cloud.set(obj)}
+function idbDelete(key){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+async function remove(key){await idbDelete(key);window.cloud.del(key)}
 const fmt=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
@@ -191,7 +198,87 @@ document.getElementById('nav').addEventListener('click',e=>{let b=e.target.close
 document.getElementById('animalSearch').addEventListener('input',render);document.getElementById('animalFilter').addEventListener('change',render);document.getElementById('treeAnimal').addEventListener('change',render);
 document.getElementById('exportBtn').onclick=async()=>{let data=await all(),blob=new Blob([JSON.stringify({app:'Martin Farm',version:2,exportedAt:new Date().toISOString(),records:data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='martin-farm-backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.records))throw Error();if(!confirm('Restore backup? Existing records with matching IDs will be replaced.'))return;for(let r of obj.records)await save(r);await render();alert('Backup restored.')}catch{alert('This backup file could not be read.')}e.target.value=''};
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.records))throw Error();if(!confirm('Restore backup? Existing records with matching IDs will be replaced.'))return;let have=await records('animals');for(let r of obj.records){if(r.type==='animal'||r.type==='animals'){for(let o of have.filter(x=>x.animalId===r.animalId&&x.key!==r.key))await remove(o.key)}await save(r)}await render();alert('Backup restored.')}catch{alert('This backup file could not be read.')}e.target.value=''};
 async function exportCSV(){let data=await all(),lines=['Type,Date,Animal ID,Description,Amount KES,Details'];for(let x of data){let vals=[x.type,x.date||x.dob||'',x.animalId||'',x.description||x.problem||x.event||'',x.amount||x.price||x.purchasePrice||'',JSON.stringify(x)];lines.push(vals.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));}let blob=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='martin-farm-records.csv';a.click();URL.revokeObjectURL(a.href)}
-(async()=>{await openDB();await render()})().catch(e=>alert('Could not open the local farm database: '+e.message));
-</script></body></html>
+window.appReady=(async()=>{await openDB();await render()})();window.appReady.catch(e=>alert('Could not open the local farm database: '+e.message));
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ====== // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDe8Ots_bDdv8wP2UsKuTFn1audL6rQURU",
+  authDomain: "martin-farm.firebaseapp.com",
+  projectId: "martin-farm",
+  storageBucket: "martin-farm.firebasestorage.app",
+  messagingSenderId: "1088217516033",
+  appId: "1:1088217516033:web:cb454d273a091646515800",
+  measurementId: "G-RJ57H81S2B"
+}; (from Firebase > Project settings > Your apps) ====== */
+const firebaseConfig={
+  apiKey:"PASTE_API_KEY",
+  authDomain:"PASTE_PROJECT_ID.firebaseapp.com",
+  projectId:"PASTE_PROJECT_ID",
+  storageBucket:"PASTE_PROJECT_ID.firebasestorage.app",
+  messagingSenderId:"PASTE_SENDER_ID",
+  appId:"PASTE_APP_ID"
+};
+/* ============================================================================================= */
+
+const $=id=>document.getElementById(id);
+const setStatus=(t,cls)=>{const s=$('syncStatus');s.textContent=t;s.className='tag'+(cls?' '+cls:'')};
+const configured=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('PASTE');
+
+async function init(){
+  if(!configured){setStatus('☁️ Local only – cloud not set up','warn');return}
+  try{await window.appReady}catch(e){return}
+  $('authOverlay').classList.add('open');
+  setStatus('☁️ Connecting…','warn');
+  const app=initializeApp(firebaseConfig);
+  const auth=getAuth(app);
+  const fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+  let col=null,unsub=null,uid=null;
+  window.cloud={
+    set(obj){if(col)setDoc(doc(col,obj.key),obj).catch(()=>setStatus('⚠️ Sync error – will retry','bad'))},
+    del(key){if(col)deleteDoc(doc(col,key)).catch(()=>setStatus('⚠️ Sync error – will retry','bad'))}
+  };
+  const msg=m=>{$('authMsg').textContent=m};
+  const friendly=e=>({'auth/invalid-credential':'Wrong email or password.','auth/invalid-email':'That email address looks wrong.','auth/email-already-in-use':'That email already has an account. Use Sign in.','auth/weak-password':'Password must be at least 6 characters.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection.','auth/operation-not-allowed':'Email/Password sign-in is not enabled in Firebase.','auth/missing-password':'Enter your password.'}[e.code]||e.message);
+  $('authForm').addEventListener('submit',async e=>{e.preventDefault();msg('');try{await signInWithEmailAndPassword(auth,$('authEmail').value.trim(),$('authPass').value)}catch(x){msg(friendly(x))}});
+  $('signUpBtn').onclick=async()=>{msg('');try{await createUserWithEmailAndPassword(auth,$('authEmail').value.trim(),$('authPass').value)}catch(x){msg(friendly(x))}};
+  $('resetBtn').onclick=async()=>{const em=$('authEmail').value.trim();if(!em)return msg('Type your email above first.');try{await sendPasswordResetEmail(auth,em);msg('Password reset email sent. Check your inbox.')}catch(x){msg(friendly(x))}};
+  $('signOutBtn').onclick=async()=>{if(!confirm('Sign out? Your records stay safe in the cloud and come back when you sign in.'))return;await signOut(auth);await idbClear();await render()};
+
+  async function migrateLocal(snap){
+    const flag='mf_migrated_'+uid;if(localStorage.getItem(flag))return;
+    const cloudKeys=new Set(snap.docs.map(d=>d.id));let n=0;
+    for(const r of await idbAll()){if(!cloudKeys.has(r.key)){setDoc(doc(col,r.key),r).catch(()=>{});n++}}
+    localStorage.setItem(flag,'1');
+    if(n)alert(n+' existing record(s) from this device were uploaded to your cloud account.');
+  }
+
+  onAuthStateChanged(auth,async user=>{
+    if(unsub){unsub();unsub=null}
+    col=null;
+    if(!user){$('signOutBtn').style.display='none';$('authOverlay').classList.add('open');setStatus('☁️ Signed out','warn');return}
+    $('authOverlay').classList.remove('open');$('signOutBtn').style.display='';
+    $('authPass').value='';msg('');
+    uid=user.uid;
+    const last=localStorage.getItem('mf_uid');
+    if(last&&last!==uid)await idbClear();
+    localStorage.setItem('mf_uid',uid);
+    col=collection(fs,'users',uid,'records');
+    let first=true;
+    unsub=onSnapshot(col,async snap=>{
+      for(const ch of snap.docChanges()){if(ch.type==='removed')await idbDelete(ch.doc.id);else await idbPut(ch.doc.data())}
+      if(first){first=false;await migrateLocal(snap)}
+      await render();
+      setStatus(snap.metadata.hasPendingWrites?'☁️ Saving…':(snap.metadata.fromCache?'☁️ Offline – saved on this device':'☁️ Synced'),snap.metadata.hasPendingWrites||snap.metadata.fromCache?'warn':'');
+    },err=>setStatus('⚠️ Sync error: '+(err.code==='permission-denied'?'check Firestore rules':err.message),'bad'));
+  });
+}
+init();
+</script>
+</body></html>
