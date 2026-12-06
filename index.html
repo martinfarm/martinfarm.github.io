@@ -451,8 +451,8 @@ function renderDashboardChart(){if(!window.__pdc)return;const sel=$id('perfYear'
 async function renderDashboard(c){
  const prof=(await records('settings')).find(x=>x.key==='profile')||{name:'Martin',role:'Manager'};
  $id('uName').textContent=prof.name;$id('uRole').textContent=prof.role;$id('avatar').textContent=(prof.name||'M').trim().charAt(0).toUpperCase();$id('heroTitle').textContent='Welcome back, '+prof.name;
- const revenue=c.s.reduce((t,x)=>t+ +x.price,0),net=revenue-c.spent;
- $id('metrics').innerHTML=statCard('s-green','🐄','Active animals',c.active.length)+statCard('s-blue','🐮','Female cattle',c.cows)+statCard('s-purple','🐂','Male cattle',c.bulls)+statCard('s-amber','💰','Total cost',fmt(c.spent))+statCard('s-teal','📈','Revenue',fmt(revenue))+statCard('s-dark','⚖️','Net flow (income − cost)',fmt(net));
+ const yr=new Date().getFullYear(),pdy=perfData(String(yr),c),yCost=sum(pdy.cost),revenue=sum(pdy.rev),net=revenue-yCost;
+ $id('metrics').innerHTML=statCard('s-green','🐄','Active animals',c.active.length)+statCard('s-blue','🐮','Female cattle',c.cows)+statCard('s-purple','🐂','Male cattle',c.bulls)+statCard('s-amber','💰','Total cost · '+yr,fmt(yCost))+statCard('s-teal','📈','Revenue · '+yr,fmt(revenue))+statCard('s-dark','⚖️','Net flow · '+yr,fmt(net));
  const due=c.h.filter(x=>x.nextDate&&x.status!=='Completed'&&x.nextDate<=iso(new Date())).length;
  $id('metrics2').innerHTML=statCard('','🥛','Milk today',c.m.filter(x=>x.date===iso(new Date())).reduce((t,x)=>t+litres(x),0).toFixed(1)+' L')+statCard('','🏷️','Animals sold',c.s.length)+statCard('','🤒','Sick animals',c.a.filter(x=>x.status==='Sick').length)+statCard('','⏰','Treatments due / overdue',due);
  const items=actList(await all()).slice(0,8);
@@ -676,7 +676,17 @@ async function init(){
     localStorage.setItem('mf_uid',uid);
     col=collection(fs,'users',uid,'records');
 
-    const pullServer=async quiet=>{try{if(!quiet)setStatus('☁️ Syncing…','warn');const snap=await getDocsFromServer(col);for(const d of snap.docs)await idbPut(d.data());await render();setStatus('☁️ Synced');if(!quiet)alert('Synced '+snap.size+' records from the cloud.')}catch(e){if(!quiet){setStatus('⚠️ Could not reach the cloud','bad');alert('Could not reach the cloud: '+(e.code||e.message))}}};
+    const typeName=t=>({animal:'animals',animals:'animals',expense:'expenses',expenses:'expenses',sale:'sales',sales:'sales',milk:'milk records',health:'health records',breeding:'breeding records'}[t]||null);
+    const pullServer=async quiet=>{try{
+      if(!quiet)setStatus('☁️ Syncing…','warn');
+      const snap=await getDocsFromServer(col),ids=new Set(snap.docs.map(d=>d.id));
+      for(const d of snap.docs)await idbPut(d.data());
+      let up=0;
+      if(!quiet){for(const r of await idbAll()){if(!ids.has(r.key)){await setDoc(doc(col,r.key),r);up++}}}
+      await render();setStatus('☁️ Synced');
+      if(!quiet){const c={};for(const r of await idbAll()){const n=typeName(r.type);if(n)c[n]=(c[n]||0)+1}
+        alert('Signed in as '+((auth.currentUser||{}).email||'?')+'\n\nRecords in your cloud account: '+(Object.entries(c).map(([k,v])=>v+' '+k).join(', ')||'none')+(up?'\n\n'+up+' record(s) that were only on this device were uploaded to the cloud.':'\n\nNothing new to upload.'))}
+    }catch(e){if(!quiet){setStatus('⚠️ Could not reach the cloud','bad');alert('Could not reach the cloud: '+(e.code||e.message))}}};
     window.syncNow=()=>col?pullServer(false):alert('Please sign in first.');
     setTimeout(()=>{if(col)pullServer(true)},2500);
     let first=true;
