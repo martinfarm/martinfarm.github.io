@@ -91,6 +91,47 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 .tree .rel{color:var(--muted);font-size:12px}
 .legend{margin-bottom:6px}.legend span{display:inline-block;margin-right:14px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.f{background:#ffe8ef;color:#c0305f}.pill.m{background:#e3eeff;color:#2a5fc4}.pill.u{background:#eee;color:#666}.pill.purp{background:#e5ecff;color:#2f55c9}
+.pill.ok{background:#e0f4e6;color:#177a41}.pill.sick{background:#fff1d6;color:#9a6812}.pill.bad{background:#ffe5e3;color:#b33b35}.pill.neutral{background:#eceff0;color:#555}
+.pill.ev-s{background:#e3eeff;color:#2a5fc4}.pill.ev-c{background:#e0f4e6;color:#177a41}.pill.ev-p{background:#fff1d6;color:#9a6812}
+.filterbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.filterbar input{flex:1 1 220px;min-width:170px}.filterbar select{flex:0 1 auto;width:auto;min-width:120px}
+.rowbtn{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;font-size:12px;background:#eaf5ee;color:#177a41}.rowbtn.del{background:#fff0ef;color:var(--red)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 6px 0;color:var(--muted);font-size:13px}.pager .pb{display:flex;gap:6px}
+.pager button{padding:6px 11px;background:#fff;color:var(--ink);border:1px solid var(--line)}.pager button.on{background:var(--green2);color:#fff;border-color:var(--green2)}.pager button:disabled{opacity:.4;cursor:default}
+.sub{font-size:12px;margin-top:2px}.sub.up{color:#177a41}.sub.down{color:#b33b35}.sub.flat{color:var(--muted)}.s-dark .sub{color:#c9ecd6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#fff;color:#3d5448;border:1px solid var(--line);border-radius:12px}.tabs button.on{background:var(--green2);color:#fff;border-color:var(--green2)}
+.rgrid{display:grid;grid-template-columns:1.4fr 1.1fr 1fr;gap:14px;margin-bottom:14px}.rgrid>*{min-width:0}
+.rgrid2{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-bottom:14px}.rgrid2>*{min-width:0}
+.rgrid .panel,.rgrid2 .panel{margin:0}.legend.inl{margin:0}
+.donutwrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}.dlegend div{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.dlegend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.barlist .bl{display:grid;grid-template-columns:130px 1fr 80px;align-items:center;gap:10px;margin:8px 0;font-size:13px}.barlist .bar{height:10px;background:#e8f1ec;border-radius:6px;overflow:hidden}.barlist .bar i{display:block;height:100%;background:var(--green2)}
+.insight{display:grid;grid-template-columns:1fr 1fr;gap:16px}.insight .big{font-size:20px;font-weight:700}.insight .vs{border-left:1px solid var(--line);padding-left:16px}
+.treegrid{display:grid;grid-template-columns:1fr 340px;gap:14px;margin-bottom:14px}.treegrid>*{min-width:0}
+.treescroll{overflow:auto;padding:6px 4px 14px}
+.ot{display:inline-block;min-width:100%;text-align:center}.ot .family{margin:0 0 22px}
+.ot ul{padding:20px 0 0;position:relative;display:flex;justify-content:center;margin:0;list-style:none}
+.ot .family>ul{padding-top:0}
+.ot li{position:relative;padding:20px 8px 0;display:flex;flex-direction:column;align-items:center}
+.ot li::before,.ot li::after{content:'';position:absolute;top:0;right:50%;border-top:2px solid #b9d2c2;width:50%;height:20px}
+.ot li::after{right:auto;left:50%;border-left:2px solid #b9d2c2}
+.ot li:only-child::before,.ot li:only-child::after{display:none}.ot li:only-child{padding-top:0}
+.ot li:first-child::before,.ot li:last-child::after{border:0 none}
+.ot li:last-child::before{border-right:2px solid #b9d2c2;border-radius:0 8px 0 0}.ot li:first-child::after{border-radius:8px 0 0 0}
+.ot li>ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid #b9d2c2;height:20px}
+.tcard{background:#fff;border:2px solid #cfe0d6;border-radius:14px;padding:8px 14px;min-width:118px;cursor:pointer;text-align:center;box-shadow:0 2px 6px #0f2a1c10}
+.tcard .tid{font-size:11.5px;color:var(--muted)}.tcard .tname{font-weight:700;font-size:14px}
+.tcard .rp{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.tcard.sire{border-color:#8fd19e;background:#eefaf0}.tcard.sire .rp{background:#b9ebc4;color:#14663e}
+.tcard.dam{border-color:#9cc8f2;background:#eef6fe}.tcard.dam .rp{background:#cfe5fa;color:#1f5ea8}
+.tcard.cf{border-color:#b9d6f5}.tcard.cf .rp{background:#dcecfb;color:#1f5ea8}
+.tcard.cm{border-color:#cdb8f0;background:#f7f2fe}.tcard.cm .rp{background:#e4d8f8;color:#6a3fb0}
+.tcard.sel{outline:3px solid #f0a52a;outline-offset:1px}
+.dtl .dtag{color:var(--muted);font-size:13px}.dtl .dname{font-size:22px;font-weight:700;margin-bottom:6px}.dtl p{margin:6px 0}.dtl p span{color:var(--muted)}
+.calves{background:#eef7f1;border-radius:12px;padding:12px;margin-top:12px}.calves h4{margin:0 0 8px}.calves .calf{padding:7px 0;border-top:1px solid #dcebe2}.calves .calf:first-of-type{border-top:0}
+@media print{.sidebar,.topbar,.scrim,footer,.noprint{display:none!important}.content{margin:0}main{padding:0}body{background:#fff}.treescroll{overflow:visible}.panel,.stat,.tcard{break-inside:avoid}.page{display:none}.page.active{display:block}}
+@media(max-width:1100px){.rgrid{grid-template-columns:1fr 1fr}.treegrid{grid-template-columns:1fr}}
+@media(max-width:700px){.filterbar>label{display:none}.rgrid,.rgrid2,.insight{grid-template-columns:1fr}.insight .vs{border-left:0;padding-left:0}.barlist .bl{grid-template-columns:90px 1fr 60px}}
 /* ---------- sign-in ---------- */
 #authOverlay{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#0c5a36,#23803f);z-index:60;align-items:center;justify-content:center;padding:16px}#authOverlay.open{display:flex}
 .authbox{background:#fff;border-radius:18px;padding:26px;width:min(390px,100%)}.authbox .logo{background:#e4f2ea;margin-bottom:10px}.authbox h2{text-align:center;margin-bottom:4px}.authbox .sub{text-align:center;margin:0 0 16px}
@@ -131,6 +172,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
     <button id="profileBtn">✏️ Edit name &amp; role</button>
     <button id="exportBtn">⬇️ Download backup</button>
     <button id="importBtn">⬆️ Restore backup</button>
+    <button id="syncBtn">🔄 Sync now</button>
     <button id="csvBtn">📄 Export records to CSV</button>
     <button id="signOutBtn" style="display:none">🚪 Sign out</button>
     <input id="importFile" type="file" accept="application/json" hidden>
@@ -151,25 +193,36 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
  <div class="notice">Your records sync to the cloud. Use <b>Download backup</b> in the user menu (top right) for an extra copy now and then.</div>
 </section>
 
-<section class="page" id="animals"><div class="pagebar"><div class="filters"><input id="animalSearch" placeholder="Search by animal ID, name or tag…"><select id="animalFilter"><option value="">All active and past animals</option><option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option></select></div><button onclick="openForm('animal')">+ Add animal</button></div><div class="tablewrap"><table><thead><tr><th>Animal ID</th><th>Name / tag</th><th>Breed</th><th>Sex</th><th>Born</th><th>Purpose</th><th>Status</th><th>Parents (sire / dam)</th><th></th></tr></thead><tbody id="animalRows"></tbody></table></div></section>
+<section class="page" id="animals">
+ <div class="stats" id="animalStats"></div>
+ <div class="filterbar"><input id="animalSearch" placeholder="Search by name, ID or tag…"><select id="fBreed"></select><select id="fSex"><option value="">Sex: All</option><option>Female</option><option>Male</option></select><select id="fStatus"><option value="">Status: All</option><option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option></select><select id="fPurpose"></select><select id="fPeriod"><option value="all">Added: All time</option><option value="12m">Added: Last 12 months</option><option value="6m">Added: Last 6 months</option><option value="30d">Added: Last 30 days</option></select><button onclick="openForm('animal')">+ Add animal</button></div>
+ <div class="tablewrap"><table><thead><tr><th>Animal details</th><th>Breed</th><th>Sex</th><th>Date of birth</th><th>Age</th><th>Purpose</th><th>Status</th><th>Parents</th><th>Actions</th></tr></thead><tbody id="animalRows"></tbody></table></div>
+ <div class="pager" id="animalPager"></div>
+</section>
 
 <section class="page" id="milk"><div class="pagebar"><div></div><button onclick="openForm('milk')">+ Record milk</button></div><div class="cards" id="milkMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Cow</th><th>Morning (L)</th><th>Evening (L)</th><th>Total (L)</th><th>Sold (L)</th><th>Retained (L)</th></tr></thead><tbody id="milkRows"></tbody></table></div></section>
 
 <section class="page" id="health"><div class="pagebar"><div></div><button onclick="openForm('health')">+ Add health record</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Problem / diagnosis</th><th>Treatment</th><th>Next date</th><th>Status</th></tr></thead><tbody id="healthRows"></tbody></table></div></section>
 
-<section class="page" id="breeding"><div class="pagebar"><div></div><button onclick="openForm('breeding')">+ Record mating / birth</button></div>
-<div class="panel"><div class="phead"><h3>🌳 Family tree</h3><select id="treeAnimal" style="max-width:320px"></select></div>
-<p class="muted" style="margin-top:0">Built from the Father / Mother set on each animal. To link a calf to its mother, use Animals → View → Edit and choose the mother (and father).</p>
-<div class="legend"><span><i style="background:#c2579a"></i>Female</span><span><i style="background:#3b7bb3"></i>Male</span><span><i style="background:#999"></i>Unknown</span></div>
-<div id="treeBox" style="margin-top:12px"></div></div>
-<h3>Breeding events</h3>
-<div class="tablewrap"><table><thead><tr><th>Date</th><th>Event</th><th>Female</th><th>Bull / sire</th><th>Calf</th><th>Notes</th></tr></thead><tbody id="breedingRows"></tbody></table></div></section>
+<section class="page" id="breeding">
+ <div class="filterbar noprint"><label style="margin:0">Founder</label><select id="treeRoot" style="min-width:200px"></select><label style="margin:0">Animal</label><input id="treeAnimalInput" list="treeAnimalList" placeholder="Search by tag or name…" style="max-width:260px"><datalist id="treeAnimalList"></datalist><button id="viewTreeBtn">🌳 View tree</button><span style="flex:1"></span><button class="secondary" onclick="window.print()">⬇️ Download PDF</button><button onclick="openForm('breeding')">+ Record mating / birth</button></div>
+ <div class="treegrid">
+  <div class="panel" style="margin:0"><div class="phead"><h3>🌳 Family tree</h3><div class="legend" style="margin:0"><span><i style="background:#58b86e"></i>Sire</span><span><i style="background:#58a1e6"></i>Dam</span><span><i style="background:#9fc9f2"></i>Female calf</span><span><i style="background:#b79be6"></i>Male calf</span></div></div><div class="treescroll"><div class="ot" id="treeBox"></div></div><p class="muted" style="margin:6px 0 0">Click any animal to see its details. Calves are placed under their mother (or under the father if the mother is not recorded).</p></div>
+  <div class="panel" style="margin:0" id="treeDetails"></div>
+ </div>
+ <div class="panel"><div class="phead"><h3>📅 Recent breeding events</h3><select id="evPeriod" class="noprint"><option value="all">All time</option><option value="12m">Last 12 months</option><option value="6m">Last 6 months</option><option value="30d">Last 30 days</option></select></div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Event</th><th>Animal tag</th><th>Animal name</th><th>Partner tag</th><th>Partner name</th><th>Notes</th></tr></thead><tbody id="breedEvents"></tbody></table></div></div>
+</section>
 
-<section class="page" id="expenses"><div class="pagebar"><div></div><button onclick="openForm('expense')">+ Add expense</button></div><div class="cards" id="expenseMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Animal</th><th>Amount (KES)</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
+<section class="page" id="expenses"><div class="pagebar"><div></div><button onclick="openForm('expense')">+ Add expense</button></div><div class="cards" id="expenseMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Animal</th><th>Amount (KES)</th><th>Actions</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
 
 <section class="page" id="sales"><div class="pagebar"><div></div><button onclick="openForm('sale')">+ Record sale</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Buyer</th><th>Price (KES)</th><th>Payment status</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
 
-<section class="page" id="reports"><div class="cards" id="reportMetrics"></div><div class="panel"><h3>About your records</h3><p class="muted">These totals are calculated from the records you enter. They are not estimates of animal market value or accounting profit.</p><button onclick="exportCSV()">Export records to CSV</button></div></section>
+<section class="page" id="reports">
+ <div class="pagebar noprint"><div class="tabs" id="repTabs"><button data-tab="overview" class="on">Overview</button><button data-tab="animals">Animals</button><button data-tab="breeding">Breeding</button><button data-tab="milk">Milk Production</button><button data-tab="sales">Sales</button><button data-tab="expenses">Expenses</button><button data-tab="health">Health</button></div>
+  <div class="actions"><select id="repPeriod" style="width:auto"><option value="12m">Last 12 Months</option><option value="6m">Last 6 Months</option><option value="3m">Last 3 Months</option><option value="30d">Last 30 Days</option><option value="year">This Year</option></select><button class="secondary" onclick="window.print()">⬇️ Export Report</button></div></div>
+ <div id="repBody"></div>
+</section>
 </main>
 <footer>Records sync to your My Farm cloud account and are also kept on this device.</footer>
 </div>
@@ -200,14 +253,14 @@ function optsAnimals(exclude){return records('animals').then(a=>a.filter(x=>x.an
 function field(name,label,type='text',required=false,extra=''){return `<div class="field"><label>${label}${required?' *':''}</label><input name="${name}" type="${type}" ${required?'required':''} ${extra}></div>`}
 function select(name,label,options,required=false){return `<div class="field"><label>${label}${required?' *':''}</label><select name="${name}" ${required?'required':''}>${options}</select></div>`}
 function ageText(dob){if(!dob)return '—';let d=new Date(dob),n=new Date();if(isNaN(d))return '—';let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(m<0)return '—';let y=Math.floor(m/12),r=m%12;return (y?y+' yr ':'')+r+' mo'}
-async function openForm(type,rec){currentType=type;editing=rec||null;let animals=await optsAnimals(rec?rec.animalId:null),f='';
+async function openForm(type,rec){currentType=type;editing=rec||null;let animals=await optsAnimals(rec&&type==='animal'?rec.animalId:null),f='';
 if(type==='animal'){f=field('animalId','Animal ID (e.g. COW-001)','text',true,'placeholder="COW-001"')+field('name','Animal name')+field('tag','Ear tag number')+select('breed','Breed','<option value="">Not recorded</option><option>Sahiwal</option><option>Boran</option><option>Zebu</option><option>Friesian</option><option>Ayrshire</option><option>Jersey</option><option>Crossbreed</option><option>Other</option>')+select('sex','Sex','<option>Female</option><option>Male</option>',true)+field('dob','Date of birth','date')+select('origin','How acquired','<option>Purchased</option><option>Born on farm</option>',true)+field('acquisitionDate','Purchase / birth date','date')+field('purchasePrice','Purchase price (KES)','number',false,'min="0" step="0.01"')+select('purpose','Purpose','<option>Breeding</option><option>Commercial sale</option><option>Youngstock</option><option>Milk production</option>',true)+select('status','Status','<option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option>')+select('sire','Father / sire',`<option value="">Unknown / not recorded</option>${animals}`)+select('dam','Mother / dam',`<option value="">Unknown / not recorded</option>${animals}`)+field('weight','Current weight (kg)','number',false,'min="0" step="0.1"')+field('notes','Notes');}
 if(type==='milk'){f=field('date','Date','date',true)+select('animalId','Cow',`<option value="">Select cow</option>${animals}`,true)+field('morning','Morning milk (litres)','number',false,'min="0" step="0.1"')+field('evening','Evening milk (litres)','number',false,'min="0" step="0.1"')+field('sold','Milk sold (litres)','number',false,'min="0" step="0.1"')+field('notes','Notes');}
 if(type==='health'){f=field('date','Date noticed','date',true)+select('animalId','Animal',`<option value="">Select animal</option>${animals}`,true)+field('problem','Symptoms / diagnosis','text',true)+field('treatment','Treatment / medicine')+field('dosage','Dosage and frequency')+field('nextDate','Next treatment / review date','date')+select('status','Status','<option>Ongoing</option><option>Completed</option><option>Monitoring</option>')+field('cost','Treatment cost (KES)','number',false,'min="0" step="0.01"')+field('notes','Veterinarian / notes');}
 if(type==='breeding'){f=field('date','Event date','date',true)+select('event','Event','<option>Mating</option><option>Pregnancy confirmed</option><option>Birth / calving</option><option>Pregnancy check</option>',true)+select('femaleId','Female / mother',`<option value="">Select female</option>${animals}`,true)+select('sireId','Bull / sire',`<option value="">Unknown / not recorded</option>${animals}`)+field('expectedDate','Expected calving date','date')+field('calfId','New calf ID (for birth)')+select('calfSex','Calf sex','<option value="">Not applicable</option><option>Female</option><option>Male</option>')+field('birthWeight','Calf birth weight (kg)','number',false,'min="0" step="0.1"')+field('notes','Notes');}
 if(type==='expense'){f=field('date','Date','date',true)+select('category','Category','<option>Feed</option><option>Veterinary</option><option>Medication</option><option>Labour</option><option>Transport</option><option>Breeding</option><option>Infrastructure</option><option>Utilities</option><option>Other</option>',true)+field('description','Description','text',true)+select('animalId','Related animal (optional)',`<option value="">General farm expense</option>${animals}`)+field('amount','Amount (KES)','number',true,'min="0.01" step="0.01"')+field('supplier','Supplier / paid to')+field('notes','Notes');}
 if(type==='sale'){let a=await records('animals');f=field('date','Sale date','date',true)+select('animalId','Animal',`<option value="">Select animal</option>${a.filter(x=>x.status!=='Sold'&&x.status!=='Deceased').map(x=>`<option value="${esc(x.animalId)}">${esc(x.animalId)} – ${esc(x.name||x.tag||'')}</option>`).join('')}`,true)+field('buyer','Buyer name')+field('price','Selling price (KES)','number',true,'min="0.01" step="0.01"')+select('payment','Payment status','<option>Paid</option><option>Partially paid</option><option>Pending</option>')+field('notes','Notes');}
-document.getElementById('formTitle').textContent=rec?'Edit animal – '+rec.animalId:{animal:'Register animal',milk:'Record milk production',health:'Add health / treatment record',breeding:'Record breeding event',expense:'Record farm expense',sale:'Record animal sale'}[type];
+document.getElementById('formTitle').textContent=rec?(type==='animal'?'Edit animal – '+rec.animalId:'Edit '+({expense:'expense',sale:'sale',milk:'milk record',health:'health record',breeding:'breeding record'}[type]||'record')):{animal:'Register animal',milk:'Record milk production',health:'Add health / treatment record',breeding:'Record breeding event',expense:'Record farm expense',sale:'Record animal sale'}[type];
 document.getElementById('formFields').innerHTML=`<div class="formgrid">${f}</div>`;
 document.getElementById('saveBtn').textContent=rec?'Save changes':'Save record';
 document.getElementById('recordForm').style.display='block';document.getElementById('viewBox').style.display='none';
@@ -220,6 +273,7 @@ if(data.sire&&data.sire===data.animalId||data.dam&&data.dam===data.animalId)retu
 if(currentType==='animal'&&editing){let old=editing.animalId,merged={...editing,...data,updatedAt:new Date().toISOString()};await save(merged);
 if(old!==data.animalId){for(let r of await all()){if(r.key===merged.key)continue;let ch=false;for(let k of ['animalId','femaleId','sireId','calfId','sire','dam']){if(r[k]===old){r[k]=data.animalId;ch=true}}if(ch)await save(r)}}
 closeModal();e.target.reset();await render();alert('Animal updated.');return;}
+if(editing&&currentType!=='animal'){await save({...editing,...data,updatedAt:new Date().toISOString()});closeModal();e.target.reset();await render();alert('Record updated.');return;}
 if(currentType==='breeding'&&data.event==='Birth / calving'&&data.calfId){let existing=await records('animals');if(existing.some(a=>a.animalId.toLowerCase()===data.calfId.toLowerCase()))return alert('That calf ID already exists.');await save({key:crypto.randomUUID(),type:'animals',animalId:data.calfId,sex:data.calfSex||'Unknown',dob:data.date,origin:'Born on farm',acquisitionDate:data.date,purpose:data.calfSex==='Male'?'Commercial sale':'Breeding',status:'Active',sire:data.sireId,dam:data.femaleId,weight:data.birthWeight||'',name:'',notes:'Registered from calving record',createdAt:new Date().toISOString()});}
 if(currentType==='sale'){let animal=(await records('animals')).find(a=>a.animalId===data.animalId);if(animal){animal.status='Sold';await save(animal);}}
 if(currentType==='health'){let animal=(await records('animals')).find(a=>a.animalId===data.animalId);if(animal&&data.status!=='Completed'){animal.status='Sick';await save(animal);}}
@@ -246,23 +300,25 @@ box.innerHTML=html;return}
 const a=byId[sel.value];let seen=new Set();
 box.innerHTML=`<h4 style="margin:0 0 6px">Ancestors (parents, grandparents…)</h4><ul class="tree">${ancestors(a,byId,4,'selected')}</ul><h4 style="margin:16px 0 6px">Descendants (calves, grand-calves…)</h4>${animals.some(x=>x.dam===a.animalId||x.sire===a.animalId)?`<ul class="tree">${descendants(a,animals,seen,'selected')}</ul>`:'<p class="muted">No offspring recorded for this animal yet.</p>'}`}
 
-async function render(){let a=await records('animals'),m=await records('milk'),h=await records('health'),b=await records('breeding'),ex=await records('expenses'),s=await records('sales');
+let renderSeq=0;
+async function render(){const my=++renderSeq;let a=await records('animals'),m=await records('milk'),h=await records('health'),b=await records('breeding'),ex=await records('expenses'),s=await records('sales');
+if(my!==renderSeq)return;
 a.sort((x,y)=>String(x.animalId).localeCompare(String(y.animalId)));
 let active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),bulls=active.filter(x=>x.sex==='Male').length,cows=active.filter(x=>x.sex==='Female').length;
 let spent=ex.reduce((t,x)=>t+ +x.amount,0)+h.reduce((t,x)=>t+ +x.cost,0)+a.filter(x=>x.origin==='Purchased').reduce((t,x)=>t+ +x.purchasePrice,0);
-await renderDashboard({a,m,h,ex,s,active,cows,bulls,spent});
+window.D={a,m,h,b,ex,s};await renderDashboard({a,m,h,ex,s,active,cows,bulls,spent});
 let due=h.filter(x=>x.nextDate&&x.status!=='Completed').sort((x,y)=>x.nextDate.localeCompare(y.nextDate));document.getElementById('dueList').innerHTML=due.length?due.map(x=>`<p><b>${esc(x.animalId)}</b> – ${esc(x.treatment||x.problem)} · ${esc(x.nextDate)} ${x.nextDate<today()?'<span class="tag bad">Overdue</span>':'<span class="tag warn">Upcoming</span>'}</p>`).join(''):'No treatment reminders yet.';
-let search=(document.getElementById('animalSearch')?.value||'').toLowerCase(),filter=document.getElementById('animalFilter')?.value||'';
-document.getElementById('animalRows').innerHTML=rows(a.filter(x=>(!filter||x.status===filter)&&[x.animalId,x.name,x.tag,x.breed].join(' ').toLowerCase().includes(search)).map(x=>`<tr><td><b>${esc(x.animalId)}</b></td><td>${esc(x.name||'—')}<br><span class="muted">${esc(x.tag||'')}</span></td><td>${esc(x.breed||'Not recorded')}</td><td>${esc(x.sex)}</td><td>${esc(x.dob||'—')}</td><td>${esc(x.purpose||'—')}</td><td><span class="tag ${x.status==='Sick'?'warn':x.status==='Deceased'?'bad':''}">${esc(x.status||'Active')}</span></td><td>${esc(x.sire||'—')} / ${esc(x.dam||'—')}</td><td><div class="actions"><button class="small" onclick="viewAnimal('${x.key}')">View</button><button class="small secondary" onclick="editAnimal('${x.key}')">Edit</button><button class="small danger" onclick="deleteRecord('${x.key}')">Delete</button></div></td></tr>`),9);
+renderAnimals();
+
 let totalMilk=m.reduce((t,x)=>t+ +x.morning+ +x.evening,0),soldMilk=m.reduce((t,x)=>t+ +x.sold,0);document.getElementById('milkMetrics').innerHTML=[['Total recorded milk',totalMilk.toFixed(1)+' L'],['Milk sold',soldMilk.toFixed(1)+' L']].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');
 document.getElementById('milkRows').innerHTML=rows(m.sort((x,y)=>y.date.localeCompare(x.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.animalId)}</td><td>${esc(x.morning||0)}</td><td>${esc(x.evening||0)}</td><td>${(+x.morning+ +x.evening).toFixed(1)}</td><td>${esc(x.sold||0)}</td><td>${(+x.morning+ +x.evening- +x.sold).toFixed(1)}</td></tr>`),7);
 document.getElementById('healthRows').innerHTML=rows(h.sort((x,y)=>y.date.localeCompare(x.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.animalId)}</td><td>${esc(x.problem)}</td><td>${esc(x.treatment||'—')}<br><span class="muted">${esc(x.dosage||'')}</span></td><td>${esc(x.nextDate||'—')}</td><td>${esc(x.status||'—')}</td></tr>`),6);
-document.getElementById('breedingRows').innerHTML=rows(b.sort((x,y)=>y.date.localeCompare(x.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.event)}</td><td>${esc(x.femaleId)}</td><td>${esc(x.sireId||'—')}</td><td>${esc(x.calfId||'—')}</td><td>${esc(x.notes||'')}</td></tr>`),6);
-renderTree(a);
+
+renderBreeding();
 document.getElementById('expenseMetrics').innerHTML=[['Total farm spending',fmt(spent)],['This month',fmt(ex.filter(x=>x.date?.slice(0,7)===today().slice(0,7)).reduce((t,x)=>t+ +x.amount,0))]].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');
-document.getElementById('expenseRows').innerHTML=rows(ex.sort((x,y)=>y.date.localeCompare(x.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${esc(x.animalId||'General')}</td><td>${fmt(x.amount)}</td></tr>`),5);
+renderExpenses();
 document.getElementById('salesRows').innerHTML=rows(s.sort((x,y)=>y.date.localeCompare(x.date)).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.animalId)}</td><td>${esc(x.buyer||'—')}</td><td>${fmt(x.price)}</td><td>${esc(x.payment)}</td></tr>`),5);
-document.getElementById('reportMetrics').innerHTML=[['Animals registered',a.length],['Active herd',active.length],['Total farm spending',fmt(spent)],['Animal sales',fmt(s.reduce((t,x)=>t+ +x.price,0))],['Milk recorded',totalMilk.toFixed(1)+' L'],['Milk sold',soldMilk.toFixed(1)+' L']].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');
+if(document.getElementById('reports').classList.contains('active'))await renderReports();
 }
 
 /* ---------- Animal profile ---------- */
@@ -308,89 +364,262 @@ async function viewAnimal(key){
   document.getElementById('recordForm').style.display='none';document.getElementById('viewBox').style.display='block';
   document.getElementById('modal').classList.add('open');
 }
-async function deleteRecord(key){if(confirm('Delete this record? This cannot be undone unless you have a backup.')){await remove(key);render()}}
-document.getElementById('animalSearch').addEventListener('input',render);document.getElementById('animalFilter').addEventListener('change',render);document.getElementById('treeAnimal').addEventListener('change',render);
+async function deleteRecord(key){if(confirm('Delete this record? This cannot be undone unless you have a backup.')){await remove(key);closeModal();await render()}}
+
 document.getElementById('exportBtn').onclick=async()=>{let data=await all(),blob=new Blob([JSON.stringify({app:'Martin Farm',version:2,exportedAt:new Date().toISOString(),records:data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='martin-farm-backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.records))throw Error();if(!confirm('Restore backup? Existing records with matching IDs will be replaced.'))return;let have=await records('animals');for(let r of obj.records){if(r.type==='animal'||r.type==='animals'){for(let o of have.filter(x=>x.animalId===r.animalId&&x.key!==r.key))await remove(o.key)}await save(r)}await render();alert('Backup restored.')}catch{alert('This backup file could not be read.')}e.target.value=''};
 async function exportCSV(){let data=await all(),lines=['Type,Date,Animal ID,Description,Amount KES,Details'];for(let x of data){let vals=[x.type,x.date||x.dob||'',x.animalId||'',x.description||x.problem||x.event||'',x.amount||x.price||x.purchasePrice||'',JSON.stringify(x)];lines.push(vals.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));}let blob=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='martin-farm-records.csv';a.click();URL.revokeObjectURL(a.href)}
-/* ---------- My Farm UI: navigation, user menu, dashboard ---------- */
-const PAGES={dashboard:['📊','Dashboard','Overview of your farm today'],animals:['🐄','Animals','View and manage your farm animals'],milk:['🥛','Milk','Track daily milk production'],health:['🩺','Health & Treatment','Treatments, diagnoses and reminders'],breeding:['🌱','Breeding & Family Tree','Explore lineage and breeding history'],expenses:['💳','Expenses','Record and review farm spending'],sales:['🛒','Sales','Animal sales and payments'],reports:['📈','Reports','Farm totals and exports']};
-function closeSide(){document.getElementById('sidebar').classList.remove('open');document.getElementById('scrim').classList.remove('show')}
+/* ---------- My Farm UI: navigation, user menu, dashboard, animals, breeding, reports ---------- */
+const PAGES={dashboard:['📊','Dashboard','Overview of your farm today'],animals:['🐄','Animals','View and manage your farm animals'],milk:['🥛','Milk','Track daily milk production'],health:['🩺','Health & Treatment','Treatments, diagnoses and reminders'],breeding:['🌱','Breeding & Family Tree','Explore lineage and breeding history'],expenses:['💳','Expenses','Record and review farm spending'],sales:['🛒','Sales','Animal sales and payments'],reports:['📈','Reports & Analytics','Track performance and get insights about your farm']};
+const $id=x=>document.getElementById(x);
+window.D={a:[],m:[],h:[],b:[],ex:[],s:[]};
+function closeSide(){$id('sidebar').classList.remove('open');$id('scrim').classList.remove('show')}
 function go(p,fromHash){if(!PAGES[p])p='dashboard';
  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
- document.getElementById('pIcon').textContent=PAGES[p][0];document.getElementById('pTitle').textContent=PAGES[p][1];document.getElementById('pSub').textContent=PAGES[p][2];
+ $id('pIcon').textContent=PAGES[p][0];$id('pTitle').textContent=PAGES[p][1];$id('pSub').textContent=PAGES[p][2];
  document.title=PAGES[p][1]+' · My Farm';closeSide();
  if(!fromHash){try{history.replaceState(null,'','#'+p)}catch(e){}}
- window.scrollTo(0,0)}
-document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
-document.getElementById('burger').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('scrim').classList.toggle('show')};
-document.getElementById('scrim').onclick=closeSide;
+ window.scrollTo(0,0);
+ if(p==='reports')renderReports();if(p==='dashboard')renderDashboardChart()}
+$id('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+$id('burger').onclick=()=>{$id('sidebar').classList.toggle('open');$id('scrim').classList.toggle('show')};
+$id('scrim').onclick=closeSide;
 window.addEventListener('hashchange',()=>go(location.hash.slice(1),true));
-go(location.hash.slice(1)||'dashboard',true);
 
-const menuEl=document.getElementById('userMenu');
-document.getElementById('userChip').onclick=e=>{e.stopPropagation();menuEl.classList.toggle('open')};
+const menuEl=$id('userMenu');
+$id('userChip').onclick=e=>{e.stopPropagation();menuEl.classList.toggle('open')};
 document.addEventListener('click',e=>{if(!menuEl.contains(e.target))menuEl.classList.remove('open')});
 menuEl.addEventListener('click',e=>{if(e.target.closest('button'))menuEl.classList.remove('open')});
-document.getElementById('csvBtn').onclick=()=>exportCSV();
-document.getElementById('profileBtn').onclick=async()=>{
+$id('csvBtn').onclick=()=>exportCSV();
+$id('syncBtn').onclick=()=>window.syncNow?window.syncNow():alert('Cloud sync is not set up on this page.');
+$id('profileBtn').onclick=async()=>{
  const cur=(await records('settings')).find(x=>x.key==='profile')||{name:'Martin',role:'Manager'};
  const n=prompt('Your name',cur.name);if(n===null)return;
  const r=prompt('Your role (for example Manager or Owner)',cur.role);if(r===null)return;
  await save({key:'profile',type:'settings',name:n.trim()||'Martin',role:r.trim()||'Manager',createdAt:cur.createdAt||new Date().toISOString()});
  await render()};
 
+/* ---------- date + helper utilities ---------- */
+const iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const fmtDate=s=>{const d=parseD(s);return d?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):(s?esc(s):'—')};
+const incDate=r=>String(r.date||r.acquisitionDate||r.dob||(r.createdAt||'').slice(0,10)||'').slice(0,10);
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const monthIdx=d=>d&&String(d).length>=7?+String(d).slice(5,7)-1:-1;
-function perfData(year,c){const rev=Array(12).fill(0),cost=Array(12).fill(0),add=(arr,d,v)=>{if(String(d||'').slice(0,4)===year){const i=monthIdx(d);if(i>=0&&i<12)arr[i]+= +v||0}};
- c.s.forEach(x=>add(rev,x.date,x.price));
- c.ex.forEach(x=>add(cost,x.date,x.amount));
- c.h.forEach(x=>add(cost,x.date,x.cost));
+const monthKeys=(n,off)=>{const d=new Date(),k=[];for(let i=n-1;i>=0;i--){const t=new Date(d.getFullYear(),d.getMonth()-off-i,1);k.push(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0'))}return k};
+const dayKeys=(n,off)=>{const d=new Date(),k=[];for(let i=n-1;i>=0;i--)k.push(iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-off-i)));return k};
+function cutoffISO(opt){if(!opt||opt==='all')return '';const n=new Date();if(opt==='30d')return iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()-30));const mo={'12m':12,'6m':6,'3m':3}[opt]||12;return iso(new Date(n.getFullYear(),n.getMonth()-mo,n.getDate()))}
+const ageShort=dob=>{const d=parseD(dob),n=new Date();if(!d)return '—';let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(m<0)return '—';const y=Math.floor(m/12);return (y?y+'y ':'')+(m%12)+'m'};
+const sexPill=s=>s==='Female'?'<span class="pill f">♀ Female</span>':s==='Male'?'<span class="pill m">♂ Male</span>':'<span class="pill u">'+esc(s||'—')+'</span>';
+const statusPill=s=>{s=s||'Active';return `<span class="pill ${s==='Active'?'ok':s==='Sick'?'sick':s==='Deceased'?'bad':'neutral'}">${esc(s)}</span>`};
+const lab=x=>x?esc(x.animalId)+(x.name?' – '+esc(x.name):''):'—';
+const sum=a=>a.reduce((t,x)=>t+x,0);
+const litres=r=>(+r.morning||0)+(+r.evening||0);
+const statCard=(cls,icon,label,val,sub)=>`<div class="stat ${cls}"><div class="sicon">${icon}</div><div><div class="slabel">${label}</div><div class="sval">${val}</div>${sub||''}</div></div>`;
+const tbl=(heads,rowsArr,empty)=>rowsArr.length?`<div class="tablewrap"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rowsArr.join('')}</tbody></table></div>`:`<div class="empty">${empty||'Nothing recorded for this period.'}</div>`;
+const barList=(items,f)=>{const mx=Math.max(1,...items.map(i=>i[1]));return items.length?`<div class="barlist">${items.map(i=>`<div class="bl"><span>${esc(i[0])}</span><div class="bar"><i style="width:${Math.round(i[1]/mx*100)}%"></i></div><b>${f?f(i[1]):i[1]}</b></div>`).join('')}</div>`:'<div class="empty">No data yet.</div>'};
+function niceTop(max){if(!(max>0))return{top:4,step:1};const raw=max/4,pw=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/pw,nf=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10,step=nf*pw;return{top:step*4,step}}
+const kfmt=v=>v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1e3?+(v/1e3).toFixed(1)+'K':+(+v).toFixed(1);
+
+/* ---------- activity list (uses the date the event happened, not the date it was entered) ---------- */
+function actList(rec){const out=[];
+ for(const r of rec){const t=r.type;let o=null;
+  if(t==='animal'||t==='animals'){const p=r.origin==='Purchased';o={ic:'🐄',bg:'#d9f1e0',act:p?'Animal purchased':'Calf born',title:(p?'Animal purchased – ':'Calf born – ')+esc(r.animalId)+(r.name?' ('+esc(r.name)+')':''),sub:p?'Purchased · '+fmt(r.purchasePrice):'Born on farm'+(r.dam?' · mother '+esc(r.dam):''),det:(r.sex?esc(r.sex)+' – ':'')+esc(r.animalId)+(r.name?' ('+esc(r.name)+')':'')}}
+  else if(t==='milk'){const l=litres(r).toFixed(1);o={ic:'🥛',bg:'#dcecfb',act:'Milk recorded',title:'Milk recorded – '+esc(r.animalId),sub:l+' L',det:l+' L from '+esc(r.animalId)}}
+  else if(t==='health'){o={ic:'🩺',bg:'#eadcf8',act:'Health treatment',title:'Treatment – '+esc(r.animalId),sub:esc(r.problem||''),det:esc(r.problem||'')+' – '+esc(r.animalId)}}
+  else if(t==='breeding'){o={ic:'🌱',bg:'#fde8c8',act:r.event==='Birth / calving'?'Calf born':esc(r.event||'Breeding'),title:esc(r.event||'Breeding')+' – '+esc(r.femaleId||''),sub:r.calfId?'Calf '+esc(r.calfId):'',det:esc(r.femaleId||'')+(r.calfId?' – calf '+esc(r.calfId):'')}}
+  else if(t==='expense'||t==='expenses'){o={ic:'💳',bg:'#d6f1ea',act:'Expense',title:'Expense – '+esc(r.description||r.category||''),sub:fmt(r.amount),det:esc(r.description||r.category||'')+' – '+fmt(r.amount)}}
+  else if(t==='sale'||t==='sales'){o={ic:'🛒',bg:'#fde0d2',act:'Animal sold',title:'Sold – '+esc(r.animalId),sub:fmt(r.price)+(r.buyer?' · '+esc(r.buyer):''),det:esc(r.animalId)+' – '+fmt(r.price)}}
+  if(o){o.d=incDate(r);o.c=r.createdAt||'';out.push(o)}}
+ return out.sort((x,y)=>y.d.localeCompare(x.d)||y.c.localeCompare(x.c))}
+
+/* ---------- dashboard ---------- */
+function perfData(year,c){const rev=Array(12).fill(0),cost=Array(12).fill(0),add=(arr,d,v)=>{if(String(d||'').slice(0,4)===year){const i=+String(d).slice(5,7)-1;if(i>=0&&i<12)arr[i]+= +v||0}};
+ c.s.forEach(x=>add(rev,x.date,x.price));c.ex.forEach(x=>add(cost,x.date,x.amount));c.h.forEach(x=>add(cost,x.date,x.cost));
  c.a.filter(x=>x.origin==='Purchased').forEach(x=>add(cost,x.acquisitionDate||(x.createdAt||'').slice(0,10),x.purchasePrice));
  return {rev,cost}}
 function drawChart(rev,cost){
- const box=document.getElementById('perfChart'),W=Math.max(300,Math.round(box.clientWidth||720)),narrow=W<500,H=narrow?240:300,L=narrow?40:58,R=8,T=12,B=30,iw=W-L-R,ih=H-T-B,max=Math.max(...rev,...cost);
+ const box=$id('perfChart'),W=Math.max(300,Math.round(box.clientWidth||720)),narrow=W<500,H=narrow?240:300,L=narrow?40:58,R=8,T=12,B=30,iw=W-L-R,ih=H-T-B,max=Math.max(...rev,...cost);
  if(!(max>0))return '<div class="empty">No revenue or costs recorded for this year yet.</div>';
- const raw=max/4,pw=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/pw,nf=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10,step=nf*pw,top=step*4;
- const y=v=>T+ih-(v/top)*ih,gw=iw/12,bw=Math.min(18,gw*.32);
- const lab=v=>v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1e3?+(v/1e3).toFixed(1)+'K':v;
- let g='';
- for(let i=0;i<=4;i++){const v=step*i,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e3ebe6"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#68786f">${lab(v)}</text>`}
+ const {top,step}=niceTop(max),y=v=>T+ih-(v/top)*ih,gw=iw/12,bw=Math.min(18,gw*.32);let g='';
+ for(let i=0;i<=4;i++){const v=step*i,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e3ebe6"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#68786f">${kfmt(v)}</text>`}
  MONTHS.forEach((mn,i)=>{const cx=L+gw*i+gw/2;g+=`<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="11" fill="#68786f">${narrow?mn.charAt(0):mn}</text>`;
   [[rev[i],-bw-1,'#1f8a4c','Revenue'],[cost[i],1,'#f08a24','Cost']].forEach(([v,dx,col,nm])=>{if(v>0){const yy=y(v);g+=`<rect x="${cx+dx}" y="${yy}" width="${bw}" height="${T+ih-yy}" rx="3" fill="${col}"><title>${mn} – ${nm}: ${fmt(v)}</title></rect>`}})});
  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monthly revenue and cost">${g}</svg>`}
-const statCard=(cls,icon,label,val)=>`<div class="stat ${cls}"><div class="sicon">${icon}</div><div><div class="slabel">${label}</div><div class="sval">${val}</div></div></div>`;
-function whenText(r){const w=r.createdAt||r.date||r.acquisitionDate||r.dob;if(!w)return '';const d=new Date(w);if(isNaN(d))return esc(String(w));const ds=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});return r.createdAt?ds+'<br>'+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):ds}
-function activityItems(rec){const out=[];
- for(const r of rec){let t=r.type,ic,bg,title,sub='';
-  if(t==='animal'||t==='animals'){ic='🐄';bg='#d9f1e0';title='Animal added – '+esc(r.animalId)+(r.name?' ('+esc(r.name)+')':'');sub=r.origin==='Purchased'?'Purchased':'Born on farm'}
-  else if(t==='milk'){ic='🥛';bg='#dcecfb';title='Milk recorded – '+esc(r.animalId);sub=((+r.morning||0)+(+r.evening||0)).toFixed(1)+' L'}
-  else if(t==='health'){ic='🩺';bg='#eadcf8';title='Treatment – '+esc(r.animalId);sub=esc(r.problem||'')}
-  else if(t==='breeding'){ic='🌱';bg='#fde8c8';title=esc(r.event||'Breeding')+' – '+esc(r.femaleId||'');sub=r.calfId?'Calf '+esc(r.calfId):''}
-  else if(t==='expense'||t==='expenses'){ic='💳';bg='#d6f1ea';title='Expense – '+esc(r.description||r.category||'');sub=fmt(r.amount)}
-  else if(t==='sale'||t==='sales'){ic='🛒';bg='#fde0d2';title='Sold – '+esc(r.animalId);sub=fmt(r.price)+(r.buyer?' · '+esc(r.buyer):'')}
-  else continue;
-  out.push({k:r.createdAt||r.date||'',html:`<div class="act"><div class="aicon" style="background:${bg}">${ic}</div><div class="abody"><div class="atitle">${title}</div><div class="asub">${sub}</div></div><div class="awhen">${whenText(r)}</div></div>`})}
- return out.sort((x,y)=>String(y.k).localeCompare(String(x.k))).slice(0,8).map(x=>x.html).join('')}
+function renderDashboardChart(){if(!window.__pdc)return;const sel=$id('perfYear'),pd=perfData(sel.value,window.__pdc);$id('perfChart').innerHTML=drawChart(pd.rev,pd.cost)}
 async function renderDashboard(c){
  const prof=(await records('settings')).find(x=>x.key==='profile')||{name:'Martin',role:'Manager'};
- document.getElementById('uName').textContent=prof.name;document.getElementById('uRole').textContent=prof.role;
- document.getElementById('avatar').textContent=(prof.name||'M').trim().charAt(0).toUpperCase();
- document.getElementById('heroTitle').textContent='Welcome back, '+prof.name;
+ $id('uName').textContent=prof.name;$id('uRole').textContent=prof.role;$id('avatar').textContent=(prof.name||'M').trim().charAt(0).toUpperCase();$id('heroTitle').textContent='Welcome back, '+prof.name;
  const revenue=c.s.reduce((t,x)=>t+ +x.price,0),net=revenue-c.spent;
- document.getElementById('metrics').innerHTML=statCard('s-green','🐄','Active animals',c.active.length)+statCard('s-blue','🐮','Female cattle',c.cows)+statCard('s-purple','🐂','Male cattle',c.bulls)+statCard('s-amber','💰','Total cost',fmt(c.spent))+statCard('s-teal','📈','Revenue',fmt(revenue))+statCard('s-dark','⚖️','Net flow (income − cost)',fmt(net));
- const due=c.h.filter(x=>x.nextDate&&x.status!=='Completed'&&x.nextDate<=today()).length;
- document.getElementById('metrics2').innerHTML=statCard('','🥛','Milk today',c.m.filter(x=>x.date===today()).reduce((t,x)=>t+ +x.morning+ +x.evening,0).toFixed(1)+' L')+statCard('','🏷️','Animals sold',c.s.length)+statCard('','🤒','Sick animals',c.a.filter(x=>x.status==='Sick').length)+statCard('','⏰','Treatments due / overdue',due);
- const rec=await all();document.getElementById('activity').innerHTML=activityItems(rec)||'<div class="empty">No activity yet. Add an animal or record to get started.</div>';
- const sel=document.getElementById('perfYear'),thisYear=String(new Date().getFullYear()),cur=sel.value||thisYear,years=new Set([thisYear]);
- const allDates=[...c.s.map(x=>x.date),...c.ex.map(x=>x.date),...c.h.map(x=>x.date),...c.a.map(x=>x.acquisitionDate)];allDates.forEach(d=>{if(d&&String(d).length>=4&&/^\d{4}/.test(d))years.add(String(d).slice(0,4))});
+ $id('metrics').innerHTML=statCard('s-green','🐄','Active animals',c.active.length)+statCard('s-blue','🐮','Female cattle',c.cows)+statCard('s-purple','🐂','Male cattle',c.bulls)+statCard('s-amber','💰','Total cost',fmt(c.spent))+statCard('s-teal','📈','Revenue',fmt(revenue))+statCard('s-dark','⚖️','Net flow (income − cost)',fmt(net));
+ const due=c.h.filter(x=>x.nextDate&&x.status!=='Completed'&&x.nextDate<=iso(new Date())).length;
+ $id('metrics2').innerHTML=statCard('','🥛','Milk today',c.m.filter(x=>x.date===iso(new Date())).reduce((t,x)=>t+litres(x),0).toFixed(1)+' L')+statCard('','🏷️','Animals sold',c.s.length)+statCard('','🤒','Sick animals',c.a.filter(x=>x.status==='Sick').length)+statCard('','⏰','Treatments due / overdue',due);
+ const items=actList(await all()).slice(0,8);
+ $id('activity').innerHTML=items.length?items.map(o=>`<div class="act"><div class="aicon" style="background:${o.bg}">${o.ic}</div><div class="abody"><div class="atitle">${o.title}</div><div class="asub">${o.sub}</div></div><div class="awhen">${fmtDate(o.d)}</div></div>`).join(''):'<div class="empty">No activity yet. Add an animal or record to get started.</div>';
+ const sel=$id('perfYear'),thisYear=String(new Date().getFullYear()),cur=sel.value||thisYear,years=new Set([thisYear]);
+ [...c.s.map(x=>x.date),...c.ex.map(x=>x.date),...c.h.map(x=>x.date),...c.a.map(x=>x.acquisitionDate)].forEach(d=>{if(d&&/^\d{4}/.test(d))years.add(String(d).slice(0,4))});
  const list=[...years].sort().reverse();sel.innerHTML=list.map(y=>`<option value="${y}">${y}</option>`).join('');sel.value=list.includes(cur)?cur:thisYear;
- window.__pd=perfData(sel.value,c);document.getElementById('perfChart').innerHTML=drawChart(window.__pd.rev,window.__pd.cost)}
-let __rt;window.addEventListener('resize',()=>{clearTimeout(__rt);__rt=setTimeout(()=>{if(window.__pd)document.getElementById('perfChart').innerHTML=drawChart(window.__pd.rev,window.__pd.cost)},150)});
-document.getElementById('perfYear').addEventListener('change',render);
+ window.__pdc=c;renderDashboardChart()}
+$id('perfYear').addEventListener('change',renderDashboardChart);
+let __rt;window.addEventListener('resize',()=>{clearTimeout(__rt);__rt=setTimeout(()=>{renderDashboardChart();if($id('reports').classList.contains('active'))renderReports()},150)});
 
+/* ---------- animal register ---------- */
+let animalPage=1;const PAGE_SIZE=10;
+function fillSelect(id,first,vals){const el=$id(id),cur=el.value;el.innerHTML=`<option value="">${first}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');el.value=vals.includes(cur)?cur:''}
+function gotoAnimalPage(n){animalPage=n;renderAnimals()}
+function renderAnimals(){
+ const a=[...D.a].sort((x,y)=>String(x.animalId).localeCompare(String(y.animalId)));
+ const active=a.filter(x=>!['Sold','Deceased'].includes(x.status));
+ const pc=n=>active.length?Math.round(n/active.length*100)+'% of herd':'—',co=cutoffISO('30d');
+ const recent=a.filter(x=>String(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10))>=co).length;
+ $id('animalStats').innerHTML=statCard('s-green','🐄','Total animals',active.length,recent?`<div class="sub up">▲ ${recent} added in last 30 days</div>`:'<div class="sub flat">None added in last 30 days</div>')
+  +statCard('s-blue','🐮','Female',active.filter(x=>x.sex==='Female').length,`<div class="sub flat">${pc(active.filter(x=>x.sex==='Female').length)}</div>`)
+  +statCard('s-purple','🐂','Male',active.filter(x=>x.sex==='Male').length,`<div class="sub flat">${pc(active.filter(x=>x.sex==='Male').length)}</div>`)
+  +statCard('s-amber','💛','Breeding animals',active.filter(x=>x.purpose==='Breeding').length,`<div class="sub flat">${pc(active.filter(x=>x.purpose==='Breeding').length)}</div>`);
+ fillSelect('fBreed','Breed: All',[...new Set(a.map(x=>x.breed||'Not recorded'))].sort());
+ fillSelect('fPurpose','Purpose: All',[...new Set(a.map(x=>x.purpose).filter(Boolean))].sort());
+ const q=$id('animalSearch').value.trim().toLowerCase(),fb=$id('fBreed').value,fs=$id('fSex').value,fst=$id('fStatus').value,fp=$id('fPurpose').value,co2=cutoffISO($id('fPeriod').value);
+ const list=a.filter(x=>(!q||[x.animalId,x.name,x.tag].join(' ').toLowerCase().includes(q))&&(!fb||(x.breed||'Not recorded')===fb)&&(!fs||x.sex===fs)&&(!fst||(x.status||'Active')===fst)&&(!fp||x.purpose===fp)&&(!co2||String(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10))>=co2));
+ const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));if(animalPage>pages)animalPage=pages;if(animalPage<1)animalPage=1;
+ const start=(animalPage-1)*PAGE_SIZE,slice=list.slice(start,start+PAGE_SIZE);
+ $id('animalRows').innerHTML=slice.length?slice.map(x=>`<tr><td><b>${esc(x.name||'—')}</b><br><span class="muted">${esc(x.animalId)}</span></td><td>${esc(x.breed||'Not recorded')}</td><td>${sexPill(x.sex)}</td><td>${esc(x.dob||'—')}</td><td>${ageShort(x.dob)}</td><td><span class="pill purp">${esc(x.purpose||'—')}</span></td><td>${statusPill(x.status)}</td><td style="white-space:nowrap">Sire: ${esc(x.sire||'—')} | Dam: ${esc(x.dam||'—')}</td><td><div class="actions"><button class="rowbtn" onclick="viewAnimal('${x.key}')">👁 View</button><button class="rowbtn" onclick="editAnimal('${x.key}')">✏️ Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div></td></tr>`).join(''):`<tr><td colspan="9" class="empty">${a.length?'No animals match these filters.':'No animals yet. Use “+ Add animal” to register your first one.'}</td></tr>`;
+ let nums='';for(let i=1;i<=pages;i++){if(pages>7&&i!==1&&i!==pages&&Math.abs(i-animalPage)>1){if(!nums.endsWith('…</span>'))nums+='<span>…</span>';continue}nums+=`<button class="${i===animalPage?'on':''}" onclick="gotoAnimalPage(${i})">${i}</button>`}
+ $id('animalPager').innerHTML=`<div>Showing ${list.length?start+1:0} – ${start+slice.length} of ${list.length} animals</div><div class="pb"><button ${animalPage<=1?'disabled':''} onclick="gotoAnimalPage(${animalPage-1})">‹</button>${nums}<button ${animalPage>=pages?'disabled':''} onclick="gotoAnimalPage(${animalPage+1})">›</button></div>`}
+['animalSearch'].forEach(i=>$id(i).addEventListener('input',()=>{animalPage=1;renderAnimals()}));
+['fBreed','fSex','fStatus','fPurpose','fPeriod'].forEach(i=>$id(i).addEventListener('change',()=>{animalPage=1;renderAnimals()}));
+
+/* ---------- expenses: view / edit / delete ---------- */
+function renderExpenses(){const ex=[...D.ex].sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+ $id('expenseRows').innerHTML=rows(ex.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${esc(x.animalId||'General')}</td><td>${fmt(x.amount)}</td><td><div class="actions"><button class="rowbtn" onclick="viewExpense('${x.key}')">👁 View</button><button class="rowbtn" onclick="editRecord('${x.key}','expense')">✏️ Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div></td></tr>`),6)}
+async function editRecord(key,type){const r=(await all()).find(x=>x.key===key);if(r)openForm(type,r)}
+async function viewExpense(key){const x=(await records('expenses')).find(r=>r.key===key);if(!x)return;
+ const d=(l,v)=>`<p><span class="muted">${l}</span><br><b>${v}</b></p>`;
+ $id('formTitle').textContent='Expense details';
+ $id('viewBox').innerHTML=`<div class="panel"><div class="formgrid">${d('Date',fmtDate(x.date))}${d('Category',esc(x.category))}${d('Amount',fmt(x.amount))}${d('Description',esc(x.description))}${d('Related animal',esc(x.animalId||'General farm expense'))}${d('Supplier / paid to',esc(x.supplier||'—'))}</div><p style="margin:6px 0 0"><span class="muted">Notes</span><br>${esc(x.notes||'—')}</p><p class="muted" style="margin:8px 0 0">Recorded on ${fmtDate((x.createdAt||'').slice(0,10))}${x.updatedAt?' · Last edited '+fmtDate(x.updatedAt.slice(0,10)):''}</p></div><div class="actions"><button onclick="editRecord('${x.key}','expense')">✏️ Edit</button><button class="danger" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div>`;
+ $id('recordForm').style.display='none';$id('viewBox').style.display='block';$id('modal').classList.add('open')}
+
+/* ---------- breeding + family tree ---------- */
+let treeSel='',treeRoot='';
+function famMaps(){const by={};D.a.forEach(x=>by[x.animalId]=x);
+ const parent=x=>(x.dam&&by[x.dam]&&x.dam!==x.animalId)?x.dam:((x.sire&&by[x.sire]&&x.sire!==x.animalId)?x.sire:null);
+ const kids={};D.a.forEach(x=>{const p=parent(x);if(p)(kids[p]=kids[p]||[]).push(x)});
+ Object.values(kids).forEach(l=>l.sort((x,y)=>String(x.dob||'').localeCompare(String(y.dob||''))||String(x.animalId).localeCompare(String(y.animalId))));
+ return{by,parent,kids}}
+function topAncestor(x,F){let c=x,g=0;while(F.parent(c)&&g++<60)c=F.by[F.parent(c)];return c}
+function treeNode(x,F){const k=F.kids[x.animalId]||[],isM=x.sex==='Male';let cls,role;
+ if(k.length){cls=isM?'sire':'dam';role=isM?'Sire':'Dam'}else{cls=isM?'cm':'cf';role=x.sex==='Female'?'Female':x.sex==='Male'?'Male':'Calf'}
+ const other=F.parent(x)===x.dam&&x.sire&&F.by[x.sire]?`<div class="tid">Sire: ${esc(x.sire)}</div>`:'';
+ return `<li><div class="tcard ${cls}${x.key===treeSel?' sel':''}" data-key="${x.key}"><div class="tid">${esc(x.animalId)}</div><div class="tname">${esc(x.name||'—')}</div><span class="rp">${role}</span>${other}${x.status&&x.status!=='Active'?`<div class="tid">${esc(x.status)}</div>`:''}</div>${k.length?'<ul>'+k.map(c=>treeNode(c,F)).join('')+'</ul>':''}</li>`}
+function breedingEvents(){const by={},ev=[];D.a.forEach(x=>by[x.animalId]=x);
+ D.b.forEach(r=>{const f=by[r.femaleId],p=by[r.sireId];ev.push({d:r.date,ev:r.event==='Mating'?'Service':r.event==='Birth / calving'?'Calving':r.event,cls:r.event==='Birth / calving'?'ev-c':r.event==='Mating'?'ev-s':'ev-p',tag:r.femaleId,name:(f&&f.name)||'—',ptag:r.sireId||'—',pname:(p&&p.name)||'—',notes:[r.calfId?'Calf: '+r.calfId+(r.calfSex?' ('+r.calfSex+')':''):'',r.expectedDate?'Expected calving: '+r.expectedDate:'',r.notes||''].filter(Boolean).join(' · ')})});
+ const logged=new Set(D.b.map(r=>r.calfId).filter(Boolean));
+ D.a.forEach(c=>{if(c.dam&&c.dob&&c.origin==='Born on farm'&&!logged.has(c.animalId)){const m=by[c.dam],s=by[c.sire];ev.push({d:c.dob,ev:'Calving',cls:'ev-c',tag:c.dam,name:(m&&m.name)||'—',ptag:c.sire||'—',pname:(s&&s.name)||'—',notes:'Calf: '+c.animalId+(c.name?' ('+c.name+')':'')+(c.sex?' – '+c.sex:'')})}});
+ return ev.sort((x,y)=>String(y.d).localeCompare(String(x.d)))}
+function renderBreeding(){
+ const F=famMaps(),a=D.a,roots=a.filter(x=>!F.parent(x)),fam=roots.filter(x=>(F.kids[x.animalId]||[]).length);
+ const sel=$id('treeRoot');sel.innerHTML='<option value="">All founders</option>'+fam.map(x=>`<option value="${esc(x.animalId)}">${esc(x.animalId)}${x.name?' – '+esc(x.name):''}</option>`).join('');sel.value=fam.some(x=>x.animalId===treeRoot)?treeRoot:'';
+ $id('treeAnimalList').innerHTML=a.map(x=>`<option value="${esc(x.animalId)}${x.name?' – '+esc(x.name):''}">`).join('');
+ if(!a.some(x=>x.key===treeSel))treeSel=((fam[0]||a[0])||{}).key||'';
+ const show=treeRoot?roots.filter(x=>x.animalId===treeRoot):fam;
+ const loose=roots.filter(x=>!(F.kids[x.animalId]||[]).length&&!show.includes(x));
+ $id('treeBox').innerHTML=show.length?show.map(r=>`<div class="family"><ul>${treeNode(r,F)}</ul></div>`).join('')+(!treeRoot&&loose.length?`<p class="muted" style="margin-top:6px">${loose.length} animal${loose.length>1?'s have':' has'} no recorded family links yet${loose.length<=6?': '+loose.map(x=>esc(x.animalId)+(x.name?' ('+esc(x.name)+')':'')).join(', '):' (they are not shown in the tree)'}.</p>`:''):'<div class="empty">No family links recorded yet. Open Animals → Edit and choose a mother (and father) for each calf, or record a calving, and the tree will appear here.</div>';
+ const s=a.find(x=>x.key===treeSel);
+ if(!s)$id('treeDetails').innerHTML='<h3>Animal details</h3><div class="empty">Select an animal in the tree.</div>';
+ else{const calves=a.filter(x=>x.dam===s.animalId||x.sire===s.animalId).sort((x,y)=>String(x.dob||'').localeCompare(String(y.dob||'')));
+  $id('treeDetails').innerHTML=`<div class="phead"><h3>🐄 Animal details</h3><button class="secondary small noprint" onclick="viewAnimal('${s.key}')">View profile →</button></div><div class="dtl"><div class="dtag">${esc(s.animalId)}</div><div class="dname">${esc(s.name||'—')}</div>${sexPill(s.sex)}<p><span>Sire:</span> ${s.sire?lab(F.by[s.sire]||{animalId:s.sire}):'—'}</p><p><span>Dam:</span> ${s.dam?lab(F.by[s.dam]||{animalId:s.dam}):'—'}</p><p><span>Birth date:</span> ${fmtDate(s.dob)}</p><p><span>Status:</span> ${statusPill(s.status)}</p></div><div class="calves"><h4>${s.sex==='Male'?'His':'Her'} calves (${calves.length})</h4>${calves.map(c=>`<div class="calf"><b>${lab(c)}</b><div class="muted">${esc(c.sex||'')} | ${fmtDate(c.dob)}</div></div>`).join('')||'<p class="muted" style="margin:0">No calves recorded.</p>'}</div>`}
+ const co=cutoffISO($id('evPeriod').value),ev=breedingEvents().filter(e=>!co||String(e.d)>=co);
+ $id('breedEvents').innerHTML=ev.length?ev.map(e=>`<tr><td>${fmtDate(e.d)}</td><td><span class="pill ${e.cls}">${esc(e.ev)}</span></td><td>${esc(e.tag)}</td><td>${esc(e.name)}</td><td>${esc(e.ptag)}</td><td>${esc(e.pname)}</td><td>${esc(e.notes)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No breeding events in this period.</td></tr>'}
+$id('treeBox').addEventListener('click',e=>{const c=e.target.closest('.tcard');if(c){treeSel=c.dataset.key;renderBreeding()}});
+$id('treeRoot').addEventListener('change',()=>{treeRoot=$id('treeRoot').value;$id('treeAnimalInput').value='';renderBreeding()});
+$id('evPeriod').addEventListener('change',renderBreeding);
+function findAnimalByText(t){t=String(t||'').trim().toLowerCase();if(!t)return null;const id=t.split(' – ')[0].trim();return D.a.find(x=>String(x.animalId).toLowerCase()===id||String(x.name||'').toLowerCase()===t||(String(x.animalId)+(x.name?' – '+x.name:'')).toLowerCase()===t)||D.a.find(x=>[x.animalId,x.name].join(' ').toLowerCase().includes(t))||null}
+$id('viewTreeBtn').onclick=()=>{const t=$id('treeAnimalInput').value;if(!t.trim()){treeRoot=$id('treeRoot').value;renderBreeding();return}
+ const x=findAnimalByText(t);if(!x){alert('No animal found matching “'+t+'”.');return}
+ const F=famMaps();treeSel=x.key;treeRoot=topAncestor(x,F).animalId;renderBreeding()};
+$id('treeAnimalInput').addEventListener('change',()=>$id('viewTreeBtn').click());
+
+/* ---------- reports & analytics ---------- */
+let repTab='overview',repPeriod='12m';
+function periodDef(p){const n=new Date();
+ if(p==='30d')return{len:10,cur:dayKeys(30,0),prev:dayKeys(30,30)};
+ if(p==='year'){const y=n.getFullYear(),mk=yy=>Array.from({length:12},(_,i)=>yy+'-'+String(i+1).padStart(2,'0'));return{len:7,cur:mk(y),prev:mk(y-1)}}
+ const k={'12m':12,'6m':6,'3m':3}[p]||12;return{len:7,cur:monthKeys(k,0),prev:monthKeys(k,k)}}
+const inK=(d,keys,len)=>{const k=String(d||'').slice(0,len);return k.length===len&&k>=keys[0]&&k<=keys[keys.length-1]};
+const sumBy=(recs,dF,vF,keys,len)=>{const idx={};keys.forEach((k,i)=>idx[k]=i);const out=Array(keys.length).fill(0);recs.forEach(r=>{const k=String(dF(r)||'').slice(0,len);if(k in idx)out[idx[k]]+= +vF(r)||0});return out};
+const delta=(cur,prev)=>prev>0?`<div class="sub ${cur>=prev?'up':'down'}">${cur>=prev?'▲ +':'▼ '}${Math.abs((cur-prev)/prev*100).toFixed(0)}% vs previous period</div>`:`<div class="sub flat">${cur>0?'No data in previous period':'—'}</div>`;
+const startISO=P=>P.cur[0].length===7?P.cur[0]+'-01':P.cur[0];
+function classify(x,asOf,now){
+ if(now){if(['Sold','Deceased'].includes(x.status))return null}
+ else{const st=String(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10));if(st&&st>asOf)return null;if(D.s.some(s=>s.animalId===x.animalId&&String(s.date)<=asOf))return null}
+ const dob=parseD(x.dob),ref=parseD(asOf),age=dob&&ref?(ref.getFullYear()-dob.getFullYear())*12+ref.getMonth()-dob.getMonth():null;
+ if(x.sex==='Male')return age!==null&&age<12?'Calves':'Bulls';
+ if(x.sex==='Female'){if(age!==null&&age<12)return 'Calves';const kids=D.a.some(k=>k.dam===x.animalId&&String(k.dob||'9999')<=asOf)||D.b.some(b=>b.femaleId===x.animalId&&b.event==='Birth / calving'&&String(b.date)<=asOf);return (age!==null&&age>=36)||kids?'Cows':'Heifers'}
+ return age!==null&&age<12?'Calves':null}
+function isPregnant(x){if(x.sex!=='Female')return false;const l=D.b.filter(b=>b.femaleId===x.animalId).sort((p,q)=>String(q.date).localeCompare(String(p.date)))[0];if(!l||l.event!=='Pregnancy confirmed')return false;if(D.a.some(k=>k.dam===x.animalId&&String(k.dob||'')>=String(l.date)))return false;const d=parseD(l.date);return !!d&&(Date.now()-d.getTime())/864e5<=300}
+function lineChart(el,labels,cur,prev){const W=Math.max(280,Math.round(el.clientWidth||520)),H=240,L=44,R=14,T=14,B=28,iw=W-L-R,ih=H-T-B,max=Math.max(0,...cur,...prev);
+ if(!(max>0)){el.innerHTML='<div class="empty">No milk recorded in this period.</div>';return}
+ const {top,step}=niceTop(max),x=i=>L+(labels.length<=1?iw/2:iw*i/(labels.length-1)),y=v=>T+ih-(v/top)*ih;let g='';
+ for(let i=0;i<=4;i++){const v=step*i,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e3ebe6"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#68786f">${kfmt(v)}</text>`}
+ const every=Math.max(1,Math.ceil(labels.length/Math.max(2,Math.floor(iw/44))));labels.forEach((lb,i)=>{if(i%every===0||i===labels.length-1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#68786f">${lb}</text>`});
+ const path=arr=>arr.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ g+=`<path d="${path(prev)}" fill="none" stroke="#8fd0a6" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(cur)}L${x(cur.length-1).toFixed(1)} ${T+ih}L${x(0).toFixed(1)} ${T+ih}Z" fill="#1f8a4c" opacity=".1"/><path d="${path(cur)}" fill="none" stroke="#1b7a4b" stroke-width="2.5"/>`;
+ cur.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#1b7a4b"><title>${labels[i]}: ${v.toFixed(1)} L</title></circle>`});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Milk production trend">${g}</svg>`}
+function groupBars(el,groups,cur,prev){const W=Math.max(260,Math.round(el.clientWidth||360)),H=240,L=28,R=8,T=22,B=28,iw=W-L-R,ih=H-T-B,max=Math.max(1,...cur,...prev),{top,step}=niceTop(max),y=v=>T+ih-(v/top)*ih,gw=iw/groups.length,bw=Math.min(26,gw*.3);let g='';
+ for(let i=0;i<=4;i++){const v=step*i,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e3ebe6"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="#68786f">${+v.toFixed(1)}</text>`}
+ groups.forEach((gn,i)=>{const cx=L+gw*i+gw/2;g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="#44574c">${gn}</text>`;
+  [[cur[i],-bw-1,'#1b7a4b','Now'],[prev[i],1,'#8fd0a6','Start of period']].forEach(([v,dx,col,nm])=>{const yy=y(v);g+=`<rect x="${cx+dx}" y="${yy}" width="${bw}" height="${Math.max(0,T+ih-yy)}" rx="3" fill="${col}"><title>${gn} – ${nm}: ${v}</title></rect><text x="${cx+dx+bw/2}" y="${yy-4}" text-anchor="middle" font-size="11" font-weight="600" fill="#44574c">${v}</text>`})});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Herd composition">${g}</svg>`}
+function donut(el,parts){const tot=sum(parts.map(p=>p.v)),r=60,C=2*Math.PI*r;let off=0,seg='';
+ if(tot>0)parts.forEach(p=>{if(p.v>0){const len=p.v/tot*C;seg+=`<circle cx="80" cy="80" r="${r}" fill="none" stroke="${p.c}" stroke-width="22" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"><title>${p.n}: ${p.v}</title></circle>`;off+=len}});
+ el.innerHTML=`<div class="donutwrap"><svg viewBox="0 0 160 160" width="170" height="170"><circle cx="80" cy="80" r="${r}" fill="none" stroke="#eef3ef" stroke-width="22"/>${seg}<text x="80" y="82" text-anchor="middle" font-size="26" font-weight="700" fill="#1b2a22">${tot}</text><text x="80" y="100" text-anchor="middle" font-size="12" fill="#68786f">Total</text></svg><div class="dlegend">${parts.map(p=>`<div><i style="background:${p.c}"></i>${p.n} ${p.v} (${tot?Math.round(p.v/tot*100):0}%)</div>`).join('')}</div></div>`}
+
+function repOverview(P){
+ const a=D.a,active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),len=P.len;
+ const milkCur=sumBy(D.m,r=>r.date,litres,P.cur,len),milkPrev=sumBy(D.m,r=>r.date,litres,P.prev,len),salesCur=sum(sumBy(D.s,r=>r.date,r=>r.price,P.cur,len)),salesPrev=sum(sumBy(D.s,r=>r.date,r=>r.price,P.prev,len));
+ const added=a.filter(x=>inK(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10),P.cur,len)).length;
+ const sick=active.filter(x=>x.status==='Sick').length,good=active.length?Math.round((active.length-sick)/active.length*100):0;
+ const kp=`<div class="stats">${statCard('s-green','🐄','Total animals',active.length,added?`<div class="sub up">▲ ${added} added in this period</div>`:'<div class="sub flat">None added in this period</div>')}${statCard('s-blue','🥛','Total milk produced',sum(milkCur).toFixed(0)+' L',delta(sum(milkCur),sum(milkPrev)))}${statCard('s-amber','🛒','Total sales',fmt(salesCur),delta(salesCur,salesPrev))}${statCard('s-purple','💚','Animals in good health',good+'%',`<div class="sub flat">${active.length-sick} of ${active.length} active animals</div>`)}</div>`;
+ // top cow + calves
+ const byCow={},byCowPrev={};D.m.forEach(r=>{if(inK(r.date,P.cur,len))byCow[r.animalId]=(byCow[r.animalId]||0)+litres(r);else if(inK(r.date,P.prev,len))byCowPrev[r.animalId]=(byCowPrev[r.animalId]||0)+litres(r)});
+ const top=Object.entries(byCow).sort((x,y)=>y[1]-x[1])[0],topA=top&&a.find(x=>x.animalId===top[0]);
+ const calves=a.filter(x=>x.origin==='Born on farm'&&inK(x.dob,P.cur,len));
+ const ins=`<div class="insight"><div><div class="muted">Most productive cow</div>${top?`<div class="big">${lab(topA||{animalId:top[0]})}</div><div>${top[1].toFixed(0)} L ${byCowPrev[top[0]]>0?`<span class="sub ${top[1]>=byCowPrev[top[0]]?'up':'down'}">| ${top[1]>=byCowPrev[top[0]]?'+':''}${((top[1]-byCowPrev[top[0]])/byCowPrev[top[0]]*100).toFixed(0)}% vs previous</span>`:''}</div>`:'<div class="muted" style="margin-top:6px">No milk recorded in this period.</div>'}</div><div class="vs"><div class="muted">New calves</div><div class="big">${calves.length}</div><div class="muted">${calves.length?calves.slice(0,3).map(c=>esc(c.animalId)).join(', '):'This period'}</div></div></div>`;
+ const acts=actList(D.rec).filter(o=>inK(o.d,P.cur,len)&&o.d<=iso(new Date())).slice(0,5);
+ const actT=tbl(['Date','Activity','Details'],acts.map(o=>`<tr><td>${fmtDate(o.d)}</td><td>${o.act}</td><td>${o.det}</td></tr>`),'No activity in this period.');
+ return kp+`<div class="rgrid"><div class="panel"><div class="phead"><h3>📈 Milk production trend</h3><div class="legend inl"><span><i style="background:#1b7a4b"></i>Milk (L)</span><span><i style="background:#8fd0a6"></i>Previous period</span></div></div><div id="chMilk"></div></div><div class="panel"><div class="phead"><h3>📊 Animal performance</h3><div class="legend inl"><span><i style="background:#1b7a4b"></i>Now</span><span><i style="background:#8fd0a6"></i>Start of period</span></div></div><div id="chPerf"></div></div><div class="panel"><h3>🐾 Animals by status</h3><div id="chStatus"></div></div></div><div class="rgrid2"><div class="panel"><h3>💚 Top breeding insights</h3>${ins}</div><div class="panel"><h3>🕘 Recent activities</h3>${actT}</div></div>`}
+function repOverviewCharts(P){const len=P.len,daily=len===10;
+ const labels=P.cur.map(k=>daily?String(+k.slice(8,10)):MONTHS[+k.slice(5,7)-1]),milkCur=sumBy(D.m,r=>r.date,litres,P.cur,len),milkPrev=sumBy(D.m,r=>r.date,litres,P.prev,len);
+ lineChart($id('chMilk'),labels,milkCur,milkPrev);
+ const g=['Calves','Heifers','Cows','Bulls'],cnt=(asOf,now)=>g.map(n=>D.a.filter(x=>classify(x,asOf,now)===n).length);
+ groupBars($id('chPerf'),g,cnt(iso(new Date()),true),cnt(startISO(P),false));
+ const st={h:0,t:0,p:0,o:0};D.a.forEach(x=>{if(['Sold','Deceased'].includes(x.status))st.o++;else if(x.status==='Sick')st.t++;else if(isPregnant(x))st.p++;else st.h++});
+ donut($id('chStatus'),[{n:'Healthy',v:st.h,c:'#1b7a4b'},{n:'Under treatment',v:st.t,c:'#f08a24'},{n:'Pregnant',v:st.p,c:'#7cc79a'},{n:'Other (sold / deceased)',v:st.o,c:'#c9d1cc'}])}
+function repAnimals(P){const a=D.a,len=P.len,active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),added=a.filter(x=>inK(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10),P.cur,len));
+ const count=(f)=>{const m={};active.forEach(x=>{const k=f(x);m[k]=(m[k]||0)+1});return Object.entries(m).sort((p,q)=>q[1]-p[1])};
+ const grp=count(x=>classify(x,iso(new Date()),true)||'Unclassified');
+ return `<div class="stats">${statCard('s-green','🐄','Active animals',active.length)}${statCard('s-teal','➕','Added in period',added.length)}${statCard('s-amber','🏷️','Sold in period',D.s.filter(s=>inK(s.date,P.cur,len)).length)}${statCard('s-blue','🤒','Sick now',active.filter(x=>x.status==='Sick').length)}</div><div class="rgrid2"><div class="panel"><h3>By breed</h3>${barList(count(x=>x.breed||'Not recorded'))}<h3 style="margin-top:16px">By purpose</h3>${barList(count(x=>x.purpose||'—'))}<h3 style="margin-top:16px">By group</h3>${barList(grp)}</div><div class="panel"><h3>Animals added in this period</h3>${tbl(['ID','Name','Breed','Added','How'],added.map(x=>`<tr><td><b>${esc(x.animalId)}</b></td><td>${esc(x.name||'—')}</td><td>${esc(x.breed||'—')}</td><td>${fmtDate(x.acquisitionDate||x.dob)}</td><td>${esc(x.origin||'—')}</td></tr>`),'No animals added in this period.')}</div></div>`}
+function repBreeding(P){const len=P.len,ev=breedingEvents().filter(e=>inK(e.d,P.cur,len)),n=l=>ev.filter(e=>e.ev===l).length;
+ return `<div class="stats">${statCard('s-blue','💞','Services',n('Service'))}${statCard('s-purple','🤰','Pregnancies confirmed',n('Pregnancy confirmed'))}${statCard('s-green','🐄','Calvings',n('Calving'))}${statCard('s-amber','🔍','Pregnancy checks',n('Pregnancy check'))}</div><div class="panel"><h3>Breeding events in this period</h3>${tbl(['Date','Event','Animal','Partner','Notes'],ev.map(e=>`<tr><td>${fmtDate(e.d)}</td><td><span class="pill ${e.cls}">${esc(e.ev)}</span></td><td>${esc(e.tag)} ${e.name!=='—'?'– '+esc(e.name):''}</td><td>${e.ptag!=='—'?esc(e.ptag):'—'}</td><td>${esc(e.notes)}</td></tr>`),'No breeding events in this period.')}</div>`}
+function repMilk(P){const len=P.len,mm=D.m.filter(r=>inK(r.date,P.cur,len)),prev=D.m.filter(r=>inK(r.date,P.prev,len)),tot=sum(mm.map(litres)),sold=sum(mm.map(r=>+r.sold||0)),days=new Set(mm.map(r=>r.date)).size;
+ const per={};mm.forEach(r=>{const o=per[r.animalId]=per[r.animalId]||{l:0,d:new Set()};o.l+=litres(r);o.d.add(r.date)});
+ const rowsA=Object.entries(per).sort((p,q)=>q[1].l-p[1].l).map(([id,o])=>`<tr><td><b>${esc(id)}</b></td><td>${o.l.toFixed(1)} L</td><td>${o.d.size}</td><td>${(o.l/o.d.size).toFixed(1)} L</td></tr>`);
+ return `<div class="stats">${statCard('s-blue','🥛','Total milk',tot.toFixed(1)+' L',delta(tot,sum(prev.map(litres))))}${statCard('s-amber','🛒','Milk sold',sold.toFixed(1)+' L')}${statCard('s-green','🏠','Retained',(tot-sold).toFixed(1)+' L')}${statCard('s-teal','📅','Average per day',(days?tot/days:0).toFixed(1)+' L',`<div class="sub flat">${days} day(s) recorded</div>`)}</div><div class="panel"><h3>Production by cow</h3>${tbl(['Cow','Total','Days recorded','Average per day'],rowsA,'No milk recorded in this period.')}</div>`}
+function repSales(P){const len=P.len,ss=D.s.filter(r=>inK(r.date,P.cur,len)),tot=sum(ss.map(r=>+r.price||0)),prev=sum(D.s.filter(r=>inK(r.date,P.prev,len)).map(r=>+r.price||0)),open=ss.filter(r=>r.payment&&r.payment!=='Paid').length;
+ return `<div class="stats">${statCard('s-amber','💰','Total sales',fmt(tot),delta(tot,prev))}${statCard('s-green','🏷️','Animals sold',ss.length)}${statCard('s-blue','📊','Average price',fmt(ss.length?tot/ss.length:0))}${statCard('s-purple','⏳','Not fully paid',open)}</div><div class="panel"><h3>Sales in this period</h3>${tbl(['Date','Animal','Buyer','Price','Payment'],ss.sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.animalId)}</td><td>${esc(r.buyer||'—')}</td><td>${fmt(r.price)}</td><td>${esc(r.payment||'—')}</td></tr>`),'No sales in this period.')}</div>`}
+function repExpenses(P){const len=P.len,ee=D.ex.filter(r=>inK(r.date,P.cur,len)),tot=sum(ee.map(r=>+r.amount||0)),prev=sum(D.ex.filter(r=>inK(r.date,P.prev,len)).map(r=>+r.amount||0)),cat={};ee.forEach(r=>cat[r.category||'Other']=(cat[r.category||'Other']||0)+(+r.amount||0));const cats=Object.entries(cat).sort((x,y)=>y[1]-x[1]);
+ return `<div class="stats">${statCard('s-amber','💳','Total expenses',fmt(tot),delta(tot,prev))}${statCard('s-blue','🧾','Number of expenses',ee.length)}${statCard('s-green','🔝','Biggest category',cats[0]?esc(cats[0][0]):'—',cats[0]?`<div class="sub flat">${fmt(cats[0][1])}</div>`:'')}</div><div class="rgrid2"><div class="panel"><h3>By category</h3>${barList(cats,fmt)}</div><div class="panel"><h3>Expenses in this period</h3>${tbl(['Date','Category','Description','Amount'],ee.sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.category)}</td><td>${esc(r.description)}</td><td>${fmt(r.amount)}</td></tr>`),'No expenses in this period.')}</div></div>`}
+function repHealth(P){const len=P.len,hh=D.h.filter(r=>inK(r.date,P.cur,len));
+ return `<div class="stats">${statCard('s-purple','🩺','Treatments',hh.length)}${statCard('s-amber','⏳','Ongoing / monitoring',hh.filter(r=>r.status!=='Completed').length)}${statCard('s-teal','💰','Treatment cost',fmt(sum(hh.map(r=>+r.cost||0))))}${statCard('s-blue','🐄','Animals treated',new Set(hh.map(r=>r.animalId)).size)}</div><div class="panel"><h3>Health records in this period</h3>${tbl(['Date','Animal','Problem','Treatment','Status','Cost'],hh.sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.animalId)}</td><td>${esc(r.problem)}</td><td>${esc(r.treatment||'—')}</td><td>${esc(r.status||'—')}</td><td>${fmt(r.cost)}</td></tr>`),'No health records in this period.')}</div>`}
+async function renderReports(){
+ D.rec=await all();const P=periodDef(repPeriod);
+ const views={overview:repOverview,animals:repAnimals,breeding:repBreeding,milk:repMilk,sales:repSales,expenses:repExpenses,health:repHealth};
+ $id('repBody').innerHTML=views[repTab](P);if(repTab==='overview')repOverviewCharts(P)}
+$id('repTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;repTab=b.dataset.tab;document.querySelectorAll('#repTabs button').forEach(x=>x.classList.toggle('on',x===b));renderReports()});
+$id('repPeriod').addEventListener('change',()=>{repPeriod=$id('repPeriod').value;renderReports()});
+
+go(location.hash.slice(1)||'dashboard',true);
 
 window.appReady=(async()=>{await openDB();await render()})();window.appReady.catch(e=>alert('Could not open the local farm database: '+e.message));
 
@@ -398,7 +627,7 @@ window.appReady=(async()=>{await openDB();await render()})();window.appReady.cat
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,getDocsFromServer} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ====== PASTE YOUR FIREBASE CONFIG HERE (from Firebase > Project settings > Your apps) ====== */
 const firebaseConfig=window.FIREBASE_CONFIG||{apiKey:"PASTE_API_KEY"};
@@ -414,7 +643,7 @@ async function init(){
   setStatus('☁️ Connecting…','warn');
   const app=initializeApp(firebaseConfig);
   const auth=getAuth(app);
-  const fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
+  const fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()}),experimentalAutoDetectLongPolling:true});
   let col=null,unsub=null,uid=null;
   window.cloud={
     set(obj){if(col)setDoc(doc(col,obj.key),obj).catch(()=>setStatus('⚠️ Sync error – will retry','bad'))},
@@ -446,13 +675,18 @@ async function init(){
     if(last&&last!==uid)await idbClear();
     localStorage.setItem('mf_uid',uid);
     col=collection(fs,'users',uid,'records');
+
+    const pullServer=async quiet=>{try{if(!quiet)setStatus('☁️ Syncing…','warn');const snap=await getDocsFromServer(col);for(const d of snap.docs)await idbPut(d.data());await render();setStatus('☁️ Synced');if(!quiet)alert('Synced '+snap.size+' records from the cloud.')}catch(e){if(!quiet){setStatus('⚠️ Could not reach the cloud','bad');alert('Could not reach the cloud: '+(e.code||e.message))}}};
+    window.syncNow=()=>col?pullServer(false):alert('Please sign in first.');
+    setTimeout(()=>{if(col)pullServer(true)},2500);
     let first=true;
-    unsub=onSnapshot(col,{includeMetadataChanges:true},async snap=>{
+    let q=Promise.resolve();
+    unsub=onSnapshot(col,{includeMetadataChanges:true},snap=>{q=q.then(async()=>{
       for(const ch of snap.docChanges()){if(ch.type==='removed')await idbDelete(ch.doc.id);else await idbPut(ch.doc.data())}
       if(first){first=false;await migrateLocal(snap)}
       await render();
       setStatus(snap.metadata.hasPendingWrites?'☁️ Saving…':(snap.metadata.fromCache?'☁️ Offline – saved on this device':'☁️ Synced'),snap.metadata.hasPendingWrites||snap.metadata.fromCache?'warn':'');
-    },err=>setStatus('⚠️ Sync error: '+(err.code==='permission-denied'?'check Firestore rules':err.message),'bad'));
+    }).catch(e=>console.error(e))},err=>setStatus('⚠️ Sync error: '+(err.code==='permission-denied'?'check Firestore rules':err.message),'bad'));
   });
 }
 init();
