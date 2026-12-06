@@ -80,7 +80,8 @@ async function remove(key){await idbDelete(key);window.cloud.del(key)}
 const fmt=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
-const records=async type=>(await all()).filter(x=>type==='animals'?(x.type==='animals'||x.type==='animal'):x.type===type);
+const ALIAS={animals:['animals','animal'],expenses:['expenses','expense'],sales:['sales','sale']};
+const records=async type=>(await all()).filter(x=>(ALIAS[type]||[type]).includes(x.type));
 function optsAnimals(exclude){return records('animals').then(a=>a.filter(x=>x.animalId!==exclude).map(x=>`<option value="${esc(x.animalId)}">${esc(x.animalId)} – ${esc(x.name||x.tag||x.animalId)}</option>`).join(''))}
 function field(name,label,type='text',required=false,extra=''){return `<div class="field"><label>${label}${required?' *':''}</label><input name="${name}" type="${type}" ${required?'required':''} ${extra}></div>`}
 function select(name,label,options,required=false){return `<div class="field"><label>${label}${required?' *':''}</label><select name="${name}" ${required?'required':''}>${options}</select></div>`}
@@ -155,7 +156,7 @@ async function editAnimal(key){let a=(await records('animals')).find(x=>x.key===
 function miniTable(heads,rowsHtml){return rowsHtml.length?`<div class="tablewrap"><table class="mini"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rowsHtml.join('')}</tbody></table></div>`:'<p class="muted">None recorded.</p>'}
 async function viewAnimal(key){
   let animals=await records('animals'),a=animals.find(x=>x.key===key);if(!a)return;let id=a.animalId,rec=await all();
-  let pick=t=>rec.filter(x=>x.type===t);
+  let pick=t=>rec.filter(x=>(ALIAS[t]||[t]).includes(x.type));
   let milk=pick('milk').filter(x=>x.animalId===id).sort((x,y)=>y.date.localeCompare(x.date));
   let health=pick('health').filter(x=>x.animalId===id).sort((x,y)=>y.date.localeCompare(x.date));
   let exp=pick('expenses').filter(x=>x.animalId===id).sort((x,y)=>y.date.localeCompare(x.date));
