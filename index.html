@@ -2,69 +2,183 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Martin Farm V1.2</title>
+<title>My Farm</title>
 <style>
-:root{--green:#174c3b;--green2:#236b50;--bg:#f4f7f5;--card:#fff;--ink:#1e2b25;--muted:#6b7971;--line:#e1e9e4;--red:#b33b35;--amber:#9a6812}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Arial,sans-serif}
-header{background:var(--green);color:white;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#d7e8df;font-size:13px}
-button,.btn{border:0;border-radius:8px;padding:10px 13px;background:var(--green2);color:white;font-weight:600;cursor:pointer}
-button.secondary{background:#e8efeb;color:var(--green)}button.danger{background:#fff0ef;color:var(--red)}button.small{padding:6px 9px;font-size:12px}
-nav{display:flex;gap:6px;padding:12px 18px;background:white;border-bottom:1px solid var(--line);overflow:auto}
-nav button{white-space:nowrap;background:transparent;color:#46574d}nav button.active{background:#e5f0e9;color:var(--green)}
-main{max-width:1200px;margin:22px auto;padding:0 18px}.page{display:none}.page.active{display:block}
-h2{font-size:22px;margin:0 0 15px}h3{font-size:16px;margin:0 0 12px}
+:root{--green:#0f5f3b;--green2:#1b7a4b;--bg:#f2f7f3;--card:#fff;--ink:#1b2a22;--muted:#68786f;--line:#e3ebe6;--red:#b33b35;--amber:#9a6812}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+h1,h2,h3,h4{margin:0}
+/* ---------- sidebar ---------- */
+.sidebar{position:fixed;inset:0 auto 0 0;width:236px;background:linear-gradient(180deg,#0c5a36 0%,#0f6a3f 55%,#23803f 100%);color:#fff;display:flex;flex-direction:column;z-index:20;overflow:hidden;transition:transform .25s}
+.brand{padding:22px 16px 12px;text-align:center}
+.logo{width:66px;height:66px;margin:0 auto 8px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:36px}
+.bname{font-size:23px;font-weight:700;letter-spacing:.2px}.btag{font-size:12px;color:#cfe8d8;margin-top:2px}
+.sidebar nav{display:flex;flex-direction:column;gap:4px;padding:12px;overflow:auto;background:none;border:0}
+.sidebar nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#e5f3ea;padding:11px 12px;border-radius:12px;font-weight:600;font-size:15px}
+.sidebar nav button span{width:24px;text-align:center;font-size:18px}
+.sidebar nav button:hover{background:rgba(255,255,255,.09)}
+.sidebar nav button.active{background:rgba(255,255,255,.2);color:#fff}
+.sidehills{margin-top:auto;line-height:0;opacity:.9}.sidehills svg{width:100%;height:auto}
+.scrim{display:none;position:fixed;inset:0;background:#0b1a1288;z-index:15}.scrim.show{display:block}
+/* ---------- content ---------- */
+.content{margin-left:236px;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 26px;background:#ffffffee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.burger{display:none;background:#e8f2ec;color:var(--green);padding:9px 12px;font-size:18px;line-height:1}
+.ptitle{display:flex;align-items:center;gap:12px;min-width:0}
+.picon{width:46px;height:46px;border-radius:50%;background:var(--green2);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.ptitle h1{font-size:22px;line-height:1.15}.ptitle p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.topright{display:flex;align-items:center;gap:10px}
+.usermenu{position:relative}
+.userchip{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 14px 5px 5px;color:var(--ink)}
+.avatar{width:34px;height:34px;border-radius:50%;background:#dcebe2;color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700}
+.uname{display:flex;flex-direction:column;text-align:left;line-height:1.15}.uname b{font-size:14px}.uname small{color:var(--muted);font-weight:500;font-size:12px}
+.menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px #0f2a1c26;min-width:250px;padding:8px;z-index:30}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);padding:10px 12px;border-radius:9px;font-weight:500}
+.menu button:hover{background:#eef5f0}
+.menuemail{padding:8px 12px 10px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);margin-bottom:6px;word-break:break-all}
+main{max-width:1280px;margin:0 auto;padding:22px 26px}
+.page{display:none}.page.active{display:block}
+.pagebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;flex:1}.filters input{max-width:340px}.filters select{max-width:210px}
+/* ---------- dashboard ---------- */
+.hero{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(120deg,#d4eaf6 0%,#e9f4dd 100%);padding:26px 28px;min-height:128px;margin-bottom:16px;border:1px solid #dbe9e0}
+.hero h2{font-size:27px;margin-bottom:4px;position:relative}.hero p{margin:0;color:#3d5448;position:relative}
+.herosvg{position:absolute;right:0;bottom:0;height:100%;width:58%;pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+.stat{display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;border:1px solid #0000000a}
+.sicon{width:52px;height:52px;border-radius:50%;background:#ffffffaa;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.slabel{font-size:13.5px;font-weight:600;opacity:.85}.sval{font-size:25px;font-weight:700;line-height:1.2}
+.s-green{background:linear-gradient(135deg,#e8f7ea,#cdeed6)}.s-blue{background:linear-gradient(135deg,#e6f3fe,#cce4fa)}
+.s-purple{background:linear-gradient(135deg,#f1eafc,#ddd0f6)}.s-amber{background:linear-gradient(135deg,#fff2df,#fde0b8)}
+.s-teal{background:linear-gradient(135deg,#e2f8f2,#c4efe3)}.s-dark{background:linear-gradient(135deg,#15693f,#0d5232);color:#fff}
+.s-dark .sicon{background:#ffffff26}
+.stats#metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2>*{min-width:0}
+.stats.mini .stat{padding:12px 14px;background:#fff;border:1px solid var(--line)}.stats.mini .sicon{width:40px;height:40px;font-size:20px;background:#eef5f0}.stats.mini .sval{font-size:20px}
+.grid2{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-bottom:14px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.phead h3{margin:0}.phead select{width:auto}
+.act{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.act:last-child{border-bottom:0}
+.aicon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.abody{flex:1;min-width:0}.atitle{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.asub{color:var(--muted);font-size:12.5px}
+.awhen{color:var(--muted);font-size:12px;text-align:right;white-space:nowrap}
+/* ---------- shared ---------- */
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--green2);color:white;font-weight:600;cursor:pointer;font:inherit;font-weight:600}
+button:hover{filter:brightness(1.06)}
+button.secondary{background:#e6f0ea;color:var(--green)}button.danger{background:#fff0ef;color:var(--red)}button.small{padding:6px 10px;font-size:12px}
+h2{font-size:22px}h3{font-size:16px;margin-bottom:12px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}
-.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
 .panel{margin-bottom:14px}
 .metric{font-size:25px;font-weight:700;margin-top:5px}.muted{color:var(--muted);font-size:13px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
-input,select,textarea{width:100%;padding:10px;border:1px solid #ccd8d0;border-radius:8px;background:white;font:inherit;color:var(--ink)}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfdcd3;border-radius:10px;background:white;font:inherit;color:var(--ink)}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}.field{margin-bottom:12px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.formgrid p{margin:0}
-table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600;background:#f8faf9}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.formgrid p{margin:0}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600;background:#f5faf6}
 table.mini{min-width:0}table.mini th,table.mini td{padding:7px 8px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:white}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:white}
 .empty{padding:25px;text-align:center;color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:#14251dcc;z-index:5;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}
-.dialog{background:white;border-radius:14px;padding:20px;width:min(820px,100%);max-height:90vh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
-.actions{display:flex;gap:7px;flex-wrap:wrap}.tag{display:inline-block;border-radius:20px;padding:3px 8px;background:#e8f2ec;color:var(--green);font-size:12px}.tag.warn{background:#fff4dc;color:var(--amber)}.tag.bad{background:#ffeded;color:var(--red)}
-.notice{padding:12px;border-radius:9px;background:#eef5f0;color:#365c48;margin:12px 0;font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.modal{display:none;position:fixed;inset:0;background:#14251dcc;z-index:40;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}
+.dialog{background:white;border-radius:18px;padding:20px;width:min(820px,100%);max-height:90vh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.tag{display:inline-block;border-radius:20px;padding:3px 10px;background:#e4f2ea;color:var(--green);font-size:12px;font-weight:600}.tag.warn{background:#fff4dc;color:var(--amber)}.tag.bad{background:#ffeded;color:var(--red)}
+.notice{padding:12px;border-radius:10px;background:#eef5f0;color:#365c48;margin:12px 0;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30px}
 .tree,.tree ul{list-style:none;margin:0;padding-left:24px;border-left:2px solid #cfe0d6}.tree{border-left:0;padding-left:0}
 .tree li{margin:8px 0}
 .tree .n{display:inline-block;background:#fff;border:1px solid var(--line);border-left:4px solid #999;border-radius:10px;padding:7px 11px;font-size:13px}
 .tree .n.F{border-left-color:#c2579a}.tree .n.M{border-left-color:#3b7bb3}.tree .n.U{border-style:dashed;color:var(--muted)}
 .tree .rel{color:var(--muted);font-size:12px}
-.legend span{display:inline-block;margin-right:14px;font-size:12px;color:var(--muted)}
+.legend{margin-bottom:6px}.legend span{display:inline-block;margin-right:14px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
-@media(max-width:600px){header{padding:15px}main{padding:0 12px;margin:16px auto}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:21px}}
-#authOverlay{display:none;position:fixed;inset:0;background:var(--green);z-index:30;align-items:center;justify-content:center;padding:16px}#authOverlay.open{display:flex}.authbox{background:#fff;border-radius:14px;padding:24px;width:min(380px,100%)}.authbox h2{margin:0 0 6px}
+/* ---------- sign-in ---------- */
+#authOverlay{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#0c5a36,#23803f);z-index:60;align-items:center;justify-content:center;padding:16px}#authOverlay.open{display:flex}
+.authbox{background:#fff;border-radius:18px;padding:26px;width:min(390px,100%)}.authbox .logo{background:#e4f2ea;margin-bottom:10px}.authbox h2{text-align:center;margin-bottom:4px}.authbox .sub{text-align:center;margin:0 0 16px}
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+ .sidebar{transform:translateX(-100%)}.sidebar.open{transform:none}
+ .content{margin-left:0}.burger{display:block}
+ .topbar{padding:10px 14px}main{padding:16px 14px}
+ .grid2{grid-template-columns:1fr}.uname,.userchip>span:last-child{display:none}.userchip{padding:4px}
+ .ptitle p{display:none}.ptitle h1{font-size:19px}.picon{width:38px;height:38px;font-size:18px}
+ #syncStatus{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .herosvg{width:70%;opacity:.35}.hero h2{font-size:22px}
+}
+@media(max-width:600px){.stats,.stats#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px;gap:10px}.sicon{width:40px;height:40px;font-size:20px}.sval{font-size:19px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:21px}}
 </style></head>
 <body>
-<header><div><h1>🐄 Martin Farm V1.2</h1><p>Simple farm records · Kenya · KES</p></div><div class="actions"><span id="syncStatus" class="tag">☁️ Local only</span><button class="secondary" id="exportBtn">Download backup</button><button class="secondary" id="importBtn">Restore backup</button><input id="importFile" type="file" accept="application/json" hidden><button class="secondary" id="signOutBtn" style="display:none">Sign out</button></div></header>
-<nav id="nav">
-<button class="active" data-page="dashboard">Dashboard</button><button data-page="animals">Animals</button><button data-page="milk">Milk</button><button data-page="health">Health & treatment</button><button data-page="breeding">Breeding</button><button data-page="expenses">Expenses</button><button data-page="sales">Sales</button><button data-page="reports">Reports</button>
-</nav>
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">🐄</div><div class="bname">My Farm</div><div class="btag">Plan • Manage • Grow</div></div>
+ <nav id="nav">
+  <button data-page="dashboard" class="active"><span>📊</span>Dashboard</button>
+  <button data-page="animals"><span>🐄</span>Animals</button>
+  <button data-page="milk"><span>🥛</span>Milk</button>
+  <button data-page="health"><span>🩺</span>Health &amp; Treatment</button>
+  <button data-page="breeding"><span>🌱</span>Breeding</button>
+  <button data-page="expenses"><span>💳</span>Expenses</button>
+  <button data-page="sales"><span>🛒</span>Sales</button>
+  <button data-page="reports"><span>📈</span>Reports</button>
+ </nav>
+ <div class="sidehills"><svg viewBox="0 0 236 120" preserveAspectRatio="xMidYMax slice"><path d="M0 70 Q60 30 120 62 T236 54 V120 H0Z" fill="#2f8f45" opacity=".55"/><path d="M0 92 Q70 60 130 88 T236 80 V120 H0Z" fill="#1c6f3a" opacity=".8"/><rect x="40" y="52" width="4" height="26" fill="#0b3f24"/><circle cx="42" cy="46" r="15" fill="#0f5a31"/><circle cx="54" cy="52" r="11" fill="#0f5a31"/><circle cx="31" cy="54" r="10" fill="#0f5a31"/><path d="M150 96h50" stroke="#0b3f24" stroke-width="2"/><path d="M155 96v-10M170 96v-10M185 96v-10M198 96v-10" stroke="#0b3f24" stroke-width="2"/></svg></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="content">
+<header class="topbar">
+ <div class="ptitle"><button class="burger" id="burger" aria-label="Menu">☰</button><div class="picon" id="pIcon">📊</div><div><h1 id="pTitle">Dashboard</h1><p id="pSub">Overview of your farm today</p></div></div>
+ <div class="topright"><span id="syncStatus" class="tag">☁️ Local only</span>
+  <div class="usermenu"><button class="userchip" id="userChip"><span class="avatar" id="avatar">M</span><span class="uname"><b id="uName">Martin</b><small id="uRole">Manager</small></span><span>▾</span></button>
+   <div class="menu" id="userMenu"><div class="menuemail" id="menuEmail">Not signed in</div>
+    <button id="profileBtn">✏️ Edit name &amp; role</button>
+    <button id="exportBtn">⬇️ Download backup</button>
+    <button id="importBtn">⬆️ Restore backup</button>
+    <button id="csvBtn">📄 Export records to CSV</button>
+    <button id="signOutBtn" style="display:none">🚪 Sign out</button>
+    <input id="importFile" type="file" accept="application/json" hidden>
+   </div></div>
+ </div>
+</header>
 <main>
-<section class="page active" id="dashboard"><h2>Farm dashboard</h2><div class="cards" id="metrics"></div><div class="panel"><h3>Upcoming treatment dates</h3><div id="dueList" class="muted">No treatment reminders yet.</div></div><div class="notice">Use the Download backup button regularly to keep a copy of your records.</div></section>
-<section class="page" id="animals"><div class="toolbar"><h2>Animal register</h2><button onclick="openForm('animal')">+ Add animal</button></div><div class="toolbar"><input id="animalSearch" placeholder="Search by animal ID, name or tag…" style="max-width:340px"><select id="animalFilter" style="max-width:190px"><option value="">All active and past animals</option><option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option></select></div><div class="tablewrap"><table><thead><tr><th>Animal ID</th><th>Name / tag</th><th>Breed</th><th>Sex</th><th>Born</th><th>Purpose</th><th>Status</th><th>Parents (sire / dam)</th><th></th></tr></thead><tbody id="animalRows"></tbody></table></div></section>
-<section class="page" id="milk"><div class="toolbar"><h2>Milk production</h2><button onclick="openForm('milk')">+ Record milk</button></div><div class="cards" id="milkMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Cow</th><th>Morning (L)</th><th>Evening (L)</th><th>Total (L)</th><th>Sold (L)</th><th>Retained (L)</th></tr></thead><tbody id="milkRows"></tbody></table></div></section>
-<section class="page" id="health"><div class="toolbar"><h2>Health & treatment</h2><button onclick="openForm('health')">+ Add health record</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Problem / diagnosis</th><th>Treatment</th><th>Next date</th><th>Status</th></tr></thead><tbody id="healthRows"></tbody></table></div></section>
-<section class="page" id="breeding"><div class="toolbar"><h2>Breeding & births</h2><button onclick="openForm('breeding')">+ Record mating / birth</button></div>
-<div class="panel"><div class="toolbar" style="margin-top:0"><h3 style="margin:0">🌳 Family tree</h3><select id="treeAnimal" style="max-width:320px"></select></div>
+<section class="page active" id="dashboard">
+ <div class="hero"><h2 id="heroTitle">Welcome back</h2><p>Here's what's happening on your farm today.</p>
+  <svg class="herosvg" viewBox="0 0 600 140" preserveAspectRatio="xMaxYMax slice"><circle cx="520" cy="38" r="20" fill="#fff6c9"/><path d="M0 112 Q110 62 220 104 T420 92 T600 100 V140 H0Z" fill="#c4e2ad"/><path d="M0 128 Q150 88 300 122 T600 116 V140 H0Z" fill="#8fc676"/><rect x="438" y="84" width="5" height="34" fill="#6b4a2b"/><circle cx="440" cy="76" r="22" fill="#3f9a4f"/><circle cx="458" cy="86" r="15" fill="#3f9a4f"/><circle cx="424" cy="88" r="14" fill="#3f9a4f"/></svg></div>
+ <div class="stats" id="metrics"></div>
+ <div class="stats mini" id="metrics2"></div>
+ <div class="grid2">
+  <div class="panel" style="margin:0"><div class="phead"><h3>Recent activities</h3></div><div id="activity"></div></div>
+  <div class="panel" style="margin:0"><div class="phead"><h3>Farm performance</h3><select id="perfYear"></select></div><div class="legend"><span><i style="background:#1f8a4c"></i>Revenue</span><span><i style="background:#f08a24"></i>Cost</span></div><div id="perfChart"></div></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><h3>Upcoming treatment dates</h3><div id="dueList" class="muted">No treatment reminders yet.</div></div>
+ <div class="notice">Your records sync to the cloud. Use <b>Download backup</b> in the user menu (top right) for an extra copy now and then.</div>
+</section>
+
+<section class="page" id="animals"><div class="pagebar"><div class="filters"><input id="animalSearch" placeholder="Search by animal ID, name or tag…"><select id="animalFilter"><option value="">All active and past animals</option><option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option></select></div><button onclick="openForm('animal')">+ Add animal</button></div><div class="tablewrap"><table><thead><tr><th>Animal ID</th><th>Name / tag</th><th>Breed</th><th>Sex</th><th>Born</th><th>Purpose</th><th>Status</th><th>Parents (sire / dam)</th><th></th></tr></thead><tbody id="animalRows"></tbody></table></div></section>
+
+<section class="page" id="milk"><div class="pagebar"><div></div><button onclick="openForm('milk')">+ Record milk</button></div><div class="cards" id="milkMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Cow</th><th>Morning (L)</th><th>Evening (L)</th><th>Total (L)</th><th>Sold (L)</th><th>Retained (L)</th></tr></thead><tbody id="milkRows"></tbody></table></div></section>
+
+<section class="page" id="health"><div class="pagebar"><div></div><button onclick="openForm('health')">+ Add health record</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Problem / diagnosis</th><th>Treatment</th><th>Next date</th><th>Status</th></tr></thead><tbody id="healthRows"></tbody></table></div></section>
+
+<section class="page" id="breeding"><div class="pagebar"><div></div><button onclick="openForm('breeding')">+ Record mating / birth</button></div>
+<div class="panel"><div class="phead"><h3>🌳 Family tree</h3><select id="treeAnimal" style="max-width:320px"></select></div>
 <p class="muted" style="margin-top:0">Built from the Father / Mother set on each animal. To link a calf to its mother, use Animals → View → Edit and choose the mother (and father).</p>
 <div class="legend"><span><i style="background:#c2579a"></i>Female</span><span><i style="background:#3b7bb3"></i>Male</span><span><i style="background:#999"></i>Unknown</span></div>
 <div id="treeBox" style="margin-top:12px"></div></div>
 <h3>Breeding events</h3>
 <div class="tablewrap"><table><thead><tr><th>Date</th><th>Event</th><th>Female</th><th>Bull / sire</th><th>Calf</th><th>Notes</th></tr></thead><tbody id="breedingRows"></tbody></table></div></section>
-<section class="page" id="expenses"><div class="toolbar"><h2>Farm expenses</h2><button onclick="openForm('expense')">+ Add expense</button></div><div class="cards" id="expenseMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Animal</th><th>Amount (KES)</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
-<section class="page" id="sales"><div class="toolbar"><h2>Animal sales</h2><button onclick="openForm('sale')">+ Record sale</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Buyer</th><th>Price (KES)</th><th>Payment status</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
-<section class="page" id="reports"><h2>Farm reports</h2><div class="cards" id="reportMetrics"></div><div class="panel"><h3>About your records</h3><p class="muted">These totals are calculated from the records you enter. They are not estimates of animal market value or accounting profit.</p><button onclick="exportCSV()">Export records to CSV</button></div></section>
-</main><footer>Records sync to your Martin Farm cloud account and are also kept on this device. Download a backup now and then for an extra copy.</footer>
+
+<section class="page" id="expenses"><div class="pagebar"><div></div><button onclick="openForm('expense')">+ Add expense</button></div><div class="cards" id="expenseMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Animal</th><th>Amount (KES)</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
+
+<section class="page" id="sales"><div class="pagebar"><div></div><button onclick="openForm('sale')">+ Record sale</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Buyer</th><th>Price (KES)</th><th>Payment status</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
+
+<section class="page" id="reports"><div class="cards" id="reportMetrics"></div><div class="panel"><h3>About your records</h3><p class="muted">These totals are calculated from the records you enter. They are not estimates of animal market value or accounting profit.</p><button onclick="exportCSV()">Export records to CSV</button></div></section>
+</main>
+<footer>Records sync to your My Farm cloud account and are also kept on this device.</footer>
+</div>
+
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h3 id="formTitle" style="margin:0">Add record</h3><button class="secondary" onclick="closeModal()">Close</button></div><form id="recordForm"><div id="formFields"></div><div class="actions"><button type="submit" id="saveBtn">Save record</button><button type="button" class="secondary" onclick="closeModal()">Cancel</button></div></form><div id="viewBox" style="display:none"></div></div></div>
-<div id="authOverlay"><div class="authbox"><h2>🐄 Martin Farm</h2><p class="muted" style="margin-top:0">Sign in to sync your farm records across your devices.</p><form id="authForm"><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="authPass" type="password" required minlength="6" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="secondary" id="signUpBtn">Create account</button></div></form><p style="margin:12px 0 0"><button type="button" class="small secondary" id="resetBtn">Forgot password?</button></p><p id="authMsg" style="color:var(--red);font-size:13px;min-height:18px"></p></div></div>
+
+<div id="authOverlay"><div class="authbox"><div class="logo">🐄</div><h2>My Farm</h2><p class="muted sub">Sign in to sync your farm records across your devices.</p><form id="authForm"><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="authPass" type="password" required minlength="6" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="secondary" id="signUpBtn">Create account</button></div></form><p style="margin:12px 0 0"><button type="button" class="small secondary" id="resetBtn">Forgot password?</button></p><p id="authMsg" style="color:var(--red);font-size:13px;min-height:18px"></p></div></div>
+
+<script src="firebase-config.js"></script>
 <script>
 const DB_NAME='SahiwalFarmManager', STORE='records'; // DB name kept so existing data carries over
 let db, currentType='', editing=null;
@@ -77,7 +191,7 @@ window.cloud={set(){},del(){}};
 async function save(obj){await idbPut(obj);window.cloud.set(obj)}
 function idbDelete(key){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
 async function remove(key){await idbDelete(key);window.cloud.del(key)}
-const fmt=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
+const fmt=n=>'KES '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
 const ALIAS={animals:['animals','animal'],expenses:['expenses','expense'],sales:['sales','sale']};
@@ -135,8 +249,8 @@ box.innerHTML=`<h4 style="margin:0 0 6px">Ancestors (parents, grandparents…)</
 async function render(){let a=await records('animals'),m=await records('milk'),h=await records('health'),b=await records('breeding'),ex=await records('expenses'),s=await records('sales');
 a.sort((x,y)=>String(x.animalId).localeCompare(String(y.animalId)));
 let active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),bulls=active.filter(x=>x.sex==='Male').length,cows=active.filter(x=>x.sex==='Female').length;
-let spent=ex.reduce((t,x)=>t+ +x.amount,0)+a.filter(x=>x.origin==='Purchased').reduce((t,x)=>t+ +x.purchasePrice,0);
-document.getElementById('metrics').innerHTML=[['Active animals',active.length],['Female cattle',cows],['Male cattle',bulls],['Milk today',m.filter(x=>x.date===today()).reduce((t,x)=>t+ +x.morning+ +x.evening,0).toFixed(1)+' L'],['Total spent (incl. animal purchases)',fmt(spent)],['Animals sold',s.length]].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');
+let spent=ex.reduce((t,x)=>t+ +x.amount,0)+h.reduce((t,x)=>t+ +x.cost,0)+a.filter(x=>x.origin==='Purchased').reduce((t,x)=>t+ +x.purchasePrice,0);
+await renderDashboard({a,m,h,ex,s,active,cows,bulls,spent});
 let due=h.filter(x=>x.nextDate&&x.status!=='Completed').sort((x,y)=>x.nextDate.localeCompare(y.nextDate));document.getElementById('dueList').innerHTML=due.length?due.map(x=>`<p><b>${esc(x.animalId)}</b> – ${esc(x.treatment||x.problem)} · ${esc(x.nextDate)} ${x.nextDate<today()?'<span class="tag bad">Overdue</span>':'<span class="tag warn">Upcoming</span>'}</p>`).join(''):'No treatment reminders yet.';
 let search=(document.getElementById('animalSearch')?.value||'').toLowerCase(),filter=document.getElementById('animalFilter')?.value||'';
 document.getElementById('animalRows').innerHTML=rows(a.filter(x=>(!filter||x.status===filter)&&[x.animalId,x.name,x.tag,x.breed].join(' ').toLowerCase().includes(search)).map(x=>`<tr><td><b>${esc(x.animalId)}</b></td><td>${esc(x.name||'—')}<br><span class="muted">${esc(x.tag||'')}</span></td><td>${esc(x.breed||'Not recorded')}</td><td>${esc(x.sex)}</td><td>${esc(x.dob||'—')}</td><td>${esc(x.purpose||'—')}</td><td><span class="tag ${x.status==='Sick'?'warn':x.status==='Deceased'?'bad':''}">${esc(x.status||'Active')}</span></td><td>${esc(x.sire||'—')} / ${esc(x.dam||'—')}</td><td><div class="actions"><button class="small" onclick="viewAnimal('${x.key}')">View</button><button class="small secondary" onclick="editAnimal('${x.key}')">Edit</button><button class="small danger" onclick="deleteRecord('${x.key}')">Delete</button></div></td></tr>`),9);
@@ -195,29 +309,99 @@ async function viewAnimal(key){
   document.getElementById('modal').classList.add('open');
 }
 async function deleteRecord(key){if(confirm('Delete this record? This cannot be undone unless you have a backup.')){await remove(key);render()}}
-document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));});
 document.getElementById('animalSearch').addEventListener('input',render);document.getElementById('animalFilter').addEventListener('change',render);document.getElementById('treeAnimal').addEventListener('change',render);
 document.getElementById('exportBtn').onclick=async()=>{let data=await all(),blob=new Blob([JSON.stringify({app:'Martin Farm',version:2,exportedAt:new Date().toISOString(),records:data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='martin-farm-backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
 document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.records))throw Error();if(!confirm('Restore backup? Existing records with matching IDs will be replaced.'))return;let have=await records('animals');for(let r of obj.records){if(r.type==='animal'||r.type==='animals'){for(let o of have.filter(x=>x.animalId===r.animalId&&x.key!==r.key))await remove(o.key)}await save(r)}await render();alert('Backup restored.')}catch{alert('This backup file could not be read.')}e.target.value=''};
 async function exportCSV(){let data=await all(),lines=['Type,Date,Animal ID,Description,Amount KES,Details'];for(let x of data){let vals=[x.type,x.date||x.dob||'',x.animalId||'',x.description||x.problem||x.event||'',x.amount||x.price||x.purchasePrice||'',JSON.stringify(x)];lines.push(vals.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));}let blob=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='martin-farm-records.csv';a.click();URL.revokeObjectURL(a.href)}
+/* ---------- My Farm UI: navigation, user menu, dashboard ---------- */
+const PAGES={dashboard:['📊','Dashboard','Overview of your farm today'],animals:['🐄','Animals','View and manage your farm animals'],milk:['🥛','Milk','Track daily milk production'],health:['🩺','Health & Treatment','Treatments, diagnoses and reminders'],breeding:['🌱','Breeding & Family Tree','Explore lineage and breeding history'],expenses:['💳','Expenses','Record and review farm spending'],sales:['🛒','Sales','Animal sales and payments'],reports:['📈','Reports','Farm totals and exports']};
+function closeSide(){document.getElementById('sidebar').classList.remove('open');document.getElementById('scrim').classList.remove('show')}
+function go(p,fromHash){if(!PAGES[p])p='dashboard';
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
+ document.getElementById('pIcon').textContent=PAGES[p][0];document.getElementById('pTitle').textContent=PAGES[p][1];document.getElementById('pSub').textContent=PAGES[p][2];
+ document.title=PAGES[p][1]+' · My Farm';closeSide();
+ if(!fromHash){try{history.replaceState(null,'','#'+p)}catch(e){}}
+ window.scrollTo(0,0)}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+document.getElementById('burger').onclick=()=>{document.getElementById('sidebar').classList.toggle('open');document.getElementById('scrim').classList.toggle('show')};
+document.getElementById('scrim').onclick=closeSide;
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),true));
+go(location.hash.slice(1)||'dashboard',true);
+
+const menuEl=document.getElementById('userMenu');
+document.getElementById('userChip').onclick=e=>{e.stopPropagation();menuEl.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!menuEl.contains(e.target))menuEl.classList.remove('open')});
+menuEl.addEventListener('click',e=>{if(e.target.closest('button'))menuEl.classList.remove('open')});
+document.getElementById('csvBtn').onclick=()=>exportCSV();
+document.getElementById('profileBtn').onclick=async()=>{
+ const cur=(await records('settings')).find(x=>x.key==='profile')||{name:'Martin',role:'Manager'};
+ const n=prompt('Your name',cur.name);if(n===null)return;
+ const r=prompt('Your role (for example Manager or Owner)',cur.role);if(r===null)return;
+ await save({key:'profile',type:'settings',name:n.trim()||'Martin',role:r.trim()||'Manager',createdAt:cur.createdAt||new Date().toISOString()});
+ await render()};
+
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monthIdx=d=>d&&String(d).length>=7?+String(d).slice(5,7)-1:-1;
+function perfData(year,c){const rev=Array(12).fill(0),cost=Array(12).fill(0),add=(arr,d,v)=>{if(String(d||'').slice(0,4)===year){const i=monthIdx(d);if(i>=0&&i<12)arr[i]+= +v||0}};
+ c.s.forEach(x=>add(rev,x.date,x.price));
+ c.ex.forEach(x=>add(cost,x.date,x.amount));
+ c.h.forEach(x=>add(cost,x.date,x.cost));
+ c.a.filter(x=>x.origin==='Purchased').forEach(x=>add(cost,x.acquisitionDate||(x.createdAt||'').slice(0,10),x.purchasePrice));
+ return {rev,cost}}
+function drawChart(rev,cost){
+ const box=document.getElementById('perfChart'),W=Math.max(300,Math.round(box.clientWidth||720)),narrow=W<500,H=narrow?240:300,L=narrow?40:58,R=8,T=12,B=30,iw=W-L-R,ih=H-T-B,max=Math.max(...rev,...cost);
+ if(!(max>0))return '<div class="empty">No revenue or costs recorded for this year yet.</div>';
+ const raw=max/4,pw=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/pw,nf=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10,step=nf*pw,top=step*4;
+ const y=v=>T+ih-(v/top)*ih,gw=iw/12,bw=Math.min(18,gw*.32);
+ const lab=v=>v>=1e6?+(v/1e6).toFixed(2)+'M':v>=1e3?+(v/1e3).toFixed(1)+'K':v;
+ let g='';
+ for(let i=0;i<=4;i++){const v=step*i,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#e3ebe6"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#68786f">${lab(v)}</text>`}
+ MONTHS.forEach((mn,i)=>{const cx=L+gw*i+gw/2;g+=`<text x="${cx}" y="${H-10}" text-anchor="middle" font-size="11" fill="#68786f">${narrow?mn.charAt(0):mn}</text>`;
+  [[rev[i],-bw-1,'#1f8a4c','Revenue'],[cost[i],1,'#f08a24','Cost']].forEach(([v,dx,col,nm])=>{if(v>0){const yy=y(v);g+=`<rect x="${cx+dx}" y="${yy}" width="${bw}" height="${T+ih-yy}" rx="3" fill="${col}"><title>${mn} – ${nm}: ${fmt(v)}</title></rect>`}})});
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monthly revenue and cost">${g}</svg>`}
+const statCard=(cls,icon,label,val)=>`<div class="stat ${cls}"><div class="sicon">${icon}</div><div><div class="slabel">${label}</div><div class="sval">${val}</div></div></div>`;
+function whenText(r){const w=r.createdAt||r.date||r.acquisitionDate||r.dob;if(!w)return '';const d=new Date(w);if(isNaN(d))return esc(String(w));const ds=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});return r.createdAt?ds+'<br>'+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):ds}
+function activityItems(rec){const out=[];
+ for(const r of rec){let t=r.type,ic,bg,title,sub='';
+  if(t==='animal'||t==='animals'){ic='🐄';bg='#d9f1e0';title='Animal added – '+esc(r.animalId)+(r.name?' ('+esc(r.name)+')':'');sub=r.origin==='Purchased'?'Purchased':'Born on farm'}
+  else if(t==='milk'){ic='🥛';bg='#dcecfb';title='Milk recorded – '+esc(r.animalId);sub=((+r.morning||0)+(+r.evening||0)).toFixed(1)+' L'}
+  else if(t==='health'){ic='🩺';bg='#eadcf8';title='Treatment – '+esc(r.animalId);sub=esc(r.problem||'')}
+  else if(t==='breeding'){ic='🌱';bg='#fde8c8';title=esc(r.event||'Breeding')+' – '+esc(r.femaleId||'');sub=r.calfId?'Calf '+esc(r.calfId):''}
+  else if(t==='expense'||t==='expenses'){ic='💳';bg='#d6f1ea';title='Expense – '+esc(r.description||r.category||'');sub=fmt(r.amount)}
+  else if(t==='sale'||t==='sales'){ic='🛒';bg='#fde0d2';title='Sold – '+esc(r.animalId);sub=fmt(r.price)+(r.buyer?' · '+esc(r.buyer):'')}
+  else continue;
+  out.push({k:r.createdAt||r.date||'',html:`<div class="act"><div class="aicon" style="background:${bg}">${ic}</div><div class="abody"><div class="atitle">${title}</div><div class="asub">${sub}</div></div><div class="awhen">${whenText(r)}</div></div>`})}
+ return out.sort((x,y)=>String(y.k).localeCompare(String(x.k))).slice(0,8).map(x=>x.html).join('')}
+async function renderDashboard(c){
+ const prof=(await records('settings')).find(x=>x.key==='profile')||{name:'Martin',role:'Manager'};
+ document.getElementById('uName').textContent=prof.name;document.getElementById('uRole').textContent=prof.role;
+ document.getElementById('avatar').textContent=(prof.name||'M').trim().charAt(0).toUpperCase();
+ document.getElementById('heroTitle').textContent='Welcome back, '+prof.name;
+ const revenue=c.s.reduce((t,x)=>t+ +x.price,0),net=revenue-c.spent;
+ document.getElementById('metrics').innerHTML=statCard('s-green','🐄','Active animals',c.active.length)+statCard('s-blue','🐮','Female cattle',c.cows)+statCard('s-purple','🐂','Male cattle',c.bulls)+statCard('s-amber','💰','Total cost',fmt(c.spent))+statCard('s-teal','📈','Revenue',fmt(revenue))+statCard('s-dark','⚖️','Net flow (income − cost)',fmt(net));
+ const due=c.h.filter(x=>x.nextDate&&x.status!=='Completed'&&x.nextDate<=today()).length;
+ document.getElementById('metrics2').innerHTML=statCard('','🥛','Milk today',c.m.filter(x=>x.date===today()).reduce((t,x)=>t+ +x.morning+ +x.evening,0).toFixed(1)+' L')+statCard('','🏷️','Animals sold',c.s.length)+statCard('','🤒','Sick animals',c.a.filter(x=>x.status==='Sick').length)+statCard('','⏰','Treatments due / overdue',due);
+ const rec=await all();document.getElementById('activity').innerHTML=activityItems(rec)||'<div class="empty">No activity yet. Add an animal or record to get started.</div>';
+ const sel=document.getElementById('perfYear'),thisYear=String(new Date().getFullYear()),cur=sel.value||thisYear,years=new Set([thisYear]);
+ const allDates=[...c.s.map(x=>x.date),...c.ex.map(x=>x.date),...c.h.map(x=>x.date),...c.a.map(x=>x.acquisitionDate)];allDates.forEach(d=>{if(d&&String(d).length>=4&&/^\d{4}/.test(d))years.add(String(d).slice(0,4))});
+ const list=[...years].sort().reverse();sel.innerHTML=list.map(y=>`<option value="${y}">${y}</option>`).join('');sel.value=list.includes(cur)?cur:thisYear;
+ window.__pd=perfData(sel.value,c);document.getElementById('perfChart').innerHTML=drawChart(window.__pd.rev,window.__pd.cost)}
+let __rt;window.addEventListener('resize',()=>{clearTimeout(__rt);__rt=setTimeout(()=>{if(window.__pd)document.getElementById('perfChart').innerHTML=drawChart(window.__pd.rev,window.__pd.cost)},150)});
+document.getElementById('perfYear').addEventListener('change',render);
+
+
 window.appReady=(async()=>{await openDB();await render()})();window.appReady.catch(e=>alert('Could not open the local farm database: '+e.message));
+
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDe8Ots_bDdv8wP2UsKuTFn1audL6rQURU",
-  authDomain: "martin-farm.firebaseapp.com",
-  projectId: "martin-farm",
-  storageBucket: "martin-farm.firebasestorage.app",
-  messagingSenderId: "1088217516033",
-  appId: "1:1088217516033:web:cb454d273a091646515800",
-  measurementId: "G-RJ57H81S2B"
-};
+/* ====== PASTE YOUR FIREBASE CONFIG HERE (from Firebase > Project settings > Your apps) ====== */
+const firebaseConfig=window.FIREBASE_CONFIG||{apiKey:"PASTE_API_KEY"};
 /* ============================================================================================= */
 
 const $=id=>document.getElementById(id);
@@ -254,10 +438,10 @@ async function init(){
   onAuthStateChanged(auth,async user=>{
     if(unsub){unsub();unsub=null}
     col=null;
-    if(!user){$('signOutBtn').style.display='none';$('authOverlay').classList.add('open');setStatus('☁️ Signed out','warn');return}
+    if(!user){{const em=document.getElementById('menuEmail');if(em)em.textContent='Not signed in'}$('signOutBtn').style.display='none';$('authOverlay').classList.add('open');setStatus('☁️ Signed out','warn');return}
     $('authOverlay').classList.remove('open');$('signOutBtn').style.display='';
     $('authPass').value='';msg('');
-    uid=user.uid;
+    uid=user.uid;{const em=document.getElementById('menuEmail');if(em)em.textContent=user.email||'Signed in'}
     const last=localStorage.getItem('mf_uid');
     if(last&&last!==uid)await idbClear();
     localStorage.setItem('mf_uid',uid);
@@ -272,5 +456,6 @@ async function init(){
   });
 }
 init();
+
 </script>
 </body></html>
