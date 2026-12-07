@@ -103,9 +103,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 .tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#fff;color:#3d5448;border:1px solid var(--line);border-radius:12px}.tabs button.on{background:var(--green2);color:#fff;border-color:var(--green2)}
 .rgrid{display:grid;grid-template-columns:1.4fr 1.1fr 1fr;gap:14px;margin-bottom:14px}.rgrid>*{min-width:0}
 .rgrid2{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-bottom:14px}.rgrid2>*{min-width:0}
-.rgrid .panel,.rgrid2 .panel{margin:0}.legend.inl{margin:0}
+.rgrid .panel,.rgrid2 .panel{margin:0}.rgrid table,.rgrid2 table{min-width:0}.rgrid2 th,.rgrid2 td{padding:9px 8px}.legend.inl{margin:0}
 .donutwrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}.dlegend div{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.dlegend i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.barlist .bl{display:grid;grid-template-columns:130px 1fr 80px;align-items:center;gap:10px;margin:8px 0;font-size:13px}.barlist .bar{height:10px;background:#e8f1ec;border-radius:6px;overflow:hidden}.barlist .bar i{display:block;height:100%;background:var(--green2)}
+.barlist .bl{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:10px;margin:8px 0;font-size:13px}.barlist .bar{height:10px;background:#e8f1ec;border-radius:6px;overflow:hidden}.barlist .bar i{display:block;height:100%;background:var(--green2)}
 .insight{display:grid;grid-template-columns:1fr 1fr;gap:16px}.insight .big{font-size:20px;font-weight:700}.insight .vs{border-left:1px solid var(--line);padding-left:16px}
 .treegrid{display:grid;grid-template-columns:1fr 340px;gap:14px;margin-bottom:14px}.treegrid>*{min-width:0}
 .treescroll{overflow:auto;padding:6px 4px 14px}
@@ -131,7 +131,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 .calves{background:#eef7f1;border-radius:12px;padding:12px;margin-top:12px}.calves h4{margin:0 0 8px}.calves .calf{padding:7px 0;border-top:1px solid #dcebe2}.calves .calf:first-of-type{border-top:0}
 @media print{.sidebar,.topbar,.scrim,footer,.noprint{display:none!important}.content{margin:0}main{padding:0}body{background:#fff}.treescroll{overflow:visible}.panel,.stat,.tcard{break-inside:avoid}.page{display:none}.page.active{display:block}}
 @media(max-width:1100px){.rgrid{grid-template-columns:1fr 1fr}.treegrid{grid-template-columns:1fr}}
-@media(max-width:700px){.filterbar>label{display:none}.rgrid,.rgrid2,.insight{grid-template-columns:1fr}.insight .vs{border-left:0;padding-left:0}.barlist .bl{grid-template-columns:90px 1fr 60px}}
+@media(max-width:700px){.filterbar>label{display:none}.rgrid,.rgrid2,.insight{grid-template-columns:1fr}.insight .vs{border-left:0;padding-left:0}.barlist .bl{grid-template-columns:100px 1fr 95px}}
 /* ---------- sign-in ---------- */
 #authOverlay{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#0c5a36,#23803f);z-index:60;align-items:center;justify-content:center;padding:16px}#authOverlay.open{display:flex}
 .authbox{background:#fff;border-radius:18px;padding:26px;width:min(390px,100%)}.authbox .logo{background:#e4f2ea;margin-bottom:10px}.authbox h2{text-align:center;margin-bottom:4px}.authbox .sub{text-align:center;margin:0 0 16px}
@@ -214,12 +214,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
  <div class="tablewrap"><table><thead><tr><th>Date</th><th>Event</th><th>Animal tag</th><th>Animal name</th><th>Partner tag</th><th>Partner name</th><th>Notes</th></tr></thead><tbody id="breedEvents"></tbody></table></div></div>
 </section>
 
-<section class="page" id="expenses"><div class="pagebar"><div></div><button onclick="openForm('expense')">+ Add expense</button></div><div class="cards" id="expenseMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Animal</th><th>Amount (KES)</th><th>Actions</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
+<section class="page" id="expenses"><div class="pagebar"><div></div><button onclick="openForm('expense')">+ Add expense</button></div><div class="cards" id="expenseMetrics"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Animal</th><th>Amount (KES)</th><th>Actions</th></tr></thead><tbody id="expenseRows"></tbody></table></div><div class="pager" id="expensePager"></div></section>
 
 <section class="page" id="sales"><div class="pagebar"><div></div><button onclick="openForm('sale')">+ Record sale</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Buyer</th><th>Price (KES)</th><th>Payment status</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
 
 <section class="page" id="reports">
- <div class="pagebar noprint"><div class="tabs" id="repTabs"><button data-tab="overview" class="on">Overview</button><button data-tab="animals">Animals</button><button data-tab="breeding">Breeding</button><button data-tab="milk">Milk Production</button><button data-tab="sales">Sales</button><button data-tab="expenses">Expenses</button><button data-tab="health">Health</button></div>
+ <div class="pagebar noprint"><div class="tabs" id="repTabs"><button data-tab="overview" class="on">Overview</button><button data-tab="animals">Animals</button><button data-tab="breeding">Breeding</button><button data-tab="milk">Milk Production</button><button data-tab="sales">Sales</button><button data-tab="cost">Cost</button><button data-tab="health">Health</button></div>
   <div class="actions"><select id="repPeriod" style="width:auto"><option value="12m">Last 12 Months</option><option value="6m">Last 6 Months</option><option value="3m">Last 3 Months</option><option value="30d">Last 30 Days</option><option value="year">This Year</option></select><button class="secondary" onclick="window.print()">⬇️ Export Report</button></div></div>
  <div id="repBody"></div>
 </section>
@@ -305,7 +305,7 @@ async function render(){const my=++renderSeq;let a=await records('animals'),m=aw
 if(my!==renderSeq)return;
 a.sort((x,y)=>String(x.animalId).localeCompare(String(y.animalId)));
 let active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),bulls=active.filter(x=>x.sex==='Male').length,cows=active.filter(x=>x.sex==='Female').length;
-let spent=ex.reduce((t,x)=>t+ +x.amount,0)+h.reduce((t,x)=>t+ +x.cost,0)+a.filter(x=>x.origin==='Purchased').reduce((t,x)=>t+ +x.purchasePrice,0);
+let spent=ex.reduce((t,x)=>t+ +x.amount,0)+a.filter(x=>x.origin==='Purchased').reduce((t,x)=>t+ +x.purchasePrice,0);
 window.D={a,m,h,b,ex,s};await renderDashboard({a,m,h,ex,s,active,cows,bulls,spent});
 let due=h.filter(x=>x.nextDate&&x.status!=='Completed').sort((x,y)=>x.nextDate.localeCompare(y.nextDate));document.getElementById('dueList').innerHTML=due.length?due.map(x=>`<p><b>${esc(x.animalId)}</b> – ${esc(x.treatment||x.problem)} · ${esc(x.nextDate)} ${x.nextDate<today()?'<span class="tag bad">Overdue</span>':'<span class="tag warn">Upcoming</span>'}</p>`).join(''):'No treatment reminders yet.';
 renderAnimals();
@@ -405,7 +405,10 @@ $id('profileBtn').onclick=async()=>{
 const iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
 const fmtDate=s=>{const d=parseD(s);return d?d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):(s?esc(s):'—')};
-const incDate=r=>String(r.date||r.acquisitionDate||r.dob||(r.createdAt||'').slice(0,10)||'').slice(0,10);
+const addedDate=x=>String((x.origin==='Purchased'?(x.acquisitionDate||x.dob):(x.dob||x.acquisitionDate))||(x.createdAt||'').slice(0,10)||'').slice(0,10);
+const incDate=r=>(r.type==='animal'||r.type==='animals')?addedDate(r):String(r.date||r.acquisitionDate||r.dob||(r.createdAt||'').slice(0,10)||'').slice(0,10);
+const NEWC='New cattle (cost of buying)';
+function costItemsFrom(ex,a){const out=ex.map(r=>({d:r.date,cat:r.category||'Other',desc:r.description||'',amt:+r.amount||0,who:r.animalId||''}));a.forEach(x=>{if(x.origin==='Purchased'&&+x.purchasePrice>0)out.push({d:addedDate(x),cat:NEWC,desc:'Bought '+x.animalId+(x.name?' ('+x.name+')':''),amt:+x.purchasePrice,who:x.animalId})});return out}
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const monthKeys=(n,off)=>{const d=new Date(),k=[];for(let i=n-1;i>=0;i--){const t=new Date(d.getFullYear(),d.getMonth()-off-i,1);k.push(t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0'))}return k};
 const dayKeys=(n,off)=>{const d=new Date(),k=[];for(let i=n-1;i>=0;i--)k.push(iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-off-i)));return k};
@@ -436,8 +439,7 @@ function actList(rec){const out=[];
 
 /* ---------- dashboard ---------- */
 function perfData(year,c){const rev=Array(12).fill(0),cost=Array(12).fill(0),add=(arr,d,v)=>{if(String(d||'').slice(0,4)===year){const i=+String(d).slice(5,7)-1;if(i>=0&&i<12)arr[i]+= +v||0}};
- c.s.forEach(x=>add(rev,x.date,x.price));c.ex.forEach(x=>add(cost,x.date,x.amount));c.h.forEach(x=>add(cost,x.date,x.cost));
- c.a.filter(x=>x.origin==='Purchased').forEach(x=>add(cost,x.acquisitionDate||(x.createdAt||'').slice(0,10),x.purchasePrice));
+ c.s.forEach(x=>add(rev,x.date,x.price));costItemsFrom(c.ex,c.a).forEach(i=>add(cost,i.d,i.amt));
  return {rev,cost}}
 function drawChart(rev,cost){
  const box=$id('perfChart'),W=Math.max(300,Math.round(box.clientWidth||720)),narrow=W<500,H=narrow?240:300,L=narrow?40:58,R=8,T=12,B=30,iw=W-L-R,ih=H-T-B,max=Math.max(...rev,...cost);
@@ -451,8 +453,8 @@ function renderDashboardChart(){if(!window.__pdc)return;const sel=$id('perfYear'
 async function renderDashboard(c){
  const prof=(await records('settings')).find(x=>x.key==='profile')||{name:'Martin',role:'Manager'};
  $id('uName').textContent=prof.name;$id('uRole').textContent=prof.role;$id('avatar').textContent=(prof.name||'M').trim().charAt(0).toUpperCase();$id('heroTitle').textContent='Welcome back, '+prof.name;
- const yr=new Date().getFullYear(),pdy=perfData(String(yr),c),yCost=sum(pdy.cost),revenue=sum(pdy.rev),net=revenue-yCost;
- $id('metrics').innerHTML=statCard('s-green','🐄','Active animals',c.active.length)+statCard('s-blue','🐮','Female cattle',c.cows)+statCard('s-purple','🐂','Male cattle',c.bulls)+statCard('s-amber','💰','Total cost · '+yr,fmt(yCost))+statCard('s-teal','📈','Revenue · '+yr,fmt(revenue))+statCard('s-dark','⚖️','Net flow · '+yr,fmt(net));
+ const yr=new Date().getFullYear(),yi=costItemsFrom(c.ex,c.a).filter(i=>String(i.d).slice(0,4)===String(yr)),yNew=sum(yi.filter(i=>i.cat===NEWC).map(i=>i.amt)),yOth=sum(yi.filter(i=>i.cat!==NEWC).map(i=>i.amt)),yCost=yNew+yOth,revenue=sum(c.s.filter(x=>String(x.date).slice(0,4)===String(yr)).map(x=>+x.price||0)),net=revenue-yCost;
+ $id('metrics').innerHTML=statCard('s-green','🐄','Active animals',c.active.length)+statCard('s-blue','🐮','Female cattle',c.cows)+statCard('s-purple','🐂','Male cattle',c.bulls)+statCard('s-amber','💰','Total cost · '+yr,fmt(yCost),`<div class="sub flat">Animals bought ${fmt(yNew)} · Expenses ${fmt(yOth)}</div>`)+statCard('s-teal','📈','Revenue · '+yr,fmt(revenue))+statCard('s-dark','⚖️','Net flow · '+yr,fmt(net));
  const due=c.h.filter(x=>x.nextDate&&x.status!=='Completed'&&x.nextDate<=iso(new Date())).length;
  $id('metrics2').innerHTML=statCard('','🥛','Milk today',c.m.filter(x=>x.date===iso(new Date())).reduce((t,x)=>t+litres(x),0).toFixed(1)+' L')+statCard('','🏷️','Animals sold',c.s.length)+statCard('','🤒','Sick animals',c.a.filter(x=>x.status==='Sick').length)+statCard('','⏰','Treatments due / overdue',due);
  const items=actList(await all()).slice(0,8);
@@ -465,33 +467,45 @@ $id('perfYear').addEventListener('change',renderDashboardChart);
 let __rt;window.addEventListener('resize',()=>{clearTimeout(__rt);__rt=setTimeout(()=>{renderDashboardChart();if($id('reports').classList.contains('active'))renderReports()},150)});
 
 /* ---------- animal register ---------- */
-let animalPage=1;const PAGE_SIZE=10;
+let animalPage=1,expensePage=1;const PAGE_SIZE=10;
 function fillSelect(id,first,vals){const el=$id(id),cur=el.value;el.innerHTML=`<option value="">${first}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('');el.value=vals.includes(cur)?cur:''}
+function dataYears(){const cy=new Date().getFullYear(),ys=new Set([cy,cy-1]),add=d=>{const y=+String(d||'').slice(0,4);if(y>=1990&&y<=cy)ys.add(y)};
+ D.a.forEach(x=>add(addedDate(x)));[D.m,D.h,D.b,D.ex,D.s].forEach(l=>l.forEach(r=>add(r.date)));return [...ys].sort((p,q)=>q-p)}
+function periodOptions(allPos){const cy=new Date().getFullYear(),all='<option value="all">All time</option>';
+ let h='<option value="12m">Last 12 months</option><option value="6m">Last 6 months</option><option value="3m">Last 3 months</option><option value="30d">Last 30 days</option>';
+ dataYears().forEach(y=>{h+=`<option value="y:${y}">${y===cy?'This year ('+y+')':y===cy-1?'Last year ('+y+')':'Year '+y}</option>`});
+ return allPos==='first'?all+h:h+all}
+function fillPeriod(id,prefix,allPos,def){const el=$id(id),cur=el.value||def;el.innerHTML=periodOptions(allPos);[...el.options].forEach(o=>o.textContent=prefix+o.textContent);el.value=[...el.options].some(o=>o.value===cur)?cur:def}
+function matchPeriod(d,opt){if(!opt||opt==='all')return true;d=String(d||'').slice(0,10);if(!d)return false;if(opt.startsWith('y:'))return d.slice(0,4)===opt.slice(2);return d>=cutoffISO(opt)&&d<=iso(new Date())}
+function pagerHTML(page,total,label,fn){const pages=Math.max(1,Math.ceil(total/PAGE_SIZE)),start=(page-1)*PAGE_SIZE,end=Math.min(total,start+PAGE_SIZE);let nums='';
+ for(let i=1;i<=pages;i++){if(pages>7&&i!==1&&i!==pages&&Math.abs(i-page)>1){if(!nums.endsWith('…</span>'))nums+='<span>…</span>';continue}nums+=`<button class="${i===page?'on':''}" onclick="${fn}(${i})">${i}</button>`}
+ return `<div>Showing ${total?start+1:0} – ${end} of ${total} ${label}</div><div class="pb"><button ${page<=1?'disabled':''} onclick="${fn}(${page-1})">‹</button>${nums}<button ${page>=pages?'disabled':''} onclick="${fn}(${page+1})">›</button></div>`}
 function gotoAnimalPage(n){animalPage=n;renderAnimals()}
 function renderAnimals(){
  const a=[...D.a].sort((x,y)=>String(x.animalId).localeCompare(String(y.animalId)));
  const active=a.filter(x=>!['Sold','Deceased'].includes(x.status));
- const pc=n=>active.length?Math.round(n/active.length*100)+'% of herd':'—',co=cutoffISO('30d');
- const recent=a.filter(x=>String(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10))>=co).length;
+ const pc=n=>active.length?Math.round(n/active.length*100)+'% of herd':'—',recent=a.filter(x=>matchPeriod(addedDate(x),'30d')).length;
  $id('animalStats').innerHTML=statCard('s-green','🐄','Total animals',active.length,recent?`<div class="sub up">▲ ${recent} added in last 30 days</div>`:'<div class="sub flat">None added in last 30 days</div>')
   +statCard('s-blue','🐮','Female',active.filter(x=>x.sex==='Female').length,`<div class="sub flat">${pc(active.filter(x=>x.sex==='Female').length)}</div>`)
   +statCard('s-purple','🐂','Male',active.filter(x=>x.sex==='Male').length,`<div class="sub flat">${pc(active.filter(x=>x.sex==='Male').length)}</div>`)
   +statCard('s-amber','💛','Breeding animals',active.filter(x=>x.purpose==='Breeding').length,`<div class="sub flat">${pc(active.filter(x=>x.purpose==='Breeding').length)}</div>`);
  fillSelect('fBreed','Breed: All',[...new Set(a.map(x=>x.breed||'Not recorded'))].sort());
  fillSelect('fPurpose','Purpose: All',[...new Set(a.map(x=>x.purpose).filter(Boolean))].sort());
- const q=$id('animalSearch').value.trim().toLowerCase(),fb=$id('fBreed').value,fs=$id('fSex').value,fst=$id('fStatus').value,fp=$id('fPurpose').value,co2=cutoffISO($id('fPeriod').value);
- const list=a.filter(x=>(!q||[x.animalId,x.name,x.tag].join(' ').toLowerCase().includes(q))&&(!fb||(x.breed||'Not recorded')===fb)&&(!fs||x.sex===fs)&&(!fst||(x.status||'Active')===fst)&&(!fp||x.purpose===fp)&&(!co2||String(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10))>=co2));
+ fillPeriod('fPeriod','Added: ','first','all');
+ const q=$id('animalSearch').value.trim().toLowerCase(),fb=$id('fBreed').value,fs=$id('fSex').value,fst=$id('fStatus').value,fp=$id('fPurpose').value,fper=$id('fPeriod').value;
+ const list=a.filter(x=>(!q||[x.animalId,x.name,x.tag].join(' ').toLowerCase().includes(q))&&(!fb||(x.breed||'Not recorded')===fb)&&(!fs||x.sex===fs)&&(!fst||(x.status||'Active')===fst)&&(!fp||x.purpose===fp)&&matchPeriod(addedDate(x),fper));
  const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));if(animalPage>pages)animalPage=pages;if(animalPage<1)animalPage=1;
  const start=(animalPage-1)*PAGE_SIZE,slice=list.slice(start,start+PAGE_SIZE);
  $id('animalRows').innerHTML=slice.length?slice.map(x=>`<tr><td><b>${esc(x.name||'—')}</b><br><span class="muted">${esc(x.animalId)}</span></td><td>${esc(x.breed||'Not recorded')}</td><td>${sexPill(x.sex)}</td><td>${esc(x.dob||'—')}</td><td>${ageShort(x.dob)}</td><td><span class="pill purp">${esc(x.purpose||'—')}</span></td><td>${statusPill(x.status)}</td><td style="white-space:nowrap">Sire: ${esc(x.sire||'—')} | Dam: ${esc(x.dam||'—')}</td><td><div class="actions"><button class="rowbtn" onclick="viewAnimal('${x.key}')">👁 View</button><button class="rowbtn" onclick="editAnimal('${x.key}')">✏️ Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div></td></tr>`).join(''):`<tr><td colspan="9" class="empty">${a.length?'No animals match these filters.':'No animals yet. Use “+ Add animal” to register your first one.'}</td></tr>`;
- let nums='';for(let i=1;i<=pages;i++){if(pages>7&&i!==1&&i!==pages&&Math.abs(i-animalPage)>1){if(!nums.endsWith('…</span>'))nums+='<span>…</span>';continue}nums+=`<button class="${i===animalPage?'on':''}" onclick="gotoAnimalPage(${i})">${i}</button>`}
- $id('animalPager').innerHTML=`<div>Showing ${list.length?start+1:0} – ${start+slice.length} of ${list.length} animals</div><div class="pb"><button ${animalPage<=1?'disabled':''} onclick="gotoAnimalPage(${animalPage-1})">‹</button>${nums}<button ${animalPage>=pages?'disabled':''} onclick="gotoAnimalPage(${animalPage+1})">›</button></div>`}
+ $id('animalPager').innerHTML=pagerHTML(animalPage,list.length,'animals','gotoAnimalPage')}
 ['animalSearch'].forEach(i=>$id(i).addEventListener('input',()=>{animalPage=1;renderAnimals()}));
 ['fBreed','fSex','fStatus','fPurpose','fPeriod'].forEach(i=>$id(i).addEventListener('change',()=>{animalPage=1;renderAnimals()}));
 
 /* ---------- expenses: view / edit / delete ---------- */
-function renderExpenses(){const ex=[...D.ex].sort((x,y)=>String(y.date).localeCompare(String(x.date)));
- $id('expenseRows').innerHTML=rows(ex.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${esc(x.animalId||'General')}</td><td>${fmt(x.amount)}</td><td><div class="actions"><button class="rowbtn" onclick="viewExpense('${x.key}')">👁 View</button><button class="rowbtn" onclick="editRecord('${x.key}','expense')">✏️ Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div></td></tr>`),6)}
+function gotoExpensePage(n){expensePage=n;renderExpenses()}
+function renderExpenses(){const ex=[...D.ex].sort((x,y)=>String(y.date).localeCompare(String(x.date))||String(y.createdAt||'').localeCompare(String(x.createdAt||''))),pages=Math.max(1,Math.ceil(ex.length/PAGE_SIZE));if(expensePage>pages)expensePage=pages;if(expensePage<1)expensePage=1;const start=(expensePage-1)*PAGE_SIZE;
+ $id('expenseRows').innerHTML=rows(ex.slice(start,start+PAGE_SIZE).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${esc(x.animalId||'General')}</td><td>${fmt(x.amount)}</td><td><div class="actions"><button class="rowbtn" onclick="viewExpense('${x.key}')">👁 View</button><button class="rowbtn" onclick="editRecord('${x.key}','expense')">✏️ Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div></td></tr>`),6);
+ $id('expensePager').innerHTML=pagerHTML(expensePage,ex.length,'expenses','gotoExpensePage')}
 async function editRecord(key,type){const r=(await all()).find(x=>x.key===key);if(r)openForm(type,r)}
 async function viewExpense(key){const x=(await records('expenses')).find(r=>r.key===key);if(!x)return;
  const d=(l,v)=>`<p><span class="muted">${l}</span><br><b>${v}</b></p>`;
@@ -528,7 +542,7 @@ function renderBreeding(){
  if(!s)$id('treeDetails').innerHTML='<h3>Animal details</h3><div class="empty">Select an animal in the tree.</div>';
  else{const calves=a.filter(x=>x.dam===s.animalId||x.sire===s.animalId).sort((x,y)=>String(x.dob||'').localeCompare(String(y.dob||'')));
   $id('treeDetails').innerHTML=`<div class="phead"><h3>🐄 Animal details</h3><button class="secondary small noprint" onclick="viewAnimal('${s.key}')">View profile →</button></div><div class="dtl"><div class="dtag">${esc(s.animalId)}</div><div class="dname">${esc(s.name||'—')}</div>${sexPill(s.sex)}<p><span>Sire:</span> ${s.sire?lab(F.by[s.sire]||{animalId:s.sire}):'—'}</p><p><span>Dam:</span> ${s.dam?lab(F.by[s.dam]||{animalId:s.dam}):'—'}</p><p><span>Birth date:</span> ${fmtDate(s.dob)}</p><p><span>Status:</span> ${statusPill(s.status)}</p></div><div class="calves"><h4>${s.sex==='Male'?'His':'Her'} calves (${calves.length})</h4>${calves.map(c=>`<div class="calf"><b>${lab(c)}</b><div class="muted">${esc(c.sex||'')} | ${fmtDate(c.dob)}</div></div>`).join('')||'<p class="muted" style="margin:0">No calves recorded.</p>'}</div>`}
- const co=cutoffISO($id('evPeriod').value),ev=breedingEvents().filter(e=>!co||String(e.d)>=co);
+ fillPeriod('evPeriod','','first','all');const evp=$id('evPeriod').value,ev=breedingEvents().filter(e=>matchPeriod(e.d,evp));
  $id('breedEvents').innerHTML=ev.length?ev.map(e=>`<tr><td>${fmtDate(e.d)}</td><td><span class="pill ${e.cls}">${esc(e.ev)}</span></td><td>${esc(e.tag)}</td><td>${esc(e.name)}</td><td>${esc(e.ptag)}</td><td>${esc(e.pname)}</td><td>${esc(e.notes)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No breeding events in this period.</td></tr>'}
 $id('treeBox').addEventListener('click',e=>{const c=e.target.closest('.tcard');if(c){treeSel=c.dataset.key;renderBreeding()}});
 $id('treeRoot').addEventListener('change',()=>{treeRoot=$id('treeRoot').value;$id('treeAnimalInput').value='';renderBreeding()});
@@ -541,17 +555,23 @@ $id('treeAnimalInput').addEventListener('change',()=>$id('viewTreeBtn').click())
 
 /* ---------- reports & analytics ---------- */
 let repTab='overview',repPeriod='12m';
-function periodDef(p){const n=new Date();
+const pad2=n=>String(n).padStart(2,'0');
+function periodDef(p){const n=new Date(),cy=n.getFullYear();
  if(p==='30d')return{len:10,cur:dayKeys(30,0),prev:dayKeys(30,30)};
- if(p==='year'){const y=n.getFullYear(),mk=yy=>Array.from({length:12},(_,i)=>yy+'-'+String(i+1).padStart(2,'0'));return{len:7,cur:mk(y),prev:mk(y-1)}}
+ const mk=yy=>Array.from({length:12},(_,i)=>yy+'-'+pad2(i+1));
+ if(p&&p.startsWith('y:')){const y=+p.slice(2);return{len:7,cur:mk(y),prev:mk(y-1)}}
+ if(p==='all'){const ds=[];D.a.forEach(x=>ds.push(addedDate(x)));[D.m,D.h,D.b,D.ex,D.s].forEach(l=>l.forEach(r=>ds.push(r.date)));
+  const valid=ds.filter(d=>/^\d{4}-\d{2}/.test(d||'')).map(d=>String(d).slice(0,7)).sort(),first=valid[0]||(cy+'-01'),fy=+first.slice(0,4),fm=+first.slice(5,7),span=(cy-fy)*12+(n.getMonth()+1-fm)+1;
+  if(span<=24)return{len:7,cur:monthKeys(Math.max(1,span),0),prev:[]};
+  return{len:4,cur:Array.from({length:cy-fy+1},(_,i)=>String(fy+i)),prev:[]}}
  const k={'12m':12,'6m':6,'3m':3}[p]||12;return{len:7,cur:monthKeys(k,0),prev:monthKeys(k,k)}}
 const inK=(d,keys,len)=>{const k=String(d||'').slice(0,len);return k.length===len&&k>=keys[0]&&k<=keys[keys.length-1]};
 const sumBy=(recs,dF,vF,keys,len)=>{const idx={};keys.forEach((k,i)=>idx[k]=i);const out=Array(keys.length).fill(0);recs.forEach(r=>{const k=String(dF(r)||'').slice(0,len);if(k in idx)out[idx[k]]+= +vF(r)||0});return out};
-const delta=(cur,prev)=>prev>0?`<div class="sub ${cur>=prev?'up':'down'}">${cur>=prev?'▲ +':'▼ '}${Math.abs((cur-prev)/prev*100).toFixed(0)}% vs previous period</div>`:`<div class="sub flat">${cur>0?'No data in previous period':'—'}</div>`;
-const startISO=P=>P.cur[0].length===7?P.cur[0]+'-01':P.cur[0];
+const delta=(cur,prev,P)=>(P&&!P.prev.length)?'<div class="sub flat">All time</div>':prev>0?`<div class="sub ${cur>=prev?'up':'down'}">${cur>=prev?'▲ +':'▼ '}${Math.abs((cur-prev)/prev*100).toFixed(0)}% vs previous period</div>`:`<div class="sub flat">${cur>0?'No data in previous period':'—'}</div>`;
+const startISO=P=>{const k=P.cur[0]||'';return k.length===4?k+'-01-01':k.length===7?k+'-01':k};
 function classify(x,asOf,now){
  if(now){if(['Sold','Deceased'].includes(x.status))return null}
- else{const st=String(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10));if(st&&st>asOf)return null;if(D.s.some(s=>s.animalId===x.animalId&&String(s.date)<=asOf))return null}
+ else{const st=addedDate(x);if(st&&st>asOf)return null;if(D.s.some(s=>s.animalId===x.animalId&&String(s.date)<=asOf))return null}
  const dob=parseD(x.dob),ref=parseD(asOf),age=dob&&ref?(ref.getFullYear()-dob.getFullYear())*12+ref.getMonth()-dob.getMonth():null;
  if(x.sex==='Male')return age!==null&&age<12?'Calves':'Bulls';
  if(x.sex==='Female'){if(age!==null&&age<12)return 'Calves';const kids=D.a.some(k=>k.dam===x.animalId&&String(k.dob||'9999')<=asOf)||D.b.some(b=>b.femaleId===x.animalId&&b.event==='Birth / calving'&&String(b.date)<=asOf);return (age!==null&&age>=36)||kids?'Cows':'Heifers'}
@@ -578,9 +598,9 @@ function donut(el,parts){const tot=sum(parts.map(p=>p.v)),r=60,C=2*Math.PI*r;let
 function repOverview(P){
  const a=D.a,active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),len=P.len;
  const milkCur=sumBy(D.m,r=>r.date,litres,P.cur,len),milkPrev=sumBy(D.m,r=>r.date,litres,P.prev,len),salesCur=sum(sumBy(D.s,r=>r.date,r=>r.price,P.cur,len)),salesPrev=sum(sumBy(D.s,r=>r.date,r=>r.price,P.prev,len));
- const added=a.filter(x=>inK(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10),P.cur,len)).length;
+ const added=a.filter(x=>inK(addedDate(x),P.cur,len)).length;
  const sick=active.filter(x=>x.status==='Sick').length,good=active.length?Math.round((active.length-sick)/active.length*100):0;
- const kp=`<div class="stats">${statCard('s-green','🐄','Total animals',active.length,added?`<div class="sub up">▲ ${added} added in this period</div>`:'<div class="sub flat">None added in this period</div>')}${statCard('s-blue','🥛','Total milk produced',sum(milkCur).toFixed(0)+' L',delta(sum(milkCur),sum(milkPrev)))}${statCard('s-amber','🛒','Total sales',fmt(salesCur),delta(salesCur,salesPrev))}${statCard('s-purple','💚','Animals in good health',good+'%',`<div class="sub flat">${active.length-sick} of ${active.length} active animals</div>`)}</div>`;
+ const kp=`<div class="stats">${statCard('s-green','🐄','Total animals',active.length,added?`<div class="sub up">▲ ${added} added in this period</div>`:'<div class="sub flat">None added in this period</div>')}${statCard('s-blue','🥛','Total milk produced',sum(milkCur).toFixed(0)+' L',delta(sum(milkCur),sum(milkPrev),P))}${statCard('s-amber','🛒','Total sales',fmt(salesCur),delta(salesCur,salesPrev,P))}${statCard('s-purple','💚','Animals in good health',good+'%',`<div class="sub flat">${active.length-sick} of ${active.length} active animals</div>`)}</div>`;
  // top cow + calves
  const byCow={},byCowPrev={};D.m.forEach(r=>{if(inK(r.date,P.cur,len))byCow[r.animalId]=(byCow[r.animalId]||0)+litres(r);else if(inK(r.date,P.prev,len))byCowPrev[r.animalId]=(byCowPrev[r.animalId]||0)+litres(r)});
  const top=Object.entries(byCow).sort((x,y)=>y[1]-x[1])[0],topA=top&&a.find(x=>x.animalId===top[0]);
@@ -590,31 +610,33 @@ function repOverview(P){
  const actT=tbl(['Date','Activity','Details'],acts.map(o=>`<tr><td>${fmtDate(o.d)}</td><td>${o.act}</td><td>${o.det}</td></tr>`),'No activity in this period.');
  return kp+`<div class="rgrid"><div class="panel"><div class="phead"><h3>📈 Milk production trend</h3><div class="legend inl"><span><i style="background:#1b7a4b"></i>Milk (L)</span><span><i style="background:#8fd0a6"></i>Previous period</span></div></div><div id="chMilk"></div></div><div class="panel"><div class="phead"><h3>📊 Animal performance</h3><div class="legend inl"><span><i style="background:#1b7a4b"></i>Now</span><span><i style="background:#8fd0a6"></i>Start of period</span></div></div><div id="chPerf"></div></div><div class="panel"><h3>🐾 Animals by status</h3><div id="chStatus"></div></div></div><div class="rgrid2"><div class="panel"><h3>💚 Top breeding insights</h3>${ins}</div><div class="panel"><h3>🕘 Recent activities</h3>${actT}</div></div>`}
 function repOverviewCharts(P){const len=P.len,daily=len===10;
- const labels=P.cur.map(k=>daily?String(+k.slice(8,10)):MONTHS[+k.slice(5,7)-1]),milkCur=sumBy(D.m,r=>r.date,litres,P.cur,len),milkPrev=sumBy(D.m,r=>r.date,litres,P.prev,len);
+ const labels=P.cur.map(k=>len===10?String(+k.slice(8,10)):len===4?k:MONTHS[+k.slice(5,7)-1]+(P.cur.length>12?' '+k.slice(2,4):'')),milkCur=sumBy(D.m,r=>r.date,litres,P.cur,len),milkPrev=sumBy(D.m,r=>r.date,litres,P.prev,len);
  lineChart($id('chMilk'),labels,milkCur,milkPrev);
  const g=['Calves','Heifers','Cows','Bulls'],cnt=(asOf,now)=>g.map(n=>D.a.filter(x=>classify(x,asOf,now)===n).length);
  groupBars($id('chPerf'),g,cnt(iso(new Date()),true),cnt(startISO(P),false));
  const st={h:0,t:0,p:0,o:0};D.a.forEach(x=>{if(['Sold','Deceased'].includes(x.status))st.o++;else if(x.status==='Sick')st.t++;else if(isPregnant(x))st.p++;else st.h++});
  donut($id('chStatus'),[{n:'Healthy',v:st.h,c:'#1b7a4b'},{n:'Under treatment',v:st.t,c:'#f08a24'},{n:'Pregnant',v:st.p,c:'#7cc79a'},{n:'Other (sold / deceased)',v:st.o,c:'#c9d1cc'}])}
-function repAnimals(P){const a=D.a,len=P.len,active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),added=a.filter(x=>inK(x.acquisitionDate||x.dob||(x.createdAt||'').slice(0,10),P.cur,len));
+function repAnimals(P){const a=D.a,len=P.len,active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),added=a.filter(x=>inK(addedDate(x),P.cur,len));
  const count=(f)=>{const m={};active.forEach(x=>{const k=f(x);m[k]=(m[k]||0)+1});return Object.entries(m).sort((p,q)=>q[1]-p[1])};
  const grp=count(x=>classify(x,iso(new Date()),true)||'Unclassified');
- return `<div class="stats">${statCard('s-green','🐄','Active animals',active.length)}${statCard('s-teal','➕','Added in period',added.length)}${statCard('s-amber','🏷️','Sold in period',D.s.filter(s=>inK(s.date,P.cur,len)).length)}${statCard('s-blue','🤒','Sick now',active.filter(x=>x.status==='Sick').length)}</div><div class="rgrid2"><div class="panel"><h3>By breed</h3>${barList(count(x=>x.breed||'Not recorded'))}<h3 style="margin-top:16px">By purpose</h3>${barList(count(x=>x.purpose||'—'))}<h3 style="margin-top:16px">By group</h3>${barList(grp)}</div><div class="panel"><h3>Animals added in this period</h3>${tbl(['ID','Name','Breed','Added','How'],added.map(x=>`<tr><td><b>${esc(x.animalId)}</b></td><td>${esc(x.name||'—')}</td><td>${esc(x.breed||'—')}</td><td>${fmtDate(x.acquisitionDate||x.dob)}</td><td>${esc(x.origin||'—')}</td></tr>`),'No animals added in this period.')}</div></div>`}
+ return `<div class="stats">${statCard('s-green','🐄','Active animals',active.length)}${statCard('s-teal','➕','Added in period',added.length)}${statCard('s-amber','🏷️','Sold in period',D.s.filter(s=>inK(s.date,P.cur,len)).length)}${statCard('s-blue','🤒','Sick now',active.filter(x=>x.status==='Sick').length)}</div><div class="rgrid2"><div class="panel"><h3>By breed</h3>${barList(count(x=>x.breed||'Not recorded'))}<h3 style="margin-top:16px">By purpose</h3>${barList(count(x=>x.purpose||'—'))}<h3 style="margin-top:16px">By group</h3>${barList(grp)}</div><div class="panel"><h3>Animals added in this period</h3>${tbl(['ID','Name','Breed','Added','How'],added.map(x=>`<tr><td><b>${esc(x.animalId)}</b></td><td>${esc(x.name||'—')}</td><td>${esc(x.breed||'—')}</td><td>${fmtDate(addedDate(x))}</td><td>${esc(x.origin||'—')}</td></tr>`),'No animals added in this period.')}</div></div>`}
 function repBreeding(P){const len=P.len,ev=breedingEvents().filter(e=>inK(e.d,P.cur,len)),n=l=>ev.filter(e=>e.ev===l).length;
  return `<div class="stats">${statCard('s-blue','💞','Services',n('Service'))}${statCard('s-purple','🤰','Pregnancies confirmed',n('Pregnancy confirmed'))}${statCard('s-green','🐄','Calvings',n('Calving'))}${statCard('s-amber','🔍','Pregnancy checks',n('Pregnancy check'))}</div><div class="panel"><h3>Breeding events in this period</h3>${tbl(['Date','Event','Animal','Partner','Notes'],ev.map(e=>`<tr><td>${fmtDate(e.d)}</td><td><span class="pill ${e.cls}">${esc(e.ev)}</span></td><td>${esc(e.tag)} ${e.name!=='—'?'– '+esc(e.name):''}</td><td>${e.ptag!=='—'?esc(e.ptag):'—'}</td><td>${esc(e.notes)}</td></tr>`),'No breeding events in this period.')}</div>`}
 function repMilk(P){const len=P.len,mm=D.m.filter(r=>inK(r.date,P.cur,len)),prev=D.m.filter(r=>inK(r.date,P.prev,len)),tot=sum(mm.map(litres)),sold=sum(mm.map(r=>+r.sold||0)),days=new Set(mm.map(r=>r.date)).size;
  const per={};mm.forEach(r=>{const o=per[r.animalId]=per[r.animalId]||{l:0,d:new Set()};o.l+=litres(r);o.d.add(r.date)});
  const rowsA=Object.entries(per).sort((p,q)=>q[1].l-p[1].l).map(([id,o])=>`<tr><td><b>${esc(id)}</b></td><td>${o.l.toFixed(1)} L</td><td>${o.d.size}</td><td>${(o.l/o.d.size).toFixed(1)} L</td></tr>`);
- return `<div class="stats">${statCard('s-blue','🥛','Total milk',tot.toFixed(1)+' L',delta(tot,sum(prev.map(litres))))}${statCard('s-amber','🛒','Milk sold',sold.toFixed(1)+' L')}${statCard('s-green','🏠','Retained',(tot-sold).toFixed(1)+' L')}${statCard('s-teal','📅','Average per day',(days?tot/days:0).toFixed(1)+' L',`<div class="sub flat">${days} day(s) recorded</div>`)}</div><div class="panel"><h3>Production by cow</h3>${tbl(['Cow','Total','Days recorded','Average per day'],rowsA,'No milk recorded in this period.')}</div>`}
+ return `<div class="stats">${statCard('s-blue','🥛','Total milk',tot.toFixed(1)+' L',delta(tot,sum(prev.map(litres)),P))}${statCard('s-amber','🛒','Milk sold',sold.toFixed(1)+' L')}${statCard('s-green','🏠','Retained',(tot-sold).toFixed(1)+' L')}${statCard('s-teal','📅','Average per day',(days?tot/days:0).toFixed(1)+' L',`<div class="sub flat">${days} day(s) recorded</div>`)}</div><div class="panel"><h3>Production by cow</h3>${tbl(['Cow','Total','Days recorded','Average per day'],rowsA,'No milk recorded in this period.')}</div>`}
 function repSales(P){const len=P.len,ss=D.s.filter(r=>inK(r.date,P.cur,len)),tot=sum(ss.map(r=>+r.price||0)),prev=sum(D.s.filter(r=>inK(r.date,P.prev,len)).map(r=>+r.price||0)),open=ss.filter(r=>r.payment&&r.payment!=='Paid').length;
- return `<div class="stats">${statCard('s-amber','💰','Total sales',fmt(tot),delta(tot,prev))}${statCard('s-green','🏷️','Animals sold',ss.length)}${statCard('s-blue','📊','Average price',fmt(ss.length?tot/ss.length:0))}${statCard('s-purple','⏳','Not fully paid',open)}</div><div class="panel"><h3>Sales in this period</h3>${tbl(['Date','Animal','Buyer','Price','Payment'],ss.sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.animalId)}</td><td>${esc(r.buyer||'—')}</td><td>${fmt(r.price)}</td><td>${esc(r.payment||'—')}</td></tr>`),'No sales in this period.')}</div>`}
-function repExpenses(P){const len=P.len,ee=D.ex.filter(r=>inK(r.date,P.cur,len)),tot=sum(ee.map(r=>+r.amount||0)),prev=sum(D.ex.filter(r=>inK(r.date,P.prev,len)).map(r=>+r.amount||0)),cat={};ee.forEach(r=>cat[r.category||'Other']=(cat[r.category||'Other']||0)+(+r.amount||0));const cats=Object.entries(cat).sort((x,y)=>y[1]-x[1]);
- return `<div class="stats">${statCard('s-amber','💳','Total expenses',fmt(tot),delta(tot,prev))}${statCard('s-blue','🧾','Number of expenses',ee.length)}${statCard('s-green','🔝','Biggest category',cats[0]?esc(cats[0][0]):'—',cats[0]?`<div class="sub flat">${fmt(cats[0][1])}</div>`:'')}</div><div class="rgrid2"><div class="panel"><h3>By category</h3>${barList(cats,fmt)}</div><div class="panel"><h3>Expenses in this period</h3>${tbl(['Date','Category','Description','Amount'],ee.sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.category)}</td><td>${esc(r.description)}</td><td>${fmt(r.amount)}</td></tr>`),'No expenses in this period.')}</div></div>`}
+ return `<div class="stats">${statCard('s-amber','💰','Total sales',fmt(tot),delta(tot,prev,P))}${statCard('s-green','🏷️','Animals sold',ss.length)}${statCard('s-blue','📊','Average price',fmt(ss.length?tot/ss.length:0))}${statCard('s-purple','⏳','Not fully paid',open)}</div><div class="panel"><h3>Sales in this period</h3>${tbl(['Date','Animal','Buyer','Price','Payment'],ss.sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.animalId)}</td><td>${esc(r.buyer||'—')}</td><td>${fmt(r.price)}</td><td>${esc(r.payment||'—')}</td></tr>`),'No sales in this period.')}</div>`}
+function repCost(P){const len=P.len,all=costItemsFrom(D.ex,D.a),cur=all.filter(i=>inK(i.d,P.cur,len)),prev=all.filter(i=>inK(i.d,P.prev,len)),tot=sum(cur.map(i=>i.amt)),pt=sum(prev.map(i=>i.amt));
+ const cat={};cur.forEach(i=>cat[i.cat]=(cat[i.cat]||0)+i.amt);const rank=c=>c===NEWC?0:c==='Labour'?1:2,cats=Object.entries(cat).sort((x,y)=>rank(x[0])-rank(y[0])||y[1]-x[1]);
+ const newC=cat[NEWC]||0,labour=cat['Labour']||0,nAn=cur.filter(i=>i.cat===NEWC).length;
+ return `<div class="stats">${statCard('s-amber','💰','Total cost',fmt(tot),delta(tot,pt,P))}${statCard('s-green','🐄','New cattle (cost of buying)',fmt(newC),`<div class="sub flat">${nAn} animal${nAn===1?'':'s'} bought</div>`)}${statCard('s-blue','👷','Labour',fmt(labour))}${statCard('s-purple','🧾','Other costs',fmt(tot-newC-labour))}</div><div class="rgrid2"><div class="panel"><h3>Cost by category</h3>${barList(cats,fmt)}</div><div class="panel"><h3>Costs in this period</h3>${tbl(['Date','Category','Description','Amount'],cur.sort((x,y)=>String(y.d).localeCompare(String(x.d))).map(i=>`<tr><td>${fmtDate(i.d)}</td><td>${esc(i.cat)}</td><td>${esc(i.desc)}</td><td>${fmt(i.amt)}</td></tr>`),'No costs in this period.')}</div></div>`}
 function repHealth(P){const len=P.len,hh=D.h.filter(r=>inK(r.date,P.cur,len));
  return `<div class="stats">${statCard('s-purple','🩺','Treatments',hh.length)}${statCard('s-amber','⏳','Ongoing / monitoring',hh.filter(r=>r.status!=='Completed').length)}${statCard('s-teal','💰','Treatment cost',fmt(sum(hh.map(r=>+r.cost||0))))}${statCard('s-blue','🐄','Animals treated',new Set(hh.map(r=>r.animalId)).size)}</div><div class="panel"><h3>Health records in this period</h3>${tbl(['Date','Animal','Problem','Treatment','Status','Cost'],hh.sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.animalId)}</td><td>${esc(r.problem)}</td><td>${esc(r.treatment||'—')}</td><td>${esc(r.status||'—')}</td><td>${fmt(r.cost)}</td></tr>`),'No health records in this period.')}</div>`}
 async function renderReports(){
- D.rec=await all();const P=periodDef(repPeriod);
- const views={overview:repOverview,animals:repAnimals,breeding:repBreeding,milk:repMilk,sales:repSales,expenses:repExpenses,health:repHealth};
+ fillPeriod('repPeriod','','last','12m');repPeriod=$id('repPeriod').value;D.rec=await all();const P=periodDef(repPeriod);
+ const views={overview:repOverview,animals:repAnimals,breeding:repBreeding,milk:repMilk,sales:repSales,cost:repCost,health:repHealth};
  $id('repBody').innerHTML=views[repTab](P);if(repTab==='overview')repOverviewCharts(P)}
 $id('repTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;repTab=b.dataset.tab;document.querySelectorAll('#repTabs button').forEach(x=>x.classList.toggle('on',x===b));renderReports()});
 $id('repPeriod').addEventListener('change',()=>{repPeriod=$id('repPeriod').value;renderReports()});
