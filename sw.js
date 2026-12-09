@@ -1,5 +1,5 @@
 // My Farm service worker: lets the app open offline and always prefers the newest version when online.
-const CACHE = 'myfarm-v2';
+const CACHE = 'myfarm-v3';
 const SHELL = ['./', './index.html', './firebase-config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
