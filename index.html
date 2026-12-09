@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6a3f"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Farm"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>My Farm</title>
 <style>
 :root{--green:#0f5f3b;--green2:#1b7a4b;--bg:#f2f7f3;--card:#fff;--ink:#1b2a22;--muted:#68786f;--line:#e3ebe6;--red:#b33b35;--amber:#9a6812}
@@ -146,6 +148,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
  .herosvg{width:70%;opacity:.35}.hero h2{font-size:22px}
 }
 @media(max-width:600px){.stats,.stats#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px;gap:10px}.sicon{width:40px;height:40px;font-size:20px}.sval{font-size:19px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:21px}}
+@supports(padding:max(0px)){.topbar{padding-top:max(12px,env(safe-area-inset-top))}.sidebar{padding-top:env(safe-area-inset-top)}}
 </style></head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -173,6 +176,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
     <button id="exportBtn">⬇️ Download backup</button>
     <button id="importBtn">⬆️ Restore backup</button>
     <button id="syncBtn">🔄 Sync now</button>
+    <button id="installBtn">📲 Install app on this phone</button>
     <button id="csvBtn">📄 Export records to CSV</button>
     <button id="signOutBtn" style="display:none">🚪 Sign out</button>
     <input id="importFile" type="file" accept="application/json" hidden>
@@ -232,6 +236,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 <div id="authOverlay"><div class="authbox"><div class="logo">🐄</div><h2>My Farm</h2><p class="muted sub">Sign in to sync your farm records across your devices.</p><form id="authForm"><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="authPass" type="password" required minlength="6" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="secondary" id="signUpBtn">Create account</button></div></form><p style="margin:12px 0 0"><button type="button" class="small secondary" id="resetBtn">Forgot password?</button></p><p id="authMsg" style="color:var(--red);font-size:13px;min-height:18px"></p></div></div>
 
 <script src="firebase-config.js"></script>
+<script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 <script>
 const DB_NAME='SahiwalFarmManager', STORE='records'; // DB name kept so existing data carries over
 let db, currentType='', editing=null;
@@ -640,6 +645,15 @@ async function renderReports(){
  $id('repBody').innerHTML=views[repTab](P);if(repTab==='overview')repOverviewCharts(P)}
 $id('repTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;repTab=b.dataset.tab;document.querySelectorAll('#repTabs button').forEach(x=>x.classList.toggle('on',x===b));renderReports()});
 $id('repPeriod').addEventListener('change',()=>{repPeriod=$id('repPeriod').value;renderReports()});
+
+/* ---------- install as an app ---------- */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;$id('installBtn').style.display='none'});
+if((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone)$id('installBtn').style.display='none';
+$id('installBtn').onclick=async()=>{
+ if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;return}
+ alert('To install My Farm on your phone:\n\n• Android (Chrome): tap the ⋮ menu, then “Install app” or “Add to Home screen”.\n• iPhone (Safari): tap the Share button, then “Add to Home Screen”.')};
 
 go(location.hash.slice(1)||'dashboard',true);
 
