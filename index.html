@@ -723,7 +723,7 @@ async function init(){
     if(n)alert(n+' existing record(s) from this device were uploaded to your cloud account.');
   }
 
-  const IDLE_MS=5*60*1000,LK='mf_last';let idleT=null,lastW=0;
+  const IDLE_MS=5*60*1000,LK='mf_last';let idleT=null,lastW=0,authSeen=false;
   const hideBoot=()=>{const b=document.getElementById('boot');if(b){b.classList.add('gone');setTimeout(()=>b.remove(),400)}};
   const idleOut=async()=>{try{await signOut(auth);await idbClear();await render();alert('You were signed out after 5 minutes of inactivity. Sign in again to continue.')}catch(e){}};
   const touch=()=>{const n=Date.now();if(!auth.currentUser)return;if(n-lastW>3000){lastW=n;try{localStorage.setItem(LK,String(n))}catch(e){}}clearTimeout(idleT);idleT=setTimeout(checkIdle,IDLE_MS+500)};
@@ -733,8 +733,8 @@ async function init(){
   onAuthStateChanged(auth,async user=>{
     if(unsub){unsub();unsub=null}
     col=null;
-    if(user){let l=0;try{l=+localStorage.getItem(LK)||0}catch(e){}if(l&&Date.now()-l>=IDLE_MS){hideBoot();try{await signOut(auth);await idbClear();await render()}catch(e){}return}try{localStorage.setItem(LK,String(Date.now()))}catch(e){}lastW=Date.now();clearTimeout(idleT);idleT=setTimeout(checkIdle,IDLE_MS+500)}else{clearTimeout(idleT)}
-    hideBoot();
+    if(user){let l=0;try{l=+localStorage.getItem(LK)||0}catch(e){}if(!authSeen&&l&&Date.now()-l>=IDLE_MS){authSeen=true;try{localStorage.removeItem(LK)}catch(e){}hideBoot();try{await signOut(auth);await idbClear();await render()}catch(e){}return}try{localStorage.setItem(LK,String(Date.now()))}catch(e){}lastW=Date.now();clearTimeout(idleT);idleT=setTimeout(checkIdle,IDLE_MS+500)}else{clearTimeout(idleT);try{localStorage.removeItem(LK)}catch(e){}}
+    authSeen=true;hideBoot();
     if(!user){{const em=document.getElementById('menuEmail');if(em)em.textContent='Not signed in'}$('signOutBtn').style.display='none';$('authOverlay').classList.add('open');setStatus('☁️ Signed out','warn');return}
     $('authOverlay').classList.remove('open');$('signOutBtn').style.display='';
     $('authPass').value='';msg('');
