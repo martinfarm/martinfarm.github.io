@@ -1,11 +1,23 @@
 // My Farm service worker: lets the app open offline and always prefers the newest version when online.
-const CACHE = 'myfarm-v5';
+const CACHE = 'myfarm-v6';
+const FB = ['app','auth','firestore'].map(n => 'https://www.gstatic.com/firebasejs/10.14.1/firebase-' + n + '.js');
+// Save Firebase code (and the files it imports) so the app can start with no internet.
+async function cacheModule(cache, url, seen) {
+  if (seen.has(url)) return; seen.add(url);
+  try {
+    const res = await fetch(url); if (!res.ok) return;
+    await cache.put(url, res.clone());
+    const txt = await res.text();
+    const re = /(?:from|import)\s*["']([^"']+\.js)["']/g; let m;
+    while ((m = re.exec(txt))) { const u = new URL(m[1], url).href; if (u.startsWith('https://www.gstatic.com/')) await cacheModule(cache, u, seen); }
+  } catch (e) {}
+}
 const SHELL = ['./', './index.html', './firebase-config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {}))))
+      .then(c => Promise.all([...SHELL.map(u => c.add(u).catch(() => {})), ...(() => { const seen = new Set(); return FB.map(u => cacheModule(c, u, seen)); })()]))
       .then(() => self.skipWaiting())
   );
 });

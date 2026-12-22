@@ -135,6 +135,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 @media(max-width:1100px){.rgrid{grid-template-columns:1fr 1fr}.treegrid{grid-template-columns:1fr}}
 @media(max-width:700px){.filterbar>label{display:none}.rgrid,.rgrid2,.insight{grid-template-columns:1fr}.insight .vs{border-left:0;padding-left:0}.barlist .bl{grid-template-columns:100px 1fr 95px}}
 #boot{position:fixed;inset:0;z-index:80;background:linear-gradient(160deg,#0c5a36,#23803f);display:flex;align-items:center;justify-content:center;color:#fff;transition:opacity .2s}#boot.gone{opacity:0;pointer-events:none}.bootbox{text-align:center}.bootbox .bname{font-size:26px;font-weight:700;margin-top:6px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.dcard{padding:10px 12px;border-radius:14px;border:1px solid #0000000d;cursor:pointer;min-width:0;transition:transform .12s,box-shadow .12s;user-select:none;-webkit-tap-highlight-color:transparent}
+.dcard:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0f2a1c1f}.dcard:active{transform:scale(.97)}.dcard:focus-visible{outline:3px solid #f0a52a}
+.dtop{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dic{font-size:15px;flex:none}
+.dv{font-size:19px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard.dw{background:#fff;border-color:var(--line)}
+.morebtn{display:block;margin:8px auto 0;background:#eef5f0;color:var(--green2,#1f8a4c);border:0;border-radius:10px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer}
+@media(max-width:600px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dv{font-size:17px}}
 /* ---------- sign-in ---------- */
 #authOverlay{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#0c5a36,#23803f);z-index:60;align-items:center;justify-content:center;padding:16px}#authOverlay.open{display:flex}
 .authbox{background:#fff;border-radius:18px;padding:26px;width:min(390px,100%)}.authbox .logo{background:#e4f2ea;margin-bottom:10px}.authbox h2{text-align:center;margin-bottom:4px}.authbox .sub{text-align:center;margin:0 0 16px}
@@ -205,8 +213,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 <section class="page active" id="dashboard">
  <div class="hero"><h2 id="heroTitle">Welcome back</h2><p>Here's what's happening on your farm today.</p>
   <svg class="herosvg" viewBox="0 0 600 140" preserveAspectRatio="xMaxYMax slice"><circle cx="520" cy="38" r="20" fill="#fff6c9"/><path d="M0 112 Q110 62 220 104 T420 92 T600 100 V140 H0Z" fill="#c4e2ad"/><path d="M0 128 Q150 88 300 122 T600 116 V140 H0Z" fill="#8fc676"/><rect x="438" y="84" width="5" height="34" fill="#6b4a2b"/><circle cx="440" cy="76" r="22" fill="#3f9a4f"/><circle cx="458" cy="86" r="15" fill="#3f9a4f"/><circle cx="424" cy="88" r="14" fill="#3f9a4f"/></svg></div>
- <div class="stats" id="metrics"></div>
- <div class="stats mini" id="metrics2"></div>
+ <div class="dgrid" id="metrics"></div>
+ <div class="dgrid" id="metrics2"></div>
  <div class="grid2">
   <div class="panel" style="margin:0"><div class="phead"><h3>Recent activities</h3></div><div id="activity"></div></div>
   <div class="panel" style="margin:0"><div class="phead"><h3>Farm performance</h3><select id="perfYear"></select></div><div class="legend"><span><i style="background:#1f8a4c"></i>Revenue</span><span><i style="background:#f08a24"></i>Cost</span></div><div id="perfChart"></div></div>
@@ -217,7 +225,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 
 <section class="page" id="animals">
  <div class="stats" id="animalStats"></div>
- <div class="filterbar"><input id="animalSearch" placeholder="Search by name, ID or tag…"><select id="fBreed"></select><select id="fSex"><option value="">Sex: All</option><option>Female</option><option>Male</option></select><select id="fStatus"><option value="">Status: All</option><option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option></select><select id="fPurpose"></select><select id="fPeriod"><option value="all">Added: All time</option><option value="12m">Added: Last 12 months</option><option value="6m">Added: Last 6 months</option><option value="30d">Added: Last 30 days</option></select><button onclick="openForm('animal')">+ Add animal</button></div>
+ <div class="filterbar"><input id="animalSearch" placeholder="Search by name, ID or tag…"><select id="fBreed"></select><select id="fSex"><option value="">Sex: All</option><option>Female</option><option>Male</option></select><select id="fStatus"><option value="">Status: All</option><option value="Herd">In herd (not sold)</option><option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option></select><select id="fPurpose"></select><select id="fPeriod"><option value="all">Added: All time</option><option value="12m">Added: Last 12 months</option><option value="6m">Added: Last 6 months</option><option value="30d">Added: Last 30 days</option></select><button onclick="openForm('animal')">+ Add animal</button></div>
  <div class="tablewrap"><table><thead><tr><th>Animal details</th><th>Breed</th><th>Sex</th><th>Date of birth</th><th>Age</th><th>Purpose</th><th>Status</th><th>Parents</th><th>Actions</th></tr></thead><tbody id="animalRows"></tbody></table></div>
  <div class="pager" id="animalPager"></div>
 </section>
@@ -478,15 +486,28 @@ async function renderDashboard(c){
  const prof=(await records('settings')).find(x=>x.key==='profile')||{name:'Martin',role:'Manager'};
  $id('uName').textContent=prof.name;$id('uRole').textContent=prof.role;$id('avatar').textContent=(prof.name||'M').trim().charAt(0).toUpperCase();$id('heroTitle').textContent='Welcome back, '+prof.name;
  const yr=new Date().getFullYear(),yi=costItemsFrom(c.ex,c.a).filter(i=>String(i.d).slice(0,4)===String(yr)),yNew=sum(yi.filter(i=>i.cat===NEWC).map(i=>i.amt)),yOth=sum(yi.filter(i=>i.cat!==NEWC).map(i=>i.amt)),yCost=yNew+yOth,revenue=sum(c.s.filter(x=>String(x.date).slice(0,4)===String(yr)).map(x=>+x.price||0)),net=revenue-yCost;
- $id('metrics').innerHTML=statCard('s-green','🐄','Active animals',c.active.length)+statCard('s-blue','🐮','Female cattle',c.cows)+statCard('s-purple','🐂','Male cattle',c.bulls)+statCard('s-amber','💰','Total cost · '+yr,fmt(yCost),`<div class="sub flat">Animals bought ${fmt(yNew)} · Expenses ${fmt(yOth)}</div>`)+statCard('s-teal','📈','Revenue · '+yr,fmt(revenue))+statCard('s-dark','⚖️','Net flow · '+yr,fmt(net));
+ const dc=(cls,ic,lab,val,act)=>`<div class="dcard ${cls}" role="button" tabindex="0" data-act="${act}"><div class="dtop"><span class="dic">${ic}</span><span>${lab}</span></div><div class="dv">${val}</div></div>`;
+ $id('metrics').innerHTML=dc('s-green','🐄','Active animals',c.active.length,'herd')+dc('s-blue','🐮','Female cattle',c.cows,'female')+dc('s-purple','🐂','Male cattle',c.bulls,'male')+dc('s-amber','💰','Total cost · '+yr,fmt(yCost),'cost')+dc('s-teal','📈','Revenue · '+yr,fmt(revenue),'revenue')+dc('s-dark','⚖️','Net flow · '+yr,fmt(net),'net');
  const due=c.h.filter(x=>x.nextDate&&x.status!=='Completed'&&x.nextDate<=iso(new Date())).length;
- $id('metrics2').innerHTML=statCard('','🥛','Milk today',c.m.filter(x=>x.date===iso(new Date())).reduce((t,x)=>t+litres(x),0).toFixed(1)+' L')+statCard('','🏷️','Animals sold',c.s.length)+statCard('','🤒','Sick animals',c.a.filter(x=>x.status==='Sick').length)+statCard('','⏰','Treatments due / overdue',due);
- const items=actList(await all()).slice(0,8);
- $id('activity').innerHTML=items.length?items.map(o=>`<div class="act"><div class="aicon" style="background:${o.bg}">${o.ic}</div><div class="abody"><div class="atitle">${o.title}</div><div class="asub">${o.sub}</div></div><div class="awhen">${fmtDate(o.d)}</div></div>`).join(''):'<div class="empty">No activity yet. Add an animal or record to get started.</div>';
+ $id('metrics2').innerHTML=dc('dw','🥛','Milk today',c.m.filter(x=>x.date===iso(new Date())).reduce((t,x)=>t+litres(x),0).toFixed(1)+' L','milk')+dc('dw','🏷️','Animals sold',c.s.length,'sold')+dc('dw','🤒','Sick animals',c.a.filter(x=>x.status==='Sick').length,'sick')+dc('dw','⏰','Treatments due',due,'due');
+ window.__acts=actList(await all()).slice(0,10);renderActs();
  const sel=$id('perfYear'),thisYear=String(new Date().getFullYear()),cur=sel.value||thisYear,years=new Set([thisYear]);
  [...c.s.map(x=>x.date),...c.ex.map(x=>x.date),...c.h.map(x=>x.date),...c.a.map(x=>x.acquisitionDate)].forEach(d=>{if(d&&/^\d{4}/.test(d))years.add(String(d).slice(0,4))});
  const list=[...years].sort().reverse();sel.innerHTML=list.map(y=>`<option value="${y}">${y}</option>`).join('');sel.value=list.includes(cur)?cur:thisYear;
  window.__pdc=c;renderDashboardChart()}
+
+let actAll=false;
+function renderActs(){const it=window.__acts||[],show=actAll?it:it.slice(0,2);
+ $id('activity').innerHTML=it.length?show.map(o=>`<div class="act"><div class="aicon" style="background:${o.bg}">${o.ic}</div><div class="abody"><div class="atitle">${o.title}</div><div class="asub">${o.sub}</div></div><div class="awhen">${fmtDate(o.d)}</div></div>`).join('')+(it.length>2?`<button class="morebtn" onclick="actAll=!actAll;renderActs()">${actAll?'Show less':'View more ('+(it.length-2)+')'}</button>`:''):'<div class="empty">No activity yet. Add an animal or record to get started.</div>'}
+function goAnimals(f){['animalSearch','fBreed','fSex','fStatus','fPurpose'].forEach(i=>$id(i).value='');$id('fPeriod').value='all';
+ if(f.sex)$id('fSex').value=f.sex;if(f.status)$id('fStatus').value=f.status;animalPage=1;go('animals');renderAnimals()}
+function dashGo(a){
+ if(a==='herd')goAnimals({status:'Herd'});else if(a==='female')goAnimals({sex:'Female',status:'Herd'});else if(a==='male')goAnimals({sex:'Male',status:'Herd'});
+ else if(a==='sick')goAnimals({status:'Sick'});
+ else if(a==='cost')go('expenses');else if(a==='revenue'||a==='sold')go('sales');else if(a==='milk')go('milk');else if(a==='due')go('health');
+ else if(a==='net'){repTab='overview';fillPeriod('repPeriod','','last','12m');$id('repPeriod').value='y:'+new Date().getFullYear();repPeriod=$id('repPeriod').value;document.querySelectorAll('#repTabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='overview'));go('reports')}}
+['metrics','metrics2'].forEach(id=>{const el=$id(id);el.addEventListener('click',e=>{const c=e.target.closest('.dcard');if(c)dashGo(c.dataset.act)});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.dcard');if(c){e.preventDefault();dashGo(c.dataset.act)}}})});
 $id('perfYear').addEventListener('change',renderDashboardChart);
 let __rt;window.addEventListener('resize',()=>{clearTimeout(__rt);__rt=setTimeout(()=>{renderDashboardChart();if($id('reports').classList.contains('active'))renderReports()},150)});
 
@@ -517,7 +538,7 @@ function renderAnimals(){
  fillSelect('fPurpose','Purpose: All',[...new Set(a.map(x=>x.purpose).filter(Boolean))].sort());
  fillPeriod('fPeriod','Added: ','first','all');
  const q=$id('animalSearch').value.trim().toLowerCase(),fb=$id('fBreed').value,fs=$id('fSex').value,fst=$id('fStatus').value,fp=$id('fPurpose').value,fper=$id('fPeriod').value;
- const list=a.filter(x=>(!q||[x.animalId,x.name,x.tag].join(' ').toLowerCase().includes(q))&&(!fb||(x.breed||'Not recorded')===fb)&&(!fs||x.sex===fs)&&(!fst||(x.status||'Active')===fst)&&(!fp||x.purpose===fp)&&matchPeriod(addedDate(x),fper));
+ const list=a.filter(x=>(!q||[x.animalId,x.name,x.tag].join(' ').toLowerCase().includes(q))&&(!fb||(x.breed||'Not recorded')===fb)&&(!fs||x.sex===fs)&&(!fst||(fst==='Herd'?!['Sold','Deceased'].includes(x.status):(x.status||'Active')===fst))&&(!fp||x.purpose===fp)&&matchPeriod(addedDate(x),fper));
  const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));if(animalPage>pages)animalPage=pages;if(animalPage<1)animalPage=1;
  const start=(animalPage-1)*PAGE_SIZE,slice=list.slice(start,start+PAGE_SIZE);
  $id('animalRows').innerHTML=slice.length?slice.map(x=>`<tr><td><b>${esc(x.name||'—')}</b><br><span class="muted">${esc(x.animalId)}</span></td><td>${esc(x.breed||'Not recorded')}</td><td>${sexPill(x.sex)}</td><td>${esc(x.dob||'—')}</td><td>${ageShort(x.dob)}</td><td><span class="pill purp">${esc(x.purpose||'—')}</span></td><td>${statusPill(x.status)}</td><td style="white-space:nowrap">Sire: ${esc(x.sire||'—')} | Dam: ${esc(x.dam||'—')}</td><td><div class="actions"><button class="rowbtn" onclick="viewAnimal('${x.key}')">👁 View</button><button class="rowbtn" onclick="editAnimal('${x.key}')">✏️ Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div></td></tr>`).join(''):`<tr><td colspan="9" class="empty">${a.length?'No animals match these filters.':'No animals yet. Use “+ Add animal” to register your first one.'}</td></tr>`;
@@ -713,7 +734,7 @@ async function init(){
   $('authForm').addEventListener('submit',async e=>{e.preventDefault();msg('');try{await signInWithEmailAndPassword(auth,$('authEmail').value.trim(),$('authPass').value)}catch(x){msg(friendly(x))}});
   $('signUpBtn').onclick=async()=>{msg('');try{await createUserWithEmailAndPassword(auth,$('authEmail').value.trim(),$('authPass').value)}catch(x){msg(friendly(x))}};
   $('resetBtn').onclick=async()=>{const em=$('authEmail').value.trim();if(!em)return msg('Type your email above first.');try{await sendPasswordResetEmail(auth,em);msg('Password reset email sent. Check your inbox.')}catch(x){msg(friendly(x))}};
-  $('signOutBtn').onclick=async()=>{if(!confirm('Sign out? Your records stay safe in the cloud and come back when you sign in.'))return;await signOut(auth);await idbClear();await render()};
+  $('signOutBtn').onclick=async()=>{if((navigator.onLine===false||pending)&&!confirm('You are offline or still have changes waiting to sync. Signing out now can lose them. Sign out anyway?'))return;if(!confirm('Sign out? Your records stay safe in the cloud and come back when you sign in.'))return;await signOut(auth);await idbClear();await render()};
 
   async function migrateLocal(snap){
     const flag='mf_migrated_'+uid;if(localStorage.getItem(flag))return;
@@ -725,15 +746,18 @@ async function init(){
 
   const IDLE_MS=5*60*1000,LK='mf_last';let idleT=null,lastW=0,authSeen=false;
   const hideBoot=()=>{const b=document.getElementById('boot');if(b){b.classList.add('gone');setTimeout(()=>b.remove(),400)}};
-  const idleOut=async()=>{try{await signOut(auth);await idbClear();await render();alert('You were signed out after 5 minutes of inactivity. Sign in again to continue.')}catch(e){}};
+  let pending=false;const offlineNow=()=>navigator.onLine===false;
+  const idleOut=async()=>{if(offlineNow()||pending){clearTimeout(idleT);idleT=setTimeout(checkIdle,30000);return}try{await signOut(auth);await idbClear();await render();alert('You were signed out after 5 minutes of inactivity. Sign in again to continue.')}catch(e){}};
   const touch=()=>{const n=Date.now();if(!auth.currentUser)return;if(n-lastW>3000){lastW=n;try{localStorage.setItem(LK,String(n))}catch(e){}}clearTimeout(idleT);idleT=setTimeout(checkIdle,IDLE_MS+500)};
   const checkIdle=()=>{if(!auth.currentUser)return;let l=0;try{l=+localStorage.getItem(LK)||0}catch(e){}if(l&&Date.now()-l>=IDLE_MS)idleOut();else{clearTimeout(idleT);idleT=setTimeout(checkIdle,Math.max(1000,IDLE_MS-(Date.now()-l)+500))}};
   ['click','keydown','touchstart','touchmove','scroll','mousemove','input'].forEach(ev=>window.addEventListener(ev,touch,{passive:true,capture:true}));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkIdle()});
+  window.addEventListener('offline',()=>{if(auth.currentUser)setStatus('📴 Offline – changes will sync when online','warn')});
+  window.addEventListener('online',()=>{if(auth.currentUser){setStatus('☁️ Back online – syncing…','warn');setTimeout(()=>{if(window.__quietSync)window.__quietSync()},1500)}});
   onAuthStateChanged(auth,async user=>{
     if(unsub){unsub();unsub=null}
     col=null;
-    if(user){let l=0;try{l=+localStorage.getItem(LK)||0}catch(e){}if(!authSeen&&l&&Date.now()-l>=IDLE_MS){authSeen=true;try{localStorage.removeItem(LK)}catch(e){}hideBoot();try{await signOut(auth);await idbClear();await render()}catch(e){}return}try{localStorage.setItem(LK,String(Date.now()))}catch(e){}lastW=Date.now();clearTimeout(idleT);idleT=setTimeout(checkIdle,IDLE_MS+500)}else{clearTimeout(idleT);try{localStorage.removeItem(LK)}catch(e){}}
+    if(user){let l=0;try{l=+localStorage.getItem(LK)||0}catch(e){}if(!authSeen&&l&&Date.now()-l>=IDLE_MS&&!offlineNow()){authSeen=true;try{localStorage.removeItem(LK)}catch(e){}hideBoot();try{await signOut(auth);await idbClear();await render()}catch(e){}return}try{localStorage.setItem(LK,String(Date.now()))}catch(e){}lastW=Date.now();clearTimeout(idleT);idleT=setTimeout(checkIdle,IDLE_MS+500)}else{clearTimeout(idleT);try{localStorage.removeItem(LK)}catch(e){}}
     authSeen=true;hideBoot();
     if(!user){{const em=document.getElementById('menuEmail');if(em)em.textContent='Not signed in'}$('signOutBtn').style.display='none';$('authOverlay').classList.add('open');setStatus('☁️ Signed out','warn');return}
     $('authOverlay').classList.remove('open');$('signOutBtn').style.display='';
@@ -756,13 +780,14 @@ async function init(){
         alert('Signed in as '+((auth.currentUser||{}).email||'?')+'\n\nRecords in your cloud account: '+(Object.entries(c).map(([k,v])=>v+' '+k).join(', ')||'none')+(up?'\n\n'+up+' record(s) that were only on this device were uploaded to the cloud.':'\n\nNothing new to upload.'))}
     }catch(e){if(!quiet){setStatus('⚠️ Could not reach the cloud','bad');alert('Could not reach the cloud: '+(e.code||e.message))}}};
     window.syncNow=()=>col?pullServer(false):alert('Please sign in first.');
+    window.__quietSync=()=>{if(col)pullServer(true)};
     setTimeout(()=>{if(col)pullServer(true)},2500);
     let first=true;
     let q=Promise.resolve();
     unsub=onSnapshot(col,{includeMetadataChanges:true},snap=>{q=q.then(async()=>{
       for(const ch of snap.docChanges()){if(ch.type==='removed')await idbDelete(ch.doc.id);else await idbPut(ch.doc.data())}
       if(first){first=false;await migrateLocal(snap)}
-      await render();
+      await render();pending=snap.metadata.hasPendingWrites;
       setStatus(snap.metadata.hasPendingWrites?'☁️ Saving…':(snap.metadata.fromCache?'☁️ Offline – saved on this device':'☁️ Synced'),snap.metadata.hasPendingWrites||snap.metadata.fromCache?'warn':'');
     }).catch(e=>console.error(e))},err=>setStatus('⚠️ Sync error: '+(err.code==='permission-denied'?'check Firestore rules':err.message),'bad'));
   });
