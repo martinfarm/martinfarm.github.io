@@ -2,69 +2,78 @@
 
 ---
 name: My Farm
-description: A professional cattle-farm operations dashboard for records, reports, and field management
+description: A practical, offline-first cattle-farm operations ledger
 colors:
-  farm-green: "#0f5f3b"
-  farm-green-deep: "#0c5a36"
-  farm-green-bright: "#1b7a4b"
-  farm-mint: "#dcebe2"
+  forest-green: "#2E7D32"
+  forest-green-deep: "#1b5e20"
+  warm-brown: "#8D6E63"
+  maize: "#FBC02D"
+  soft-cream: "#FAF8F3"
   paper: "#ffffff"
-  canvas: "#f2f7f3"
-  ink: "#1b2a22"
-  muted: "#68786f"
-  line: "#e3ebe6"
-  red: "#b33b35"
-  amber: "#9a6812"
+  ink: "#2d2924"
+  muted: "#6d655d"
+  line: "#e8e1d7"
+  soft-earth: "#eee9df"
+  field-green: "#eaf1e6"
+  positive-surface: "#e4f2ea"
+  warning-surface: "#fff4dc"
+  danger-surface: "#ffeded"
+  table-head: "#f5faf6"
+  input-border: "#cfdcd3"
+  red: "#8b3028"
+  amber: "#785400"
 typography:
-  body:
-    fontFamily: "\"Segoe UI\", system-ui, -apple-system, Arial, sans-serif"
-    fontSize: "15px"
-    fontWeight: 400
-    lineHeight: 1.45
+  display:
+    fontFamily: "Inter, Roboto, Nunito, Segoe UI, system-ui, -apple-system, Arial, sans-serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.2
   title:
-    fontFamily: "\"Segoe UI\", system-ui, -apple-system, Arial, sans-serif"
+    fontFamily: "Inter, Roboto, Nunito, Segoe UI, system-ui, -apple-system, Arial, sans-serif"
     fontSize: "22px"
     fontWeight: 700
     lineHeight: 1.15
-  display:
-    fontFamily: "\"Segoe UI\", system-ui, -apple-system, Arial, sans-serif"
-    fontSize: "27px"
-    fontWeight: 700
-    lineHeight: 1.2
+  body:
+    fontFamily: "Inter, Roboto, Nunito, Segoe UI, system-ui, -apple-system, Arial, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.45
   label:
-    fontFamily: "\"Segoe UI\", system-ui, -apple-system, Arial, sans-serif"
+    fontFamily: "Inter, Roboto, Nunito, Segoe UI, system-ui, -apple-system, Arial, sans-serif"
     fontSize: "13px"
     fontWeight: 600
     lineHeight: 1.45
 rounded:
-  sm: "10px"
-  md: "16px"
-  pill: "30px"
+  button: "9px"
+  control: "10px"
+  panel: "12px"
+  dialog: "18px"
+  pill: "20px"
 spacing:
   xs: "6px"
   sm: "10px"
-  md: "16px"
+  md: "14px"
   lg: "26px"
 components:
   button-primary:
-    backgroundColor: "{colors.farm-green-bright}"
+    backgroundColor: "{colors.forest-green}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.button}"
     padding: "10px 14px"
   button-secondary:
-    backgroundColor: "#e6f0ea"
-    textColor: "{colors.farm-green}"
-    rounded: "{rounded.sm}"
+    backgroundColor: "{colors.soft-earth}"
+    textColor: "{colors.forest-green-deep}"
+    rounded: "{rounded.button}"
     padding: "10px 14px"
-  card:
+  panel:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.panel}"
     padding: "16px"
   input:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.control}"
     padding: "10px"
 ---
 
@@ -72,117 +81,121 @@ components:
 
 **Creative North Star: "The Working Farm Ledger"**
 
-My Farm presents the business of running a cattle farm as a practical, trustworthy operations record. The visual language is professional and field-oriented: clear green navigation, calm pale surfaces, compact data, and direct controls. Information density should feel useful rather than decorative, and every screen should support a quick record check or a complete management task.
+My Farm presents cattle-farm operations as a practical, trustworthy record for a manager in the field or at a desk. Herd and health information leads; tasks, feed movements, production, breeding, and finance remain easy to reach without making the dashboard feel decorative. Information density should earn its place by helping someone check a record or complete a real task.
 
-The system rejects glossy finance-app ornament, playful farm illustration, and childish character cues. It favors the familiar conventions of a well-run office ledger adapted for a phone or laptop in the field.
+The visual language is grounded in forest green, warm brown, maize, and soft cream. It favors flat, bordered surfaces, line icons, readable labels, and direct actions over glossy effects, abstract AI imagery, or invented farm metrics.
+
+The interface works offline and reports local/cloud sync state alongside the last-updated time. An optional dark theme keeps the same restrained hierarchy while shifting work surfaces and text for low-light use.
 
 **Key Characteristics:**
-- Green establishes identity and navigation hierarchy.
-- Pale, neutral backgrounds keep dense operational information readable.
-- Rounded panels and controls create approachability without reducing professionalism.
-- Status, alerts, and financial data use compact color-coded labels.
+- Forest green anchors navigation, primary actions, and active states.
+- Cream and quiet earth-toned surfaces keep operational records readable.
+- Panels organize related work without nested card decoration.
+- Maize and red identify real focus, warning, and overdue states.
+- Empty states invite a real record; the interface does not seed sample farm data.
 
 ## Colors
 
-The palette is built around farm green and a neutral, low-chroma canvas. Tinted surfaces organize information while the white panels preserve records and tables.
+The palette pairs the requested forest green, warm brown, and maize with a soft cream work surface; white panels keep dense records clear.
 
 ### Primary
-- **Farm Green** (#0f5f3b): Primary brand color, sidebar foundation, selected navigation, and secondary emphasis.
-- **Farm Green Bright** (#1b7a4b): Interactive green, active states, and positive data.
-- **Deep Farm Green** (#0c5a36): Deep sidebar and treatment endpoint.
+- **Forest Green** (#2E7D32): Sidebar, primary actions, selected navigation, and positive emphasis.
+- **Deep Forest Green** (#1b5e20): Supporting text and readable green states on pale surfaces.
+
+### Secondary
+- **Warm Brown** (#8D6E63): Feed-consumption bars and supporting agricultural detail.
+- **Maize** (#FBC02D): Keyboard focus, selected tree nodes, and accent emphasis; use darker text for legibility.
 
 ### Neutral
-- **Canvas** (#f2f7f3): Main application background.
-- **Paper** (#ffffff): Cards, panels, tables, inputs, menus, and dialogs.
-- **Ink** (#1b2a22): Primary copy and values.
-- **Muted Green Gray** (#68786f): Supporting text and captions.
-- **Rule** (#e3ebe6): Borders, dividers, and chart guides.
+- **Soft Cream** (#FAF8F3): Main page background.
+- **Paper** (#ffffff): Panels, tables, menus, dialogs, and inputs.
+- **Ink** (#2d2924): Primary copy and values.
+- **Muted** (#6d655d): Supporting copy, labels, and captions.
+- **Rule** (#e8e1d7): Borders, dividers, and chart guides.
+- **Soft Earth** (#eee9df) and **Field Green** (#eaf1e6): Secondary controls and quiet status surfaces.
+- **Red** (#8b3028) and **Amber** (#785400): Real danger, overdue, or warning states only.
 
 ### Named Rules
 
-**The Operational Color Rule.** Green communicates brand, positive status, and active controls; muted green grays are reserved for supporting copy. Red and amber are alert colors, not decorative accents.
+**The Operational Color Rule.** Green identifies the farm and successful action; brown and maize support the work; red and amber are reserved for meaningful status.
+
+**The Record-First Rule.** A metric or trend appears only when it can be traced to saved farm records; empty states explain what record would make it useful.
 
 ## Typography
 
-**Body / Title / Display Fonts:** Segoe UI, followed by system UI, Apple system fonts, and Arial fallbacks.
-
-The interface uses a familiar sans serif with firm weight changes, strong numeric legibility, and compact line spacing. It avoids expressive display faces and technical monospace styling.
+**Display / Body / Label Fonts:** Inter, Roboto, Nunito, then Segoe UI and system sans-serif fallbacks. The stack is familiar and human-readable, with firm weight changes and clear numerals for field records.
 
 ### Hierarchy
-- **Display** (27px, weight 700, 1.2 line-height): Dashboard and major page messages.
-- **Title** (22px, weight 700, 1.15 line-height): Page headers and prominent headings.
-- **Body** (15px, weight 400, 1.45 line-height): Default operational copy.
-- **Label** (13px, weight 600, 1.45 line-height): Captions, table headings, controls, and status terms.
+- **Display** (24px, weight 700, 1.2 line-height): Short dashboard and prominent page messages.
+- **Title** (22px, weight 700, 1.15 line-height): Page headers and profile titles.
+- **Body** (15px, weight 400, 1.45 line-height): Forms, records, and supporting explanations.
+- **Label** (13px, weight 600, 1.45 line-height): Table headers, controls, captions, and status terms.
 
 ## Layout
 
-The app uses a fixed 236px desktop sidebar and a full-width content area. Main content is centered with a 1280px maximum width and 26px horizontal padding on desktop. The sidebar becomes a slide-out drawer below 900px.
+The desktop app uses a fixed 236px sidebar and a centered content area capped at 1280px, with 26px horizontal padding. At 900px the sidebar becomes a drawer; at 700px dense tables become labeled rows and report grids collapse; at 600px dashboard metrics use a two-column layout.
 
-Cards and data groups use responsive auto-fit grids. Tables remain the primary dense record surface on wide screens and become labeled rows below 700px. Reports are split into responsive grids, and two-column layouts collapse to one column on narrow screens.
-
-Spacing is rhythmically compact: 10-12px gaps between adjacent controls, 14-16px gaps between panels, and 22-26px outer page padding.
+The dashboard puts herd and care reminders before tasks, stock, and recent feed use. Panels use a 14px working gap and 16px internal padding. Forms use responsive columns; action controls keep a 44px minimum height for phone use. Feed balances are derived from opening stock and recorded movements, while feed units remain separate in consumption charts.
 
 ## Elevation & Depth
 
-The incumbent system is flat or lightly tonal rather than heavily shadowed. Panels are separated from the canvas primarily by borders and slight surface color differences. The top bar uses a translucent background and subtle backdrop blur.
+Ordinary panels are flat and separated by borders and surface tone. Shadows clarify only menus, toasts, and small selectable family-tree cards; the sticky header has no backdrop blur.
 
 **Shadow Vocabulary:**
-- `0 12px 30px #0f2a1c26`: Elevated menus and overlays.
-- `0 2px 6px #0f2a1c10`: Small family-tree cards.
-- `0 1px 3px #0f2a1c0d`: Mobile table cards.
+- `0 12px 30px #0f2a1c26`: User menu and toast overlays.
+- `0 2px 6px #0f2a1c10`: Selectable family-tree cards.
+- `0 1px 3px #0f2a1c0d`: Compact mobile record rows.
 
-Depth should remain structural: shadows may clarify an overlay or elevated record, not dramatize an ordinary panel.
+**The Structural Depth Rule.** If a border or surface tint can group a record, do not add a shadow.
 
 ## Shapes
 
-Controls use gently rounded 10px corners. Panels and dialogs use 16px corners. Circular treatments are reserved for icons, avatars, and compact status geometry. User menus and tags use pill shapes.
-
-Borders are thin and muted (`#e3ebe6`). Full borders and tinted surfaces are preferred over one-sided accent bars or decorative outlines.
+Primary buttons use a 9px radius; inputs use 10px; panels use 12px; dialogs use 18px; status pills use 20px. Thin full borders and soft tinted fills create grouping. Maize outlines indicate keyboard focus or a selected family-tree node; color is not the only status cue.
 
 ## Components
 
 ### Navigation
 
-The left sidebar is the app's signature navigation surface. It is a green, fixed rail with a strong centered brand block, text-forward icon buttons, and a clear pale-tint active state. On mobile it becomes an off-canvas menu with a scrim.
+The sidebar is the app's signature orientation surface: forest-green, text-forward, and paired with consistent line icons. Its active item uses a pale overlay and border; on phones it becomes an off-canvas drawer with a scrim.
 
 ### Buttons
 
-Primary actions use bright farm green with white 600-weight text and 10px radius. Secondary actions use a pale green fill and green text. Danger actions use a pale red fill with red text. Row actions are compact, low-emphasis buttons.
+Primary actions use forest green with white text; secondary actions use soft earth with deep-green text; danger actions use a pale red fill. Buttons have clear action names, keyboard focus rings, and a 44px minimum height for field use.
 
-### Cards and Panels
+### Panels and Summary Cards
 
-Cards and panels use white surfaces, 1px muted-green borders, 16px radius, and 16px padding. Summary cards may use soft tint gradients, but ordinary record containers remain flat. Nested cards should be avoided.
+Panels use white surfaces, a 1px rule, 12px corners, and 16px padding. Summary cards remain flat and readable rather than using gradients; figures come from stored records.
 
-### Inputs
+### Inputs and Forms
 
-Inputs use white backgrounds, 1px `#cfdcd3` borders, 10px radius, 10px padding, and 15px inherited text. Selects follow the same anatomy and should remain native-feeling.
+Inputs use white surfaces, a 1px `#cfdcd3` border, 10px corners, and 10px padding. Labels are programmatically associated with fields. Dialog forms focus their first field, contain keyboard focus, close on Escape, and restore focus to the opener.
 
 ### Chips and Status Pills
 
-Tags and status pills use 20px pill radii and compact 12px bold text. Green denotes success or active status, amber denotes warning or monitoring, and red denotes danger or overdue state.
+Tags and status pills use compact text and 20px corners. Green denotes active/positive status; maize and amber denote warning or due status; red denotes urgent or overdue status. Status remains textual as well as colored.
 
 ### Tables
 
-Tables use pale green-gray headers, thin horizontal rules, 11-12px cell padding, 13px text, and clear horizontal overflow when needed. On phones, each table row becomes a labeled card.
+Tables use pale headers, thin horizontal rules, 13px text, and horizontal overflow on wide screens. On phones, each row becomes a labeled card with its actions retained.
 
-### Dialogs
+### Feed Stock Card
 
-Dialogs use white surfaces, 18px corners, 20px padding, a protected overlay, and a scrollable max-height of 90vh. Dialog headers keep title and close/actions in one tight row.
+The feed stock view is the signature operational surface: recorded opening stock plus received and used movements produce the balance; low stock is compared with a user-entered reorder level. Consumption is charted by feed type without combining unlike units. A feed unit is locked after movements exist.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use green as the identity, navigation, positive-state, and interactive foundation.
+- **Do** use forest green (#2E7D32), warm brown (#8D6E63), maize (#FBC02D), and soft cream (#FAF8F3) for their established roles.
+- **Do** put herd and health checks ahead of secondary farm analytics.
 - **Do** keep farm records in compact tables or clearly labeled panels.
-- **Do** use calm tint gradients for summary states, but reserve white panels for detailed records.
 - **Do** preserve KES currency context and cattle-specific terminology.
-- **Do** keep action labels direct and recovery-oriented.
-- **Do** preserve keyboard focus and labeled controls in responsive layouts.
+- **Do** keep offline records on-device and make cloud-sync status visible.
+- **Do** preserve keyboard focus, labeled controls, and phone-sized actions.
 
 ### Don't:
-- **Don't** use glossy finance-app decoration or playful or childish farm illustration.
-- **Don't** introduce expressive display typography or generic technical monospace styling.
-- **Don't** use a single accent bar to decorate a rounded card.
-- **Don't** rely on shadow alone to communicate grouping.
-- **Don't** use decorative gradients as a substitute for clear hierarchy.
+- **Don't** use glossy finance-app decoration, neon gradients, or abstract AI imagery.
+- **Don't** use emoji as interface icons; use the shared line-icon treatment.
+- **Don't** show invented herd counts, production values, or efficiency claims.
+- **Don't** combine feed quantities recorded in different units.
+- **Don't** use shadows alone to communicate grouping or status.
 - **Don't** replace familiar record-management patterns with purely ornamental interactions.

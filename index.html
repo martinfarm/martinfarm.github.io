@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f6a3f"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2E7D32"><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Farm"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>My Farm</title>
 <style>
@@ -176,19 +176,124 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 }
 @media(max-width:600px){.stats,.stats#metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px;gap:10px}.sicon{width:40px;height:40px;font-size:20px}.sval{font-size:19px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:21px}}
 @supports(padding:max(0px)){.topbar{padding-top:max(12px,env(safe-area-inset-top))}.sidebar{padding-top:env(safe-area-inset-top)}}
+/* Working-farm palette and field-sized controls. */
+:root{--green:#2E7D32;--green2:#2E7D32;--green-deep:#1b5e20;--brown:#8D6E63;--maize:#FBC02D;--bg:#FAF8F3;--card:#fff;--ink:#2d2924;--muted:#6d655d;--line:#e8e1d7;--red:#8b3028;--amber:#785400;--focus:#9b6b00;--shadow:0 1px 3px #3b2e2012}
+body{font-family:Inter,Roboto,Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg)}
+#boot,#authOverlay{background:var(--green);background-image:none}
+button,.btn{min-height:44px;background:var(--green);border-radius:9px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--maize);outline-offset:2px}
+button.secondary{background:#eee9df;color:var(--green-deep)}
+.sidebar{background:var(--green);background-image:none}
+.sidebar nav button{min-height:46px;border-radius:9px}
+.sidebar nav button.active{background:#ffffff24;box-shadow:inset 0 0 0 1px #ffffff36}
+.sidehills{display:none}
+.topbar{background:var(--card);backdrop-filter:none}
+.picon{background:#eaf1e6;color:var(--green-deep)}
+.picon .icon{width:23px;height:23px}
+.hero{background:var(--card);border-color:var(--line);padding:0;min-height:0;border:0}
+.hero h2{font-size:24px}
+.herosvg{display:none}
+.stat{background:var(--card)!important;border-color:var(--line);border-radius:12px}
+.stat .sicon{background:#f1eee6;color:var(--green-deep)}
+.s-dark{background:var(--green)!important}
+.card,.panel{border-radius:12px;box-shadow:none}
+.tablewrap{border-radius:12px}
+table tbody tr:nth-child(even){background:#faf8f3}
+input,select,textarea{min-height:44px}
+.nav-icon,.icon{width:22px;height:22px;flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar nav button .nav-icon{width:22px;height:22px}
+.quick-actions{display:flex;flex-wrap:wrap;gap:8px}
+.todaybar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 18px}
+.todaybar h2{font-size:24px;margin-bottom:4px}
+.todaybar p{margin:0;color:var(--muted)}
+.work-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-bottom:14px}
+.work-grid>*{min-width:0}
+.work-panel{margin:0}
+.work-panel h3{display:flex;align-items:center;gap:8px}
+.care-list,.task-list{display:grid;gap:0}
+.care-row,.task-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.care-row:last-child,.task-row:last-child{border-bottom:0}
+.care-main,.task-main{min-width:0;flex:1}
+.care-main b,.task-main b{display:block;overflow-wrap:anywhere}
+.care-main small,.task-main small{display:block;color:var(--muted);margin-top:2px}
+.urgency{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;white-space:nowrap}
+.urgency.overdue{color:var(--red)}.urgency.today{color:#785400}.urgency.soon{color:var(--green-deep)}
+.feed-stock-list{display:grid;gap:10px}
+.feed-stock-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.feed-stock-row:last-child{border-bottom:0}
+.feed-stock-row strong{display:block}
+.feed-stock-row small{color:var(--muted)}
+.empty-action{padding:16px 10px;text-align:center;color:var(--muted)}
+.empty-action p{margin:0 0 10px}
+.last-updated{font-size:12px;color:var(--muted);white-space:nowrap}
+.quick-actions button{min-height:44px}
+.trend-bars{display:grid;gap:9px}
+.trend-row{display:grid;grid-template-columns:76px minmax(30px,1fr) auto;align-items:center;gap:10px;font-size:13px}
+.trend-bar{height:10px;background:#eee9df;border-radius:8px;overflow:hidden}
+.trend-bar span{display:block;height:100%;background:var(--brown);border-radius:8px}
+.feed-trend-group+.feed-trend-group{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.panel h3 .icon{width:18px;height:18px;margin-right:6px;color:var(--green)}
+.rowbtn{display:inline-flex;align-items:center;gap:4px}
+.rowbtn .icon{width:16px;height:16px}
+.stock-status{font-size:12px;font-weight:700}
+.stock-status.low{color:var(--red)}.stock-status.ok{color:var(--green-deep)}
+.photo-field small{display:block;color:var(--muted);margin-top:4px}
+.photo-field #photoPreview{margin-top:8px;color:var(--muted);font-size:13px}
+.photo-field img{display:block;width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.animal-portrait{width:112px;height:112px;border:1px solid var(--line);border-radius:12px;background:#f1eee6;display:grid;place-items:center;overflow:hidden;color:var(--green)}
+.animal-portrait img{width:100%;height:100%;object-fit:cover}
+.weight-chart{width:100%;min-height:150px}
+.task-done{background:#e9f1e5;color:var(--green-deep);padding:7px 10px}
+.task-done[aria-pressed="true"]{background:#eee9df;color:var(--muted)}
+.pagebar,.toolbar{gap:12px}
+.notice{background:#f1eee6;color:#4a433b;border:1px solid var(--line)}
+.pill.f,.pill.m,.pill.u,.pill.purp{border:1px solid var(--line)}
+.pill.f{background:#eee9df;color:#59463f}.pill.m{background:#eaf1e6;color:var(--green-deep)}.pill.u{background:#f1eee6;color:#4a433b}.pill.purp{background:#f1eee6;color:#59463f}
+.pill.ev-s{background:#eaf1e6;color:var(--green-deep)}.pill.ev-c{background:#eee9df;color:#59463f}.pill.ev-p{background:#fff4cc;color:#785400}
+.pill.sick{background:#fff4cc;color:#785400}
+.tree .n.F,.tree .n.M,.tree .n.U{border-left-width:1px}
+.tree .n.F{border-color:var(--brown)}.tree .n.M{border-color:var(--green)}.tree .n.U{border-color:var(--line)}
+.tcard.sire{border-color:#a5bea4;background:#eef5f0}.tcard.sire .rp{background:#dcebe2;color:var(--green-deep)}
+.tcard.dam{border-color:#bda89e;background:#f1eee6}.tcard.dam .rp{background:#e6ddd7;color:#59463f}
+.tcard.cf{border-color:#a5bea4;background:#f5f8f2}.tcard.cf .rp{background:#eaf1e6;color:var(--green-deep)}
+.tcard.cm{border-color:#bda89e;background:#f4efeb}.tcard.cm .rp{background:#e6ddd7;color:#59463f}
+@media(max-width:900px){.todaybar{align-items:flex-start;flex-direction:column}.work-grid{grid-template-columns:1fr}.quick-actions{width:100%}.quick-actions button{flex:1 1 145px}}
+@media(max-width:600px){main{padding-bottom:28px}.todaybar h2{font-size:21px}.work-grid{gap:10px}.care-row,.task-row{align-items:flex-start}.feed-stock-row{grid-template-columns:minmax(0,1fr) auto}}
+.profile-summary{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.profile-summary h2{font-size:22px}
+.profile-summary p{margin:5px 0 0}
+[data-theme="dark"]{--bg:#20241f;--card:#2c322b;--ink:#f3eee4;--muted:#c7beb0;--line:#4a5148;--green:#2E7D32;--green2:#2E7D32;--green-deep:#c6dfbf;--brown:#c6aa9d;--amber:#f4cf62;--red:#f39a8b}
+[data-theme="dark"] .sidebar{background:#214f29}
+[data-theme="dark"] .topbar,[data-theme="dark"] .menu,[data-theme="dark"] .dialog,[data-theme="dark"] .authbox{background:var(--card);color:var(--ink)}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:#242a23;color:var(--ink);border-color:#65705f}
+[data-theme="dark"] button.secondary,[data-theme="dark"] .burger,[data-theme="dark"] .task-done{background:#3c4639;color:#f3eee4}
+[data-theme="dark"] .tablewrap,[data-theme="dark"] .tablewrap table{background:var(--card);color:var(--ink)}
+[data-theme="dark"] th{background:#343b33;color:#ded5c7}
+[data-theme="dark"] tbody tr:nth-child(even){background:#30362f}
+[data-theme="dark"] .tag,[data-theme="dark"] .notice,[data-theme="dark"] .calves{background:#3a4639;color:#e8e4d8;border-color:#4a5148}
+[data-theme="dark"] .stat,[data-theme="dark"] .dcard.dw{background:var(--card)!important;color:var(--ink)}
+[data-theme="dark"] .stat .sicon,[data-theme="dark"] .picon,[data-theme="dark"] .avatar{background:#3c4639;color:#f3eee4}
+[data-theme="dark"] .toast{background:var(--card);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .tree .n,[data-theme="dark"] .tcard{background:#2c322b;color:var(--ink)}
+[data-theme="dark"] .barlist .bar,[data-theme="dark"] .trend-bar{background:#41483f}
+[data-theme="dark"] .barlist .bar i,[data-theme="dark"] .trend-bar span{background:var(--maize)}
+[data-theme="dark"] .hero{background:var(--card)}
+@media(max-width:600px){.profile-summary{align-items:flex-start}.profile-summary .animal-portrait{width:84px;height:84px;flex:none}.last-updated{font-size:10px}}
 </style></head>
 <body>
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="logo"><img class="logoimg" src="data:image/jpeg;base64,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" alt="My Farm"></div><div class="bname">My Farm</div><div class="btag">Plan • Manage • Grow</div></div>
  <nav id="nav">
-  <button data-page="dashboard" class="active"><span>📊</span>Dashboard</button>
-  <button data-page="animals"><span>🐄</span>Animals</button>
-  <button data-page="milk"><span>🥛</span>Milk</button>
-  <button data-page="health"><span>🩺</span>Health &amp; Treatment</button>
-  <button data-page="breeding"><span>🌱</span>Breeding</button>
-  <button data-page="expenses"><span>💳</span>Expenses</button>
-  <button data-page="sales"><span>🛒</span>Sales</button>
-  <button data-page="reports"><span>📈</span>Reports</button>
+  <button data-page="dashboard" class="active"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/></svg>Dashboard</button>
+  <button data-page="animals"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 2 6m18 3 2-3M5 8c0-2 2-3 4-2l3 1 3-1c2-1 4 0 4 2v6a7 7 0 0 1-14 0V8Z"/><path d="M9 12h.01M15 12h.01M10 16c1.2 1 2.8 1 4 0"/></svg>Animals</button>
+  <button data-page="milk"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>Milk</button>
+  <button data-page="health"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4z"/><path d="M9 17v4m6-4v4"/></svg>Health &amp; Treatment</button>
+  <button data-page="tasks"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8m-8 4h8m-8 4h5"/></svg>Tasks &amp; Alerts</button>
+  <button data-page="feed"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Zm3 0 1-5h6l1 5M9 13h6m-3-3v7"/></svg>Feed &amp; Inventory</button>
+  <button data-page="breeding"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8m0 3c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8Z"/></svg>Breeding</button>
+  <button data-page="expenses"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg>Expenses</button>
+  <button data-page="sales"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13 12 21l-9-9V4h8l9 9Z"/><circle cx="7.5" cy="8.5" r="1"/></svg>Sales</button>
+  <button data-page="reports"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg>Reports</button>
  </nav>
  <div class="sidehills"><svg viewBox="0 0 236 120" preserveAspectRatio="xMidYMax slice"><path d="M0 70 Q60 30 120 62 T236 54 V120 H0Z" fill="#2f8f45" opacity=".55"/><path d="M0 92 Q70 60 130 88 T236 80 V120 H0Z" fill="#1c6f3a" opacity=".8"/><rect x="40" y="52" width="4" height="26" fill="#0b3f24"/><circle cx="42" cy="46" r="15" fill="#0f5a31"/><circle cx="54" cy="52" r="11" fill="#0f5a31"/><circle cx="31" cy="54" r="10" fill="#0f5a31"/><path d="M150 96h50" stroke="#0b3f24" stroke-width="2"/><path d="M155 96v-10M170 96v-10M185 96v-10M198 96v-10" stroke="#0b3f24" stroke-width="2"/></svg></div>
 </aside>
@@ -196,32 +301,39 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastUndo" type="button" style="display:none">Undo</button></div>
 <div class="content">
 <header class="topbar">
- <div class="ptitle"><button class="burger" id="burger" aria-label="Menu">☰</button><div class="picon" id="pIcon">📊</div><div><h1 id="pTitle">Dashboard</h1><p id="pSub">Overview of your farm today</p></div></div>
- <div class="topright"><span id="syncStatus" class="tag">☁️ Local only</span>
+ <div class="ptitle"><button class="burger" id="burger" aria-label="Menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="picon" id="pIcon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/></svg></div><div><h1 id="pTitle">Dashboard</h1><p id="pSub">Overview of your farm today</p></div></div>
+ <div class="topright"><span id="syncStatus" class="tag">Local only</span><span id="lastUpdated" class="last-updated">Last updated —</span>
   <div class="usermenu"><button class="userchip" id="userChip"><span class="avatar" id="avatar">M</span><span class="uname"><b id="uName">Martin</b><small id="uRole">Manager</small></span><span>▾</span></button>
    <div class="menu" id="userMenu"><div class="menuemail" id="menuEmail">Not signed in</div>
-    <button id="profileBtn">✏️ Edit name &amp; role</button>
-    <button id="exportBtn">⬇️ Download backup</button>
-    <button id="importBtn">⬆️ Restore backup</button>
-    <button id="syncBtn">🔄 Sync now</button>
-    <button id="installBtn">📲 Install app on this phone</button>
-    <button id="csvBtn">📄 Export records to CSV</button>
-    <button id="signOutBtn" style="display:none">🚪 Sign out</button>
+    <button id="themeBtn" type="button">Use dark mode</button>
+    <button id="profileBtn">Edit name &amp; role</button>
+    <button id="exportBtn">Download backup</button>
+    <button id="importBtn">Restore backup</button>
+    <button id="syncBtn">Sync now</button>
+    <button id="installBtn">Install app on this phone</button>
+    <button id="csvBtn">Export records to CSV</button>
+    <button id="signOutBtn" style="display:none">Sign out</button>
     <input id="importFile" type="file" accept="application/json" hidden>
    </div></div>
  </div>
 </header>
 <main>
 <section class="page active" id="dashboard">
- <div class="hero"><h2 id="heroTitle">Welcome back</h2><p>Here's what's happening on your farm today.</p>
-  <svg class="herosvg" viewBox="0 0 600 140" preserveAspectRatio="xMaxYMax slice"><circle cx="520" cy="38" r="20" fill="#fff6c9"/><path d="M0 112 Q110 62 220 104 T420 92 T600 100 V140 H0Z" fill="#c4e2ad"/><path d="M0 128 Q150 88 300 122 T600 116 V140 H0Z" fill="#8fc676"/><rect x="438" y="84" width="5" height="34" fill="#6b4a2b"/><circle cx="440" cy="76" r="22" fill="#3f9a4f"/><circle cx="458" cy="86" r="15" fill="#3f9a4f"/><circle cx="424" cy="88" r="14" fill="#3f9a4f"/></svg></div>
+ <div class="todaybar"><div><h2 id="heroTitle">Welcome back</h2><p>Herd and care reminders, together in one place.</p></div><div class="quick-actions"><button onclick="openForm('animal')">Add animal</button><button class="secondary" onclick="openForm('health')">Record health</button><button class="secondary" onclick="openForm('task')">Add task</button><button class="secondary" onclick="openForm('feedMovement')">Record feed</button></div></div>
  <div class="dgrid" id="metrics"></div>
- <div class="dgrid" id="metrics2"></div>
+ <div class="work-grid">
+  <div class="panel work-panel"><div class="phead"><h3>Health reminders</h3><button class="secondary small" onclick="go('health')">View health</button></div><div id="dueList" class="care-list"></div></div>
+  <div class="panel work-panel"><div class="phead"><h3>Today’s tasks</h3><button class="secondary small" onclick="go('tasks')">View all</button></div><div id="taskPreview" class="task-list"></div></div>
+ </div>
+ <div class="work-grid">
+  <div class="panel work-panel"><div class="phead"><h3>Feed stock</h3><button class="secondary small" onclick="go('feed')">View inventory</button></div><div id="feedPreview" class="feed-stock-list"></div></div>
+  <div class="panel work-panel"><div class="phead"><h3>Feed consumption</h3><span class="muted">Recent recorded use</span></div><div id="feedTrendPreview"></div></div>
+ </div>
+ <div class="panel work-panel"><div class="phead"><h3>Breeding timeline</h3><button class="secondary small" onclick="go('breeding')">View breeding</button></div><div id="breedingTimeline"></div></div>
  <div class="grid2">
   <div class="panel" style="margin:0"><div class="phead"><h3>Recent activities</h3></div><div id="activity"></div></div>
-  <div class="panel" style="margin:0"><div class="phead"><h3>Farm performance</h3><select id="perfYear"></select></div><div class="legend"><span><i style="background:#1f8a4c"></i>Revenue</span><span><i style="background:#f08a24"></i>Cost</span></div><div id="perfChart"></div></div>
+  <div class="panel" style="margin:0"><div class="phead"><h3>Farm performance</h3><select id="perfYear"></select></div><div class="legend"><span><i style="background:#2E7D32"></i>Revenue</span><span><i style="background:#8D6E63"></i>Cost</span></div><div id="perfChart"></div></div>
  </div>
- <div class="panel" style="margin-top:14px"><h3>Upcoming treatment dates</h3><div id="dueList" class="muted">No treatment reminders yet.</div></div>
  <div class="notice">Your records sync to the cloud. Use <b>Download backup</b> in the user menu (top right) for an extra copy now and then.</div>
 </section>
 
@@ -236,13 +348,27 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 
 <section class="page" id="health"><div class="pagebar"><div></div><button onclick="openForm('health')">+ Add health record</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Problem / diagnosis</th><th>Treatment</th><th>Next date</th><th>Status</th></tr></thead><tbody id="healthRows"></tbody></table></div></section>
 
+<section class="page" id="tasks">
+ <div class="pagebar"><div><h2>Tasks &amp; Alerts</h2><p class="muted">Record and complete farm tasks. Treatment reminders come from health records.</p></div><button onclick="openForm('task')">Add task</button></div>
+ <div class="stats" id="taskStats"></div>
+ <div class="panel"><div class="phead"><h3>Health reminders</h3><button class="secondary small" onclick="go('health')">Open health records</button></div><div id="taskHealthList" class="care-list"></div></div>
+ <div class="panel"><div class="phead"><h3>Farm tasks</h3><select id="taskFilter" aria-label="Filter tasks"><option value="open">Open tasks</option><option value="all">All tasks</option><option value="done">Completed tasks</option></select></div><div id="taskRows" class="task-list"></div></div>
+</section>
+
+<section class="page" id="feed">
+ <div class="pagebar"><div><h2>Feed &amp; Inventory</h2><p class="muted">Track feed stock from recorded receipts and use.</p></div><div class="actions"><button class="secondary" onclick="openForm('feedStock')">Add feed type</button><button onclick="openForm('feedMovement')">Record feed movement</button></div></div>
+ <div class="stats" id="feedStats"></div>
+ <div class="panel"><div class="phead"><h3>Feed stock levels</h3><span class="muted">Balance is calculated from opening stock and recorded movements.</span></div><div class="tablewrap"><table><thead><tr><th>Feed</th><th>On hand</th><th>Reorder at</th><th>Status</th><th>Latest movement</th><th>Actions</th></tr></thead><tbody id="feedStockRows"></tbody></table></div></div>
+ <div class="rgrid2"><div class="panel"><h3>Consumption trend</h3><p class="muted">Recorded feed used by month. Units stay separate by feed type.</p><div id="feedTrend"></div></div><div class="panel"><div class="phead"><h3>Recent feed movements</h3><button class="secondary small" onclick="openForm('feedMovement')">Record movement</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Feed</th><th>Movement</th><th>Quantity</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="feedMovementRows"></tbody></table></div></div></div>
+</section>
+
 <section class="page" id="breeding">
- <div class="filterbar noprint"><label style="margin:0">Founder</label><select id="treeRoot" style="min-width:200px"></select><label style="margin:0">Animal</label><input id="treeAnimalInput" list="treeAnimalList" placeholder="Search by tag or name…" style="max-width:260px"><datalist id="treeAnimalList"></datalist><button id="viewTreeBtn">🌳 View tree</button><span style="flex:1"></span><button class="secondary" onclick="window.print()">⬇️ Download PDF</button><button onclick="openForm('breeding')">+ Record mating / birth</button></div>
+ <div class="filterbar noprint"><label style="margin:0">Founder</label><select id="treeRoot" style="min-width:200px"></select><label style="margin:0">Animal</label><input id="treeAnimalInput" list="treeAnimalList" placeholder="Search by tag or name…" style="max-width:260px"><datalist id="treeAnimalList"></datalist><button id="viewTreeBtn">View tree</button><span style="flex:1"></span><button class="secondary" onclick="window.print()">Download PDF</button><button onclick="openForm('breeding')">Record mating / birth</button></div>
  <div class="treegrid">
-  <div class="panel" style="margin:0"><div class="phead"><h3>🌳 Family tree</h3><div class="legend" style="margin:0"><span><i style="background:#58b86e"></i>Sire</span><span><i style="background:#58a1e6"></i>Dam</span><span><i style="background:#9fc9f2"></i>Female calf</span><span><i style="background:#b79be6"></i>Male calf</span></div></div><div class="treescroll"><div class="ot" id="treeBox"></div></div><p class="muted" style="margin:6px 0 0">Click any animal to see its details. Calves are placed under their mother (or under the father if the mother is not recorded).</p></div>
+  <div class="panel" style="margin:0"><div class="phead"><h3>Family tree</h3><div class="legend" style="margin:0"><span><i style="background:#58b86e"></i>Sire</span><span><i style="background:#58a1e6"></i>Dam</span><span><i style="background:#9fc9f2"></i>Female calf</span><span><i style="background:#b79be6"></i>Male calf</span></div></div><div class="treescroll"><div class="ot" id="treeBox"></div></div><p class="muted" style="margin:6px 0 0">Click any animal to see its details. Calves are placed under their mother (or under the father if the mother is not recorded).</p></div>
   <div class="panel" style="margin:0" id="treeDetails"></div>
  </div>
- <div class="panel"><div class="phead"><h3>📅 Recent breeding events</h3><select id="evPeriod" class="noprint"><option value="all">All time</option><option value="12m">Last 12 months</option><option value="6m">Last 6 months</option><option value="30d">Last 30 days</option></select></div>
+ <div class="panel"><div class="phead"><h3>Recent breeding events</h3><select id="evPeriod" class="noprint"><option value="all">All time</option><option value="12m">Last 12 months</option><option value="6m">Last 6 months</option><option value="30d">Last 30 days</option></select></div>
  <div class="tablewrap"><table><thead><tr><th>Date</th><th>Event</th><th>Animal tag</th><th>Animal name</th><th>Partner tag</th><th>Partner name</th><th>Notes</th></tr></thead><tbody id="breedEvents"></tbody></table></div></div>
 </section>
 
@@ -251,15 +377,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 <section class="page" id="sales"><div class="pagebar"><div></div><button onclick="openForm('sale')">+ Record sale</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Animal</th><th>Buyer</th><th>Price (KES)</th><th>Payment status</th></tr></thead><tbody id="salesRows"></tbody></table></div></section>
 
 <section class="page" id="reports">
- <div class="pagebar noprint"><div class="tabs" id="repTabs"><button data-tab="overview" class="on">Overview</button><button data-tab="animals">Animals</button><button data-tab="breeding">Breeding</button><button data-tab="milk">Milk Production</button><button data-tab="sales">Sales</button><button data-tab="cost">Cost</button><button data-tab="health">Health</button></div>
-  <div class="actions"><select id="repPeriod" style="width:auto"><option value="12m">Last 12 Months</option><option value="6m">Last 6 Months</option><option value="3m">Last 3 Months</option><option value="30d">Last 30 Days</option><option value="year">This Year</option></select><button class="secondary" onclick="window.print()">⬇️ Export Report</button></div></div>
+ <div class="pagebar noprint"><div class="tabs" id="repTabs"><button data-tab="overview" class="on">Overview</button><button data-tab="animals">Animals</button><button data-tab="breeding">Breeding</button><button data-tab="milk">Milk Production</button><button data-tab="sales">Sales</button><button data-tab="cost">Cost</button><button data-tab="health">Health</button><button data-tab="weight">Weight trends</button><button data-tab="feed">Feed efficiency</button></div>
+  <div class="actions"><select id="repPeriod" style="width:auto"><option value="12m">Last 12 Months</option><option value="6m">Last 6 Months</option><option value="3m">Last 3 Months</option><option value="30d">Last 30 Days</option><option value="year">This Year</option></select><button class="secondary" onclick="window.print()">Export Report</button></div></div>
  <div id="repBody"></div>
 </section>
 </main>
 <footer>Records sync to your My Farm cloud account and are also kept on this device.</footer>
 </div>
 
-<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h3 id="formTitle" style="margin:0">Add record</h3><button class="secondary" onclick="closeModal()">Close</button></div><form id="recordForm"><div id="formFields"></div><div class="actions"><button type="submit" id="saveBtn">Save record</button><button type="button" class="secondary" onclick="closeModal()">Cancel</button></div></form><div id="viewBox" style="display:none"></div></div></div>
+<div class="modal" id="modal"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="formTitle" tabindex="-1"><div class="dialoghead"><h3 id="formTitle" style="margin:0">Add record</h3><button type="button" class="secondary" onclick="closeModal()">Close</button></div><form id="recordForm"><div id="formFields"></div><div class="actions"><button type="submit" id="saveBtn">Save record</button><button type="button" class="secondary" onclick="closeModal()">Cancel</button></div></form><div id="viewBox" style="display:none"></div></div></div>
 
 <div id="boot"><div class="bootbox"><div class="logo"><img class="logoimg" src="data:image/jpeg;base64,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" alt="My Farm"></div><div class="bname">My Farm</div></div></div>
 <div id="authOverlay"><div class="authbox"><div class="logo"><img class="logoimg" src="data:image/jpeg;base64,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" alt="My Farm"></div><h2>My Farm</h2><p class="muted sub">Sign in to sync your farm records across your devices.</p><form id="authForm"><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="authPass" type="password" required minlength="6" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="secondary" id="signUpBtn">Create account</button></div></form><p style="margin:12px 0 0"><button type="button" class="small secondary" id="resetBtn">Forgot password?</button></p><p id="authMsg" style="color:var(--red);font-size:13px;min-height:18px"></p></div></div>
@@ -281,38 +407,112 @@ function idbDelete(key){return new Promise((res,rej)=>{let tx=db.transaction(STO
 async function remove(key){await idbDelete(key);window.cloud.del(key)}
 const fmt=n=>'KES '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON_NAMES={'📊':'dashboard','🐄':'cow','🐮':'cow','🐂':'cow','🥛':'milk','🩺':'health','🌱':'leaf','💳':'money','🛒':'tag','📈':'chart','💰':'money','⚖️':'scale','🏷️':'tag','🤒':'health','⏰':'calendar','💛':'heart','👁':'view','✏️':'edit','🗑':'delete','➕':'add','🤰':'health','🔍':'search','🏠':'home','📅':'calendar','🐾':'cow','🧾':'records','👷':'work','💚':'heart','⏳':'calendar'};
+const ICON_PATHS={
+ dashboard:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/>',
+ cow:'<path d="M4 9 2 6m18 3 2-3M5 8c0-2 2-3 4-2l3 1 3-1c2-1 4 0 4 2v6a7 7 0 0 1-14 0V8Z"/><path d="M9 12h.01M15 12h.01M10 16c1.2 1 2.8 1 4 0"/>',
+ milk:'<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+ health:'<path d="M9 3h6v4h4v6h-4v4H9v-4H5V7h4z"/><path d="M9 17v4m6-4v4"/>',
+ leaf:'<path d="M20 4c-9 0-15 4-15 11a5 5 0 0 0 5 5c7 0 11-6 10-16Z"/><path d="M5 20c3-5 7-8 12-11"/>',
+ money:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/>',
+ tag:'<path d="M20 13 12 21l-9-9V4h8l9 9Z"/><circle cx="7.5" cy="8.5" r="1"/>',
+ chart:'<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',
+ scale:'<path d="M12 3v18m-7-3h14M5 7h14l-2 7H7L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3m2 0h3"/>',
+ heart:'<path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.8 2.2Z"/><path d="M12 9v5m-2.5-2.5h5"/>',
+ view:'<path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/>',
+ edit:'<path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/>',
+ delete:'<path d="M4 7h16m-10 4v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/>',
+ add:'<path d="M12 5v14M5 12h14"/>',
+ records:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M8 10h8m-8 4h8m-8 4h5"/>',
+ work:'<path d="M3 8h18v12H3zM8 8V5h8v3M3 12h18m-11 0v2h4v-2"/>',
+ home:'<path d="m3 11 9-8 9 8M5 10v11h14V10m-8 11v-6h4v6"/>'
+};
+function iconSvg(name){const key=ICON_NAMES[name]||name||'records';return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[key]||ICON_PATHS.records}</svg>`}
 const today=()=>new Date().toISOString().slice(0,10);
 const ALIAS={animals:['animals','animal'],expenses:['expenses','expense'],sales:['sales','sale']};
 const records=async type=>(await all()).filter(x=>(ALIAS[type]||[type]).includes(x.type));
+function feedBalance(item,movements,excludeKey=''){return (+item.openingQuantity||0)+(movements||[]).filter(x=>x.feedKey===item.key&&x.key!==excludeKey).reduce((n,x)=>n+(x.kind==='Received'?+x.quantity:-(+x.quantity||0)),0)}
 function optsAnimals(exclude){return records('animals').then(a=>a.filter(x=>x.animalId!==exclude).map(x=>`<option value="${esc(x.animalId)}">${esc(x.animalId)} – ${esc(x.name||x.tag||x.animalId)}</option>`).join(''))}
-function field(name,label,type='text',required=false,extra=''){return `<div class="field"><label>${label}${required?' *':''}</label><input name="${name}" type="${type}" ${required?'required':''} ${extra}></div>`}
-function select(name,label,options,required=false){return `<div class="field"><label>${label}${required?' *':''}</label><select name="${name}" ${required?'required':''}>${options}</select></div>`}
+function field(name,label,type='text',required=false,extra=''){return `<div class="field"><label for="${esc(name)}">${label}${required?' *':''}</label><input id="${esc(name)}" name="${esc(name)}" type="${type}" ${required?'required':''} ${extra}></div>`}
+function select(name,label,options,required=false){return `<div class="field"><label for="${esc(name)}">${label}${required?' *':''}</label><select id="${esc(name)}" name="${esc(name)}" ${required?'required':''}>${options}</select></div>`}
 function ageText(dob){if(!dob)return '—';let d=new Date(dob),n=new Date();if(isNaN(d))return '—';let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(m<0)return '—';let y=Math.floor(m/12),r=m%12;return (y?y+' yr ':'')+r+' mo'}
-async function openForm(type,rec){currentType=type;editing=rec||null;let animals=await optsAnimals(rec&&type==='animal'?rec.animalId:null),f='';
-if(type==='animal'){f=field('animalId','Animal ID (e.g. COW-001)','text',true,'placeholder="COW-001"')+field('name','Animal name')+field('tag','Ear tag number')+select('breed','Breed','<option value="">Not recorded</option><option>Sahiwal</option><option>Boran</option><option>Zebu</option><option>Friesian</option><option>Ayrshire</option><option>Jersey</option><option>Crossbreed</option><option>Other</option>')+select('sex','Sex','<option>Female</option><option>Male</option>',true)+field('dob','Date of birth','date')+select('origin','How acquired','<option>Purchased</option><option>Born on farm</option>',true)+field('acquisitionDate','Purchase / birth date','date')+field('purchasePrice','Purchase price (KES)','number',false,'min="0" step="0.01"')+select('purpose','Purpose','<option>Breeding</option><option>Commercial sale</option><option>Youngstock</option><option>Milk production</option>',true)+select('status','Status','<option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option>')+select('sire','Father / sire',`<option value="">Unknown / not recorded</option>${animals}`)+select('dam','Mother / dam',`<option value="">Unknown / not recorded</option>${animals}`)+field('weight','Current weight (kg)','number',false,'min="0" step="0.1"')+field('notes','Notes');}
+async function compressPhoto(file){
+ if(!file.type.startsWith('image/'))throw new Error('Choose an image file for the animal photo.');
+ if(file.size>8*1024*1024)throw new Error('Choose a photo smaller than 8 MB.');
+ const source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('The photo could not be read. Choose it again.'));reader.readAsDataURL(file)});
+ const image=new Image();image.src=source;await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('The photo could not be opened. Choose another image.'))});
+ const baseScale=Math.min(640/image.naturalWidth,640/image.naturalHeight,1);let blob=null;
+ outer:for(const scale of [1,.8,.64,.5,.4]){const width=Math.max(1,Math.round(image.naturalWidth*baseScale*scale)),height=Math.max(1,Math.round(image.naturalHeight*baseScale*scale));
+  for(const quality of [.78,.62,.48]){const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const context=canvas.getContext('2d');if(!context)throw new Error('The photo could not be compressed on this device.');context.drawImage(image,0,0,width,height);blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<=220000)break outer}
+ }
+ if(!blob||blob.size>220000)throw new Error('This photo is too large to sync safely. Choose a smaller image.');
+ return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('The compressed photo could not be saved.'));reader.readAsDataURL(blob)});
+}
+async function openForm(type,rec,defaults={}){currentType=type;editing=rec||null;let animals=await optsAnimals(rec&&type==='animal'?rec.animalId:null),f='';
+if(type==='animal'){f=field('animalId','Animal ID (e.g. COW-001)','text',true,'placeholder="COW-001"')+field('name','Animal name')+field('tag','Ear tag number')+select('breed','Breed','<option value="">Not recorded</option><option>Sahiwal</option><option>Boran</option><option>Zebu</option><option>Friesian</option><option>Ayrshire</option><option>Jersey</option><option>Crossbreed</option><option>Other</option>')+select('sex','Sex','<option>Female</option><option>Male</option>',true)+field('dob','Date of birth','date')+select('origin','How acquired','<option>Purchased</option><option>Born on farm</option>',true)+field('acquisitionDate','Purchase / birth date','date')+field('purchasePrice','Purchase price (KES)','number',false,'min="0" step="0.01"')+select('purpose','Purpose','<option>Breeding</option><option>Commercial sale</option><option>Youngstock</option><option>Milk production</option>',true)+select('status','Status','<option>Active</option><option>Sick</option><option>Sold</option><option>Deceased</option>')+select('sire','Father / sire',`<option value="">Unknown / not recorded</option>${animals}`)+select('dam','Mother / dam',`<option value="">Unknown / not recorded</option>${animals}`)+field('weight','Current weight (kg)','number',false,'min="0" step="0.1"')+`<div class="field photo-field"><label for="animalPhoto">Animal photo (optional)</label><input id="animalPhoto" name="photoFile" type="file" accept="image/*" capture="environment"><small>Stored on this device and synced as a compressed image.</small><div id="photoPreview">${rec&&rec.photoData?`<img src="${esc(rec.photoData)}" alt="Current photo of ${esc(rec.animalId)}">`:'No photo added.'}</div></div>`+field('notes','Notes');}
 if(type==='milk'){f=field('date','Date','date',true)+select('animalId','Cow',`<option value="">Select cow</option>${animals}`,true)+field('morning','Morning milk (litres)','number',false,'min="0" step="0.1"')+field('evening','Evening milk (litres)','number',false,'min="0" step="0.1"')+field('sold','Milk sold (litres)','number',false,'min="0" step="0.1"')+field('notes','Notes');}
 if(type==='health'){f=field('date','Date noticed','date',true)+select('animalId','Animal',`<option value="">Select animal</option>${animals}`,true)+field('problem','Symptoms / diagnosis','text',true)+field('treatment','Treatment / medicine')+field('dosage','Dosage and frequency')+field('nextDate','Next treatment / review date','date')+select('status','Status','<option>Ongoing</option><option>Completed</option><option>Monitoring</option>')+field('cost','Treatment cost (KES)','number',false,'min="0" step="0.01"')+field('notes','Veterinarian / notes');}
+if(type==='task'){f=field('title','Task','text',true)+field('dueDate','Due date','date',true,'value="'+today()+'"')+select('category','Type','<option>Daily care</option><option>Feeding</option><option>Health</option><option>Breeding</option><option>Maintenance</option><option>Other</option>',true)+select('priority','Urgency','<option>Routine</option><option>Important</option><option>Urgent</option>',true)+select('animalId','Related animal (optional)',`<option value="">Farm-wide task</option>${animals}`)+select('status','Status','<option>Open</option><option>Completed</option>')+field('notes','Notes');}
+if(type==='weight'){f=field('date','Weigh date','date',true,'value="'+today()+'"')+select('animalId','Animal',`<option value="">Select animal</option>${animals}`,true)+field('weightKg','Weight (kg)','number',true,'min="0.1" step="0.1"')+field('notes','Notes');}
+if(type==='feedStock'){const hasMovements=rec&&(await records('feedMovement')).some(x=>x.feedKey===rec.key);f=field('name','Feed name','text',true)+(hasMovements?`<div class="field"><label for="unit">Stock unit</label><select id="unit" name="unit" disabled><option>${esc(rec.unit)}</option></select><small class="muted">Unit is locked because stock movements are recorded in ${esc(rec.unit)}.</small></div>`:select('unit','Stock unit','<option>kg</option><option>bag</option><option>tonne</option><option>litre</option>',true))+field('openingQuantity','Opening stock','number',true,'min="0" step="0.01"')+field('reorderLevel','Low-stock alert at','number',false,'min="0" step="0.01"')+field('supplier','Supplier')+field('notes','Notes');}
+if(type==='feedMovement'){const stock=await records('feedStock');if(!stock.length){showToast('Add a feed type before recording a movement.');return}
+ const opts=stock.map(x=>`<option value="${esc(x.key)}">${esc(x.name)} (${esc(x.unit)})</option>`).join('');
+ f=field('date','Date','date',true,'value="'+today()+'"')+select('feedKey','Feed',`<option value="">Select feed</option>${opts}`,true)+select('kind','Movement','<option>Received</option><option>Used</option>',true)+field('quantity','Quantity','number',true,'min="0.01" step="0.01"')+field('notes','Supplier, destination, or notes');}
 if(type==='breeding'){f=field('date','Event date','date',true)+select('event','Event','<option>Mating</option><option>Pregnancy confirmed</option><option>Birth / calving</option><option>Pregnancy check</option>',true)+select('femaleId','Female / mother',`<option value="">Select female</option>${animals}`,true)+select('sireId','Bull / sire',`<option value="">Unknown / not recorded</option>${animals}`)+field('expectedDate','Expected calving date','date')+field('calfId','New calf ID (for birth)')+select('calfSex','Calf sex','<option value="">Not applicable</option><option>Female</option><option>Male</option>')+field('birthWeight','Calf birth weight (kg)','number',false,'min="0" step="0.1"')+field('notes','Notes');}
 if(type==='expense'){f=field('date','Date','date',true)+select('category','Category','<option>Feed</option><option>Veterinary</option><option>Medication</option><option>Labour</option><option>Transport</option><option>Breeding</option><option>Infrastructure</option><option>Utilities</option><option>Other</option>',true)+field('description','Description','text',true)+select('animalId','Related animal (optional)',`<option value="">General farm expense</option>${animals}`)+field('amount','Amount (KES)','number',true,'min="0.01" step="0.01"')+field('supplier','Supplier / paid to')+field('notes','Notes');}
 if(type==='sale'){let a=await records('animals');f=field('date','Sale date','date',true)+select('animalId','Animal',`<option value="">Select animal</option>${a.filter(x=>x.status!=='Sold'&&x.status!=='Deceased').map(x=>`<option value="${esc(x.animalId)}">${esc(x.animalId)} – ${esc(x.name||x.tag||'')}</option>`).join('')}`,true)+field('buyer','Buyer name')+field('price','Selling price (KES)','number',true,'min="0.01" step="0.01"')+select('payment','Payment status','<option>Paid</option><option>Partially paid</option><option>Pending</option>')+field('notes','Notes');}
-document.getElementById('formTitle').textContent=rec?(type==='animal'?'Edit animal – '+rec.animalId:'Edit '+({expense:'expense',sale:'sale',milk:'milk record',health:'health record',breeding:'breeding record'}[type]||'record')):{animal:'Register animal',milk:'Record milk production',health:'Add health / treatment record',breeding:'Record breeding event',expense:'Record farm expense',sale:'Record animal sale'}[type];
+document.getElementById('formTitle').textContent=rec?(type==='animal'?'Edit animal – '+rec.animalId:'Edit '+({expense:'expense',sale:'sale',milk:'milk record',health:'health record',breeding:'breeding record',task:'task',feedStock:'feed type',feedMovement:'feed movement',weight:'weight record'}[type]||'record')):{animal:'Register animal',milk:'Record milk production',health:'Add health / treatment record',breeding:'Record breeding event',expense:'Record farm expense',sale:'Record animal sale',task:'Add farm task',feedStock:'Add feed type',feedMovement:'Record feed movement',weight:'Record animal weight'}[type];
 document.getElementById('formFields').innerHTML=`<div class="formgrid">${f}</div>`;
 document.getElementById('saveBtn').textContent=rec?'Save changes':'Save record';
 document.getElementById('recordForm').style.display='block';document.getElementById('viewBox').style.display='none';
 if(rec){const form=document.getElementById('recordForm');for(const [k,v] of Object.entries(rec)){const el=form.elements[k];if(!el||v==null)continue;if(el.tagName==='SELECT'&&v!==''&&![...el.options].some(o=>(o.value||o.text)===v)){el.add(new Option(v,v));}el.value=v;}}
-document.getElementById('modal').classList.add('open');}
-function closeModal(){document.getElementById('modal').classList.remove('open');document.getElementById('recordForm').style.display='block';document.getElementById('viewBox').style.display='none';editing=null}
+if(defaults.animalId){const animalSelect=document.getElementById('recordForm').elements.animalId;if(animalSelect)animalSelect.value=defaults.animalId}
+openModal();}
+function openModal(){const modal=$id('modal'),dialog=modal.querySelector('.dialog');modalReturnFocus=document.activeElement;modal.classList.add('open');const target=[...dialog.querySelectorAll('input:not([type="hidden"]):not([disabled]),select:not([disabled]),textarea:not([disabled]),button:not([disabled])')].find(x=>x.offsetParent!==null);(target||dialog).focus()}
+function closeModal(){const modal=$id('modal');modal.classList.remove('open');$id('recordForm').style.display='block';$id('viewBox').style.display='none';editing=null;if(modalReturnFocus&&document.contains(modalReturnFocus))modalReturnFocus.focus();modalReturnFocus=null}
+document.addEventListener('keydown',e=>{if(!$id('modal').classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closeModal();return}if(e.key!=='Tab')return;const dialog=$id('modal').querySelector('.dialog'),items=[...dialog.querySelectorAll('input:not([type="hidden"]):not([disabled]),select:not([disabled]),textarea:not([disabled]),button:not([disabled])')].filter(x=>x.offsetParent!==null);if(!items.length){e.preventDefault();dialog.focus();return}const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+document.addEventListener('change',e=>{if(e.target.id!=='animalPhoto')return;const file=e.target.files&&e.target.files[0],preview=$id('photoPreview');if(!preview)return;if(!file){preview.textContent='No photo added.';return}if(!file.type.startsWith('image/')||file.size>8*1024*1024){showToast('Choose an image smaller than 8 MB.');e.target.value='';return}const url=URL.createObjectURL(file);preview.innerHTML=`<img src="${url}" alt="Selected animal photo">`;preview.querySelector('img').addEventListener('load',()=>URL.revokeObjectURL(url),{once:true})});
+async function updateAnimalCurrentWeight(animalId){
+ const animal=(await records('animals')).find(x=>x.animalId===animalId);if(!animal)return;
+ const latest=(await records('weight')).filter(x=>x.animalId===animalId).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.createdAt||'').localeCompare(String(a.createdAt||'')))[0];
+ if(latest){animal.weight=String(latest.weightKg);animal.updatedAt=new Date().toISOString();await save(animal)}
+}
+async function reconcileAnimalStatus(animalId,changedType=''){
+ if(!animalId)return;const animal=(await records('animals')).find(x=>x.animalId===animalId);if(!animal)return;
+ const sales=(await records('sales')).filter(x=>x.animalId===animalId),health=(await records('health')).filter(x=>x.animalId===animalId&&x.status!=='Completed');
+ let status=animal.status,source=animal._statusSource;
+ if(sales.length){status='Sold';source='sale'}
+ else if(health.length){status='Sick';source='health'}
+ else if(source||(['sale','sales'].includes(changedType)&&status==='Sold')||(changedType==='health'&&status==='Sick')){status='Active';source=''}
+ if(status===animal.status&&source===animal._statusSource)return;
+ const updated={...animal,status,updatedAt:new Date().toISOString()};if(source)updated._statusSource=source;else delete updated._statusSource;await save(updated);
+}
 document.getElementById('recordForm').addEventListener('submit',async e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target).entries());
+if(currentType==='animal'){const photo=$id('animalPhoto')?.files?.[0];delete data.photoFile;if(photo){try{data.photoData=await compressPhoto(photo)}catch(error){showToast(error instanceof Error?error.message:'The photo could not be saved.');return}}}
 if(currentType==='animal'){data.animalId=data.animalId.trim().toUpperCase();let dup=(await records('animals')).some(a=>a.animalId.toLowerCase()===data.animalId.toLowerCase()&&(!editing||a.key!==editing.key));if(dup)return alert('That Animal ID already exists. Please use a unique ID.');
 if(data.sire&&data.sire===data.animalId||data.dam&&data.dam===data.animalId)return alert('An animal cannot be its own parent.');}
+if(currentType==='feedStock'){if(editing&&!data.unit)data.unit=editing.unit;data.name=data.name.trim();data.openingQuantity=Number(data.openingQuantity);data.reorderLevel=Number(data.reorderLevel||0);
+ const duplicate=(await records('feedStock')).some(x=>x.name.toLowerCase()===data.name.toLowerCase()&&(!editing||x.key!==editing.key));
+ if(duplicate)return showToast('A feed type with that name already exists. Use a different name.');
+ if(editing&&data.unit!==editing.unit&&(await records('feedMovement')).some(x=>x.feedKey===editing.key))return showToast('This stock unit cannot change while movement records use it.');
+ if(!['kg','bag','tonne','litre'].includes(data.unit))return showToast('Choose a supported stock unit.');
+ if(!Number.isFinite(data.openingQuantity)||data.openingQuantity<0||!Number.isFinite(data.reorderLevel)||data.reorderLevel<0)return showToast('Enter valid non-negative stock quantities.');}
+if(currentType==='feedMovement'){
+ const stock=await records('feedStock'),item=stock.find(x=>x.key===data.feedKey),quantity=Number(data.quantity);
+ if(!item)return showToast('Choose a feed type before saving this movement.');
+ if(!Number.isFinite(quantity)||quantity<=0)return showToast('Enter a quantity greater than zero.');
+ if(data.kind==='Used'&&quantity>feedBalance(item,await records('feedMovement'),editing&&editing.key))return showToast(`Not enough ${item.name} in stock for that amount.`);
+ data.quantity=quantity;data.feedName=item.name;data.unit=item.unit;
+}
+if(currentType==='task'){data.title=data.title.trim();if(!data.title)return showToast('Enter a task name before saving.');}
 if(currentType==='animal'&&editing){let old=editing.animalId,merged={...editing,...data,updatedAt:new Date().toISOString()};await save(merged);
 if(old!==data.animalId){for(let r of await all()){if(r.key===merged.key)continue;let ch=false;for(let k of ['animalId','femaleId','sireId','calfId','sire','dam']){if(r[k]===old){r[k]=data.animalId;ch=true}}if(ch)await save(r)}}
 closeModal();e.target.reset();await render();alert('Animal updated.');return;}
-if(editing&&currentType!=='animal'){await save({...editing,...data,updatedAt:new Date().toISOString()});closeModal();e.target.reset();await render();alert('Record updated.');return;}
+if(editing&&currentType!=='animal'){const updated={...editing,...data,updatedAt:new Date().toISOString()};if(currentType==='task'&&data.status==='Completed')updated.completedAt=updated.completedAt||new Date().toISOString();await save(updated);if(currentType==='weight'){await updateAnimalCurrentWeight(editing.animalId);if(data.animalId!==editing.animalId)await updateAnimalCurrentWeight(data.animalId)}if(currentType==='health'||currentType==='sale'){await reconcileAnimalStatus(editing.animalId,currentType);if(data.animalId!==editing.animalId)await reconcileAnimalStatus(data.animalId,currentType)}closeModal();e.target.reset();await render();showToast('Record updated.');return;}
 if(currentType==='breeding'&&data.event==='Birth / calving'&&data.calfId){let existing=await records('animals');if(existing.some(a=>a.animalId.toLowerCase()===data.calfId.toLowerCase()))return alert('That calf ID already exists.');await save({key:crypto.randomUUID(),type:'animals',animalId:data.calfId,sex:data.calfSex||'Unknown',dob:data.date,origin:'Born on farm',acquisitionDate:data.date,purpose:data.calfSex==='Male'?'Commercial sale':'Breeding',status:'Active',sire:data.sireId,dam:data.femaleId,weight:data.birthWeight||'',name:'',notes:'Registered from calving record',createdAt:new Date().toISOString()});}
-if(currentType==='sale'){let animal=(await records('animals')).find(a=>a.animalId===data.animalId);if(animal){animal.status='Sold';await save(animal);}}
-if(currentType==='health'){let animal=(await records('animals')).find(a=>a.animalId===data.animalId);if(animal&&data.status!=='Completed'){animal.status='Sick';await save(animal);}}
-await save({key:crypto.randomUUID(),type:currentType,...data,createdAt:new Date().toISOString()});closeModal();e.target.reset();await render();alert('Record saved.');});
+if(currentType==='task'&&data.status==='Completed')data.completedAt=new Date().toISOString();
+await save({key:crypto.randomUUID(),type:currentType,...data,createdAt:new Date().toISOString()});if(currentType==='weight')await updateAnimalCurrentWeight(data.animalId);if(currentType==='health'||currentType==='sale')await reconcileAnimalStatus(data.animalId,currentType);closeModal();e.target.reset();await render();if(['task','feedStock','feedMovement','weight'].includes(currentType))showToast('Record saved on this device. It will sync when connected.');else alert('Record saved.');});
 function rows(items,cols){if(!items.length)return `<tr><td colspan="${cols}" class="empty">No records yet. Use the button above to add your first record.</td></tr>`;return items.join('')}
 
 /* ---------- Family tree ---------- */
@@ -336,13 +536,14 @@ const a=byId[sel.value];let seen=new Set();
 box.innerHTML=`<h4 style="margin:0 0 6px">Ancestors (parents, grandparents…)</h4><ul class="tree">${ancestors(a,byId,4,'selected')}</ul><h4 style="margin:16px 0 6px">Descendants (calves, grand-calves…)</h4>${animals.some(x=>x.dam===a.animalId||x.sire===a.animalId)?`<ul class="tree">${descendants(a,animals,seen,'selected')}</ul>`:'<p class="muted">No offspring recorded for this animal yet.</p>'}`}
 
 let renderSeq=0;
-async function render(){const my=++renderSeq;let a=await records('animals'),m=await records('milk'),h=await records('health'),b=await records('breeding'),ex=await records('expenses'),s=await records('sales');
+async function render(){const my=++renderSeq;let a=await records('animals'),m=await records('milk'),h=await records('health'),b=await records('breeding'),ex=await records('expenses'),s=await records('sales'),feed=await records('feedStock'),feedMoves=await records('feedMovement'),tasks=await records('task');
 if(my!==renderSeq)return;
 a.sort((x,y)=>String(x.animalId).localeCompare(String(y.animalId)));
 let active=a.filter(x=>!['Sold','Deceased'].includes(x.status)),bulls=active.filter(x=>x.sex==='Male').length,cows=active.filter(x=>x.sex==='Female').length;
 let spent=ex.reduce((t,x)=>t+ +x.amount,0)+a.filter(x=>x.origin==='Purchased').reduce((t,x)=>t+ +x.purchasePrice,0);
-window.D={a,m,h,b,ex,s};await renderDashboard({a,m,h,ex,s,active,cows,bulls,spent});
-let due=h.filter(x=>x.nextDate&&x.status!=='Completed').sort((x,y)=>x.nextDate.localeCompare(y.nextDate));document.getElementById('dueList').innerHTML=due.length?due.map(x=>`<p><b>${esc(x.animalId)}</b> – ${esc(x.treatment||x.problem)} · ${esc(x.nextDate)} ${x.nextDate<today()?'<span class="tag bad">Overdue</span>':'<span class="tag warn">Upcoming</span>'}</p>`).join(''):'No treatment reminders yet.';
+window.D={a,m,h,b,ex,s,feed,feedMoves,tasks};const allRecords=await all();await renderDashboard({a,m,h,b,ex,s,feed,feedMoves,tasks,active,cows,bulls,spent});
+renderTasks();renderFeed();renderBreedingTimeline();
+const latest=allRecords.map(x=>x.updatedAt||x.createdAt).filter(Boolean).sort().at(-1);$id('lastUpdated').textContent=latest?'Last updated '+new Date(latest).toLocaleString('en-KE',{dateStyle:'medium',timeStyle:'short'}):'Last updated —';
 renderAnimals();
 
 let totalMilk=m.reduce((t,x)=>t+ +x.morning+ +x.evening,0),soldMilk=m.reduce((t,x)=>t+ +x.sold,0);document.getElementById('milkMetrics').innerHTML=[['Total recorded milk',totalMilk.toFixed(1)+' L'],['Milk sold',soldMilk.toFixed(1)+' L']].map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div></div>`).join('');
@@ -359,11 +560,21 @@ if(document.getElementById('reports').classList.contains('active'))await renderR
 /* ---------- Animal profile ---------- */
 async function editAnimal(key){let a=(await records('animals')).find(x=>x.key===key);if(a)openForm('animal',a)}
 function miniTable(heads,rowsHtml){return rowsHtml.length?`<div class="tablewrap"><table class="mini"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rowsHtml.join('')}</tbody></table></div>`:'<p class="muted">None recorded.</p>'}
+function drawWeightChart(points){
+ const valid=points.filter(x=>Number.isFinite(+x.weightKg)&&parseD(x.date)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ if(valid.length<2)return '<div class="empty">Record another dated weight to see a trend.</div>';
+ const W=640,H=190,L=42,R=14,T=16,B=34,values=valid.map(x=>+x.weightKg),min=Math.min(...values),max=Math.max(...values),range=max-min||1;
+ const xy=valid.map((x,i)=>({x:L+i*(W-L-R)/(valid.length-1),y:T+(max-+x.weightKg)/range*(H-T-B),record:x}));
+ const line=xy.map(p=>`${p.x},${p.y}`).join(' '),dots=xy.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#2E7D32"><title>${fmtDate(p.record.date)}: ${(+p.record.weightKg).toLocaleString('en-KE')} kg</title></circle>`).join('');
+ const labels=[xy[0],xy[xy.length-1]].map(p=>`<text x="${p.x}" y="${H-8}" text-anchor="${p===xy[0]?'start':'end'}" font-size="11" fill="#6d655d">${fmtDate(p.record.date)}</text>`).join('');
+ return `<svg class="weight-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Recorded animal weights over time"><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#e8e1d7"/><polyline points="${line}" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}<text x="8" y="${T+10}" font-size="11" fill="#6d655d">${max.toLocaleString('en-KE')} kg</text><text x="8" y="${H-B}" font-size="11" fill="#6d655d">${min.toLocaleString('en-KE')} kg</text></svg>`;
+}
 async function viewAnimal(key){
   let animals=await records('animals'),a=animals.find(x=>x.key===key);if(!a)return;let id=a.animalId,rec=await all();
   let pick=t=>rec.filter(x=>(ALIAS[t]||[t]).includes(x.type));
   let milk=pick('milk').filter(x=>x.animalId===id).sort((x,y)=>y.date.localeCompare(x.date));
   let health=pick('health').filter(x=>x.animalId===id).sort((x,y)=>y.date.localeCompare(x.date));
+  let weights=pick('weight').filter(x=>x.animalId===id).sort((x,y)=>String(y.date).localeCompare(String(x.date)));
   let exp=pick('expenses').filter(x=>x.animalId===id).sort((x,y)=>y.date.localeCompare(x.date));
   let sales=pick('sales').filter(x=>x.animalId===id);
   let breed=pick('breeding').filter(x=>x.femaleId===id||x.sireId===id||x.calfId===id).sort((x,y)=>y.date.localeCompare(x.date));
@@ -373,7 +584,8 @@ async function viewAnimal(key){
   const d=(l,v)=>`<p><span class="muted">${l}</span><br><b>${v}</b></p>`;
   document.getElementById('formTitle').textContent='Animal profile – '+id;
   document.getElementById('viewBox').innerHTML=`
-  <div class="actions" style="margin-bottom:12px"><button onclick="editAnimal('${a.key}')">✏️ Edit this animal</button></div>
+  <div class="actions" style="margin-bottom:12px"><button onclick="editAnimal('${a.key}')">Edit this animal</button><button class="secondary" data-record-weight="${esc(id)}">Record weight</button></div>
+  <div class="profile-summary"><div class="animal-portrait">${a.photoData?`<img src="${esc(a.photoData)}" alt="Photo of ${esc(a.name||a.animalId)}">`:iconSvg('cow')}</div><div><h2>${esc(a.name||a.animalId)}</h2><p class="muted">${esc(a.breed||'Breed not recorded')} · ${ageText(a.dob)} · Tag ${esc(a.tag||'not recorded')}</p></div></div>
   <div class="panel"><h3>Animal details</h3><div class="formgrid">
     ${d('Animal ID',esc(id))}${d('Name',esc(a.name||'—'))}${d('Ear tag',esc(a.tag||'—'))}
     ${d('Breed',esc(a.breed||'Not recorded'))}${d('Sex',esc(a.sex||'—'))}${d('Purpose',esc(a.purpose||'—'))}
@@ -392,14 +604,15 @@ async function viewAnimal(key){
   </div>
   <div class="panel"><h3>Offspring</h3>${miniTable(['ID','Name','Sex','Born','Status'],kids.map(k=>`<tr><td><b>${esc(k.animalId)}</b></td><td>${esc(k.name||'—')}</td><td>${esc(k.sex||'—')}</td><td>${esc(k.dob||'—')}</td><td>${esc(k.status||'Active')}</td></tr>`))}</div>
   <div class="panel"><h3>Breeding history</h3>${miniTable(['Date','Event','Female','Sire','Calf'],breed.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.event)}</td><td>${esc(x.femaleId||'—')}</td><td>${esc(x.sireId||'—')}</td><td>${esc(x.calfId||'—')}</td></tr>`))}</div>
+  <div class="panel"><div class="phead"><h3>Weight history</h3><button class="secondary small" data-record-weight="${esc(id)}">Record weight</button></div>${weights.length?drawWeightChart(weights):'<div class="empty">No weight history recorded. Add a dated weight to start tracking.</div>'}${miniTable(['Date','Weight','Notes'],weights.map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${(+x.weightKg).toLocaleString('en-KE')} kg</td><td>${esc(x.notes||'—')}</td></tr>`))}</div>
   <div class="panel"><h3>Health & treatment</h3>${miniTable(['Date','Problem','Treatment','Next date','Status','Cost'],health.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.problem)}</td><td>${esc(x.treatment||'—')} ${esc(x.dosage||'')}</td><td>${esc(x.nextDate||'—')}</td><td>${esc(x.status||'—')}</td><td>${fmt(x.cost)}</td></tr>`))}</div>
   <div class="panel"><h3>Milk records</h3>${miniTable(['Date','Morning','Evening','Total','Sold'],milk.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.morning||0)}</td><td>${esc(x.evening||0)}</td><td>${(+x.morning+ +x.evening).toFixed(1)}</td><td>${esc(x.sold||0)}</td></tr>`))}</div>
   <div class="panel"><h3>Expenses</h3>${miniTable(['Date','Category','Description','Amount'],exp.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${fmt(x.amount)}</td></tr>`))}</div>
   <div class="panel"><h3>Sale</h3>${miniTable(['Date','Buyer','Price','Payment'],sales.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.buyer||'—')}</td><td>${fmt(x.price)}</td><td>${esc(x.payment||'—')}</td></tr>`))}</div>`;
   document.getElementById('recordForm').style.display='none';document.getElementById('viewBox').style.display='block';
-  document.getElementById('modal').classList.add('open');
+  openModal();
 }
-let toastTimer=null,undoToast=null;
+let toastTimer=null,undoToast=null,modalReturnFocus=null;
 function showToast(message,undoAction=null){
  const toast=$id('toast'),undo=$id('toastUndo');
  clearTimeout(toastTimer);undoToast=undoAction;$id('toastText').textContent=message;
@@ -410,13 +623,14 @@ $id('toastUndo').onclick=async()=>{if(!undoToast)return;const action=undoToast;u
 
 async function deleteRecord(key){
  const record=(await all()).find(x=>x.key===key);if(!record)return;
+ if(record.type==='feedStock'&&(await records('feedMovement')).some(x=>x.feedKey===record.key)){showToast('This feed type has movement records. Archive those first to remove it.');return}
  const label=record.animalId||(record.description||record.problem||record.event||record.type||'record');
  if(!confirm('Archive this record?\\n\\n'+label+' will be removed from the active farm list. You can undo this action afterward.'))return;
  const archived={...record,_deleted:true,_deletedAt:new Date().toISOString()};
- await save(archived);closeModal();await render();
+ await save(archived);if(record.type==='weight')await updateAnimalCurrentWeight(record.animalId);if(record.type==='health'||record.type==='sale')await reconcileAnimalStatus(record.animalId,record.type);closeModal();await render();
  showToast('Record archived.',async()=>{
   const restored={...archived};delete restored._deleted;delete restored._deletedAt;
-  await save(restored);await render();showToast('Archive undone.');
+  await save(restored);if(record.type==='health'||record.type==='sale')await reconcileAnimalStatus(record.animalId,record.type);await render();showToast('Archive undone.');
  });
 }
 
@@ -430,7 +644,9 @@ document.getElementById('importFile').onchange=async e=>{
   const obj=JSON.parse(await f.text());
   if(!['My Farm','Martin Farm'].includes(obj.app)||obj.version!==2||!Array.isArray(obj.records))throw new Error('This is not a supported My Farm backup.');
   if(obj.records.length>20000)throw new Error('The backup contains too many records.');
-  const allowed=new Set(['animal','animals','milk','health','breeding','expense','expenses','sale','sales','settings']);
+  const allowed=new Set(['animal','animals','milk','health','breeding','expense','expenses','sale','sales','settings','task','feedStock','feedMovement','weight']);
+  const isDate=value=>{if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const date=new Date(value+'T00:00:00Z');return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value};
+  const feedKeys=new Set(obj.records.filter(r=>r&&r.type==='feedStock').map(r=>r.key));
   const keys=new Set();
   for(const r of obj.records){
    if(!r||typeof r!=='object'||Array.isArray(r))throw new Error('The backup contains an invalid record.');
@@ -438,6 +654,10 @@ document.getElementById('importFile').onchange=async e=>{
    if(keys.has(r.key))throw new Error('The backup contains duplicate record IDs.');
    keys.add(r.key);
    if(!allowed.has(r.type))throw new Error('The backup contains an unsupported record type.');
+   if(r.type==='task'&&(typeof r.title!=='string'||!r.title.trim()||!isDate(r.dueDate)))throw new Error('The backup contains an invalid task record.');
+   if(r.type==='feedStock'&&(typeof r.name!=='string'||!r.name.trim()||!['kg','bag','tonne','litre'].includes(r.unit)||!Number.isFinite(+r.openingQuantity)||+r.openingQuantity<0||!Number.isFinite(+r.reorderLevel)||+r.reorderLevel<0))throw new Error('The backup contains an invalid feed-stock record.');
+   if(r.type==='feedMovement'&&(typeof r.feedKey!=='string'||!feedKeys.has(r.feedKey)||!isDate(r.date)||!['Received','Used'].includes(r.kind)||!Number.isFinite(+r.quantity)||+r.quantity<=0||!['kg','bag','tonne','litre'].includes(r.unit)))throw new Error('The backup contains an invalid feed-movement record.');
+   if(r.type==='weight'&&(typeof r.animalId!=='string'||!r.animalId||!isDate(r.date)||!Number.isFinite(+r.weightKg)||+r.weightKg<=0))throw new Error('The backup contains an invalid weight record.');
   }
   const counts={};obj.records.forEach(r=>{const name=r.type==='animals'?'animal':r.type==='expenses'?'expense':r.type==='sales'?'sale':r.type;counts[name]=(counts[name]||0)+1});
   const summary=Object.entries(counts).map(([k,v])=>v+' '+k).join(', ')||'no records';
@@ -462,17 +682,17 @@ document.getElementById('importFile').onchange=async e=>{
 };
 async function exportCSV(){let data=await all(),lines=['Type,Date,Animal ID,Description,Amount KES,Details'];for(let x of data){let vals=[x.type,x.date||x.dob||'',x.animalId||'',x.description||x.problem||x.event||'',x.amount||x.price||x.purchasePrice||'',JSON.stringify(x)];lines.push(vals.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));}let blob=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-farm-records.csv';a.click();URL.revokeObjectURL(a.href)}
 /* ---------- My Farm UI: navigation, user menu, dashboard, animals, breeding, reports ---------- */
-const PAGES={dashboard:['📊','Dashboard','Overview of your farm today'],animals:['🐄','Animals','View and manage your farm animals'],milk:['🥛','Milk','Track daily milk production'],health:['🩺','Health & Treatment','Treatments, diagnoses and reminders'],breeding:['🌱','Breeding & Family Tree','Explore lineage and breeding history'],expenses:['💳','Expenses','Record and review farm spending'],sales:['🛒','Sales','Animal sales and payments'],reports:['📈','Reports & Analytics','Track performance and get insights about your farm']};
-window.D={a:[],m:[],h:[],b:[],ex:[],s:[]};
+const PAGES={dashboard:['dashboard','Dashboard','Overview of your farm today'],animals:['cow','Animals','View and manage your farm animals'],milk:['milk','Milk','Track daily milk production'],health:['health','Health & Treatment','Treatments, diagnoses and reminders'],tasks:['records','Tasks & Alerts','Daily checklist and care reminders'],feed:['work','Feed & Inventory','Stock levels and recorded consumption'],breeding:['leaf','Breeding & Family Tree','Explore lineage and breeding history'],expenses:['money','Expenses','Record and review farm spending'],sales:['tag','Sales','Animal sales and payments'],reports:['chart','Reports & Analytics','Track performance and get insights about your farm']};
+window.D={a:[],m:[],h:[],b:[],ex:[],s:[],feed:[],feedMoves:[],tasks:[]};
 function closeSide(){$id('sidebar').classList.remove('open');$id('scrim').classList.remove('show')}
 function go(p,fromHash){if(!PAGES[p])p='dashboard';
  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));
- $id('pIcon').textContent=PAGES[p][0];$id('pTitle').textContent=PAGES[p][1];$id('pSub').textContent=PAGES[p][2];
+ $id('pIcon').innerHTML=iconSvg(PAGES[p][0]);$id('pTitle').textContent=PAGES[p][1];$id('pSub').textContent=PAGES[p][2];
  document.title=PAGES[p][1]+' · My Farm';closeSide();
  if(!fromHash){try{history.replaceState(null,'','#'+p)}catch(e){}}
  window.scrollTo(0,0);
- if(p==='reports')renderReports();if(p==='dashboard')renderDashboardChart()}
+ if(p==='reports')renderReports();if(p==='dashboard')renderDashboardChart();if(p==='tasks')renderTasks();if(p==='feed')renderFeed()}
 $id('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
 $id('burger').onclick=()=>{$id('sidebar').classList.toggle('open');$id('scrim').classList.toggle('show')};
 $id('scrim').onclick=closeSide;
@@ -482,6 +702,9 @@ const menuEl=$id('userMenu');
 $id('userChip').onclick=e=>{e.stopPropagation();menuEl.classList.toggle('open')};
 document.addEventListener('click',e=>{if(!menuEl.contains(e.target))menuEl.classList.remove('open')});
 menuEl.addEventListener('click',e=>{if(e.target.closest('button'))menuEl.classList.remove('open')});
+function setTheme(theme){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';$id('themeBtn').textContent=dark?'Use light mode':'Use dark mode';document.querySelector('meta[name="theme-color"]').content=dark?'#20241f':'#2E7D32';localStorage.setItem('mf_theme',dark?'dark':'light')}
+setTheme(localStorage.getItem('mf_theme')==='dark'?'dark':'light');
+$id('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $id('csvBtn').onclick=()=>exportCSV();
 $id('syncBtn').onclick=()=>window.syncNow?window.syncNow():alert('Cloud sync is not set up on this page.');
 $id('profileBtn').onclick=async()=>{
@@ -509,7 +732,56 @@ const statusPill=s=>{s=s||'Active';return `<span class="pill ${s==='Active'?'ok'
 const lab=x=>x?esc(x.animalId)+(x.name?' – '+esc(x.name):''):'—';
 const sum=a=>a.reduce((t,x)=>t+x,0);
 const litres=r=>(+r.morning||0)+(+r.evening||0);
-const statCard=(cls,icon,label,val,sub)=>`<div class="stat ${cls}"><div class="sicon">${icon}</div><div><div class="slabel">${label}</div><div class="sval">${val}</div>${sub||''}</div></div>`;
+const statCard=(cls,icon,label,val,sub)=>`<div class="stat ${cls}"><div class="sicon">${iconSvg(icon)}</div><div><div class="slabel">${label}</div><div class="sval">${val}</div>${sub||''}</div></div>`;
+const iconStat=(cls,glyph,label,val,sub)=>`<div class="stat ${cls}"><div class="sicon">${iconSvg(glyph)}</div><div><div class="slabel">${label}</div><div class="sval">${val}</div>${sub||''}</div></div>`;
+function careUrgency(date){if(date<today())return['overdue','Overdue'];if(date===today())return['today','Due today'];return['soon','Upcoming']}
+function careRows(items){const due=items.filter(x=>x.nextDate&&x.status!=='Completed').sort((x,y)=>String(x.nextDate).localeCompare(String(y.nextDate)));
+ return due.length?due.slice(0,5).map(x=>{const [cls,label]=careUrgency(x.nextDate);return `<div class="care-row"><span class="urgency ${cls}">${label}</span><div class="care-main"><b>${esc(x.animalId)} · ${esc(x.treatment||x.problem||'Health follow-up')}</b><small>${fmtDate(x.nextDate)}${x.problem?' · '+esc(x.problem):''}</small></div><button class="secondary small" data-view-animal="${esc(x.animalId)}">Animal</button></div>`}).join(''):'<div class="empty-action"><p>No upcoming treatment dates recorded.</p><button class="secondary" onclick="openForm(&quot;health&quot;)">Add health record</button></div>'}
+async function viewAnimalById(id){const animal=(await records('animals')).find(x=>x.animalId===id);if(animal)viewAnimal(animal.key);else showToast('That animal is not in the register.')}
+function renderTasks(){
+ const tasks=D.tasks||[],health=D.h||[],open=tasks.filter(x=>x.status!=='Completed'),overdue=open.filter(x=>x.dueDate&&x.dueDate<today()),healthDue=health.filter(x=>x.nextDate&&x.status!=='Completed');
+ $id('taskStats').innerHTML=iconStat('s-green','records','Open tasks',open.length)+iconStat('s-amber','calendar','Overdue tasks',overdue.length)+iconStat('s-blue','health','Health reminders',healthDue.length);
+ $id('taskHealthList').innerHTML=careRows(healthDue);
+ const filter=$id('taskFilter').value,shown=tasks.filter(x=>filter==='all'||(filter==='done'?x.status==='Completed':x.status!=='Completed')).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate)));
+ $id('taskRows').innerHTML=shown.length?shown.map(x=>{const [urgency,label]=x.status==='Completed'?['soon','Completed']:x.dueDate?careUrgency(x.dueDate):['soon','No due date'];return `<div class="task-row"><button class="task-done" type="button" data-task-toggle="${esc(x.key)}" aria-pressed="${x.status==='Completed'}">${x.status==='Completed'?'Reopen':'Complete'}</button><div class="task-main"><b>${esc(x.title)}</b><small>${esc(x.category||'Task')} · ${fmtDate(x.dueDate)}${x.animalId?' · '+esc(x.animalId):''}${x.notes?' · '+esc(x.notes):''}</small></div><span class="urgency ${urgency}">${label}</span><div class="actions"><button class="rowbtn" data-edit-task="${esc(x.key)}">Edit</button><button class="rowbtn del" data-archive-record="${esc(x.key)}">Archive</button></div></div>`}).join(''):'<div class="empty-action"><p>No tasks in this view.</p><button class="secondary" onclick="openForm(&quot;task&quot;)">Add a task</button></div>';
+}
+function renderFeed(){
+ const feed=D.feed||[],moves=D.feedMoves||[],low=feed.filter(x=>{const balance=feedBalance(x,moves);return balance<=0||(+x.reorderLevel>0&&balance<=+x.reorderLevel)});
+ $id('feedStats').innerHTML=iconStat('s-green','records','Feed types',feed.length)+iconStat('s-amber','health','Low stock',low.length)+iconStat('s-blue','work','Recorded movements',moves.length);
+ $id('feedStockRows').innerHTML=feed.length?feed.map(x=>{const balance=feedBalance(x,moves),isLow=balance<=0||(+x.reorderLevel>0&&balance<=+x.reorderLevel),latest=[...moves].filter(m=>m.feedKey===x.key).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];return `<tr><td data-label="Feed"><b>${esc(x.name)}</b><br><span class="muted">${esc(x.supplier||'')}</span></td><td data-label="On hand">${balance.toLocaleString('en-KE',{maximumFractionDigits:2})} ${esc(x.unit)}</td><td data-label="Reorder at">${(+x.reorderLevel||0).toLocaleString('en-KE',{maximumFractionDigits:2})} ${esc(x.unit)}</td><td data-label="Status"><span class="stock-status ${isLow?'low':'ok'}">${isLow?'Low stock':'In stock'}</span></td><td data-label="Latest movement">${latest?fmtDate(latest.date)+' · '+esc(latest.kind):'No movements'}</td><td data-label="Actions"><button class="rowbtn" data-edit-stock="${esc(x.key)}">Edit</button></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">No feed types recorded. Add a feed type to start tracking stock.</td></tr>';
+ const recent=[...moves].sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.createdAt||'').localeCompare(String(a.createdAt||''))).slice(0,12);
+ $id('feedMovementRows').innerHTML=recent.length?recent.map(x=>`<tr><td data-label="Date">${fmtDate(x.date)}</td><td data-label="Feed">${esc(x.feedName||feed.find(f=>f.key===x.feedKey)?.name||'Feed')}</td><td data-label="Movement">${esc(x.kind)}</td><td data-label="Quantity">${(+x.quantity||0).toLocaleString('en-KE',{maximumFractionDigits:2})} ${esc(x.unit||'')}</td><td data-label="Notes">${esc(x.notes||'—')}</td><td data-label="Actions"><div class="actions"><button class="rowbtn" data-edit-movement="${esc(x.key)}">Edit</button><button class="rowbtn del" data-archive-record="${esc(x.key)}">Archive</button></div></td></tr>`).join(''):'<tr><td colspan="6" class="empty">No feed movements recorded.</td></tr>';
+ const months=monthKeys(6,0);
+ const drawTrend=(items,keys)=>items.map(item=>{const vals=keys.map(m=>moves.filter(x=>x.feedKey===item.key&&x.kind==='Used'&&String(x.date).slice(0,7)===m).reduce((n,x)=>n+(+x.quantity||0),0)),max=Math.max(0,...vals);return vals.some(v=>v>0)?`<div class="feed-trend-group"><div class="phead"><b>${esc(item.name)}</b><span class="muted">${esc(item.unit)} used</span></div><div class="trend-bars">${vals.map((v,i)=>`<div class="trend-row"><span>${MONTHS[+keys[i].slice(5)-1]}</span><div class="trend-bar"><span style="width:${max?Math.max(v?4:0,v/max*100):0}%"></span></div><b>${v.toLocaleString('en-KE',{maximumFractionDigits:2})} ${esc(item.unit)}</b></div>`).join('')}</div></div>`:''}).filter(Boolean);
+ const trend=drawTrend(feed,months);
+ $id('feedTrend').innerHTML=trend.length?trend.join(''):'<div class="empty">No feed-use records for the last six months.</div>';
+ const previewMonths=months.slice(-3),previewItems=feed.filter(item=>moves.some(x=>x.feedKey===item.key&&x.kind==='Used'&&previewMonths.includes(String(x.date).slice(0,7)))).slice(0,2);
+ const preview=drawTrend(previewItems,previewMonths);
+ $id('feedTrendPreview').innerHTML=preview.length?preview.join(''):'<div class="empty">No feed-use records for the last three months.</div>';
+ $id('feedPreview').innerHTML=feed.length?feed.slice(0,4).map(x=>{const balance=feedBalance(x,moves),isLow=balance<=0||(+x.reorderLevel>0&&balance<=+x.reorderLevel);return `<div class="feed-stock-row"><div><strong>${esc(x.name)}</strong><small>${isLow?'Below reorder level':'Current stock'}</small></div><b class="stock-status ${isLow?'low':'ok'}">${balance.toLocaleString('en-KE',{maximumFractionDigits:2})} ${esc(x.unit)}</b></div>`}).join(''):'<div class="empty-action"><p>No feed stock recorded.</p><button class="secondary" onclick="openForm(&quot;feedStock&quot;)">Add feed type</button></div>';
+}
+function renderBreedingTimeline(){
+ const upcoming=(D.b||[]).filter(x=>x.expectedDate&&x.expectedDate>=today()&&x.event!=='Birth / calving').sort((a,b)=>String(a.expectedDate).localeCompare(String(b.expectedDate))).slice(0,4);
+ $id('breedingTimeline').innerHTML=upcoming.length?upcoming.map(x=>`<div class="care-row"><span class="urgency soon">${fmtDate(x.expectedDate)}</span><div class="care-main"><b>${esc(x.femaleId||'Animal not recorded')}</b><small>${esc(x.event||'Breeding event')}${x.sireId?' · sire '+esc(x.sireId):''}</small></div></div>`).join(''):'<div class="empty-action"><p>No expected calving dates recorded.</p><button class="secondary" onclick="go(&quot;breeding&quot;)">Open breeding</button></div>';
+}
+async function setTaskDone(key){
+ const task=(await records('task')).find(x=>x.key===key);if(!task){showToast('This task is no longer available.');return}
+ const done=task.status!=='Completed',updated={...task,status:done?'Completed':'Open',updatedAt:new Date().toISOString()};
+ if(done)updated.completedAt=updated.updatedAt;else delete updated.completedAt;
+ await save(updated);await render();showToast(done?'Task marked complete.':'Task reopened.');
+}
+function taskAction(event){
+ const toggle=event.target.closest('[data-task-toggle]'),edit=event.target.closest('[data-edit-task]'),archive=event.target.closest('[data-archive-record]'),animal=event.target.closest('[data-view-animal]');
+ if(toggle)setTaskDone(toggle.dataset.taskToggle);
+ else if(edit)editRecord(edit.dataset.editTask,'task');
+ else if(archive)deleteRecord(archive.dataset.archiveRecord);
+ else if(animal)viewAnimalById(animal.dataset.viewAnimal);
+}
+['taskRows','taskPreview','taskHealthList'].forEach(id=>$id(id).addEventListener('click',taskAction));
+$id('taskFilter').addEventListener('change',renderTasks);
+$id('viewBox').addEventListener('click',e=>{const b=e.target.closest('[data-record-weight]');if(b)openForm('weight',null,{animalId:b.dataset.recordWeight})});
+$id('feedStockRows').addEventListener('click',e=>{const b=e.target.closest('[data-edit-stock]');if(b)editRecord(b.dataset.editStock,'feedStock')});
+$id('feedMovementRows').addEventListener('click',e=>{const b=e.target.closest('[data-edit-movement]'),a=e.target.closest('[data-archive-record]');if(b)editRecord(b.dataset.editMovement,'feedMovement');else if(a)deleteRecord(a.dataset.archiveRecord)});
 const tbl=(heads,rowsArr,empty)=>rowsArr.length?`<div class="tablewrap"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rowsArr.join('')}</tbody></table></div>`:`<div class="empty">${empty||'Nothing recorded for this period.'}</div>`;
 const barList=(items,f)=>{const mx=Math.max(1,...items.map(i=>i[1]));return items.length?`<div class="barlist">${items.map(i=>`<div class="bl"><span>${esc(i[0])}</span><div class="bar"><i style="width:${Math.round(i[1]/mx*100)}%"></i></div><b>${f?f(i[1]):i[1]}</b></div>`).join('')}</div>`:'<div class="empty">No data yet.</div>'};
 function niceTop(max){if(!(max>0))return{top:4,step:1};const raw=max/4,pw=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/pw,nf=f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10,step=nf*pw;return{top:step*4,step}}
@@ -524,6 +796,8 @@ function actList(rec){const out=[];
   else if(t==='breeding'){o={ic:'🌱',bg:'#fde8c8',act:r.event==='Birth / calving'?'Calf born':esc(r.event||'Breeding'),title:esc(r.event||'Breeding')+' – '+esc(r.femaleId||''),sub:r.calfId?'Calf '+esc(r.calfId):'',det:esc(r.femaleId||'')+(r.calfId?' – calf '+esc(r.calfId):'')}}
   else if(t==='expense'||t==='expenses'){o={ic:'💳',bg:'#d6f1ea',act:'Expense',title:'Expense – '+esc(r.description||r.category||''),sub:fmt(r.amount),det:esc(r.description||r.category||'')+' – '+fmt(r.amount)}}
   else if(t==='sale'||t==='sales'){o={ic:'🛒',bg:'#fde0d2',act:'Animal sold',title:'Sold – '+esc(r.animalId),sub:fmt(r.price)+(r.buyer?' · '+esc(r.buyer):''),det:esc(r.animalId)+' – '+fmt(r.price)}}
+  else if(t==='feedMovement'){o={ic:'work',bg:'#eee9df',act:'Feed movement',title:esc(r.kind||'Feed movement')+' – '+esc(r.feedName||'Feed'),sub:(+r.quantity||0)+' '+esc(r.unit||''),det:esc(r.notes||'')}}
+  else if(t==='task'){o={ic:'records',bg:'#f3edda',act:'Farm task',title:esc(r.title||'Task'),sub:esc(r.category||'Task')+' · '+esc(r.status||'Open'),det:esc(r.dueDate||'')}}
   if(o){o.d=incDate(r);o.c=r.createdAt||'';out.push(o)}}
  return out.sort((x,y)=>y.d.localeCompare(x.d)||y.c.localeCompare(x.c))}
 
@@ -544,10 +818,14 @@ async function renderDashboard(c){
  const prof=(await records('settings')).find(x=>x.key==='profile')||{name:'Martin',role:'Manager'};
  $id('uName').textContent=prof.name;$id('uRole').textContent=prof.role;$id('avatar').textContent=(prof.name||'M').trim().charAt(0).toUpperCase();$id('heroTitle').textContent='Welcome back, '+prof.name;
  const yr=new Date().getFullYear(),yi=costItemsFrom(c.ex,c.a).filter(i=>String(i.d).slice(0,4)===String(yr)),yNew=sum(yi.filter(i=>i.cat===NEWC).map(i=>i.amt)),yOth=sum(yi.filter(i=>i.cat!==NEWC).map(i=>i.amt)),yCost=yNew+yOth,revenue=sum(c.s.filter(x=>String(x.date).slice(0,4)===String(yr)).map(x=>+x.price||0)),net=revenue-yCost;
- const dc=(cls,ic,lab,val,act)=>`<div class="dcard ${cls}" role="button" tabindex="0" data-act="${act}"><div class="dtop"><span class="dic">${ic}</span><span>${lab}</span></div><div class="dv">${val}</div></div>`;
- $id('metrics').innerHTML=dc('s-green','🐄','Active animals',c.active.length,'herd')+dc('s-blue','🐮','Female cattle',c.cows,'female')+dc('s-purple','🐂','Male cattle',c.bulls,'male')+dc('s-amber','💰','Total cost · '+yr,fmt(yCost),'cost')+dc('s-teal','📈','Revenue · '+yr,fmt(revenue),'revenue')+dc('s-dark','⚖️','Net flow · '+yr,fmt(net),'net');
- const due=c.h.filter(x=>x.nextDate&&x.status!=='Completed'&&x.nextDate<=iso(new Date())).length;
- $id('metrics2').innerHTML=dc('dw','🥛','Milk today',c.m.filter(x=>x.date===iso(new Date())).reduce((t,x)=>t+litres(x),0).toFixed(1)+' L','milk')+dc('dw','🏷️','Animals sold',c.s.length,'sold')+dc('dw','🤒','Sick animals',c.a.filter(x=>x.status==='Sick').length,'sick')+dc('dw','⏰','Treatments due',due,'due');
+ const dc=(cls,ic,lab,val,act)=>`<div class="dcard ${cls}" role="button" tabindex="0" data-act="${act}"><div class="dtop"><span class="dic">${iconSvg(ic)}</span><span>${lab}</span></div><div class="dv">${val}</div></div>`;
+ const careDue=c.h.filter(x=>x.nextDate&&x.status!=='Completed'&&x.nextDate<=today()).length;
+ const openTasks=(c.tasks||[]).filter(x=>x.status!=='Completed'),lowFeed=(c.feed||[]).filter(x=>{const b=feedBalance(x,c.feedMoves);return b<=0||(+x.reorderLevel>0&&b<=+x.reorderLevel)}).length;
+ const milkToday=c.m.filter(x=>x.date===today()).reduce((t,x)=>t+litres(x),0).toFixed(1)+' L';
+ $id('metrics').innerHTML=dc('s-green','🐄','Active cattle',c.active.length,'herd')+dc('s-amber','🩺','Care due',careDue,'due')+dc('s-blue','records','Open tasks',openTasks.length,'tasks')+dc('s-purple','work','Low feed types',lowFeed,'feed')+dc('s-teal','🥛','Milk today',milkToday,'milk')+dc('s-dark','⚖️','Net flow · '+yr,fmt(net),'net');
+ $id('dueList').innerHTML=careRows(c.h);
+ const upcoming=[...openTasks].sort((a,b)=>String(a.dueDate||'').localeCompare(String(b.dueDate||''))).slice(0,4);
+ $id('taskPreview').innerHTML=upcoming.length?upcoming.map(x=>{const [cls,label]=x.dueDate?careUrgency(x.dueDate):['soon','No due date'];return `<div class="task-row"><button class="task-done" type="button" data-task-toggle="${esc(x.key)}" aria-pressed="false">Complete</button><div class="task-main"><b>${esc(x.title)}</b><small>${esc(x.category||'Task')} · ${fmtDate(x.dueDate)}</small></div><span class="urgency ${cls}">${label}</span></div>`}).join(''):'<div class="empty-action"><p>No open tasks recorded.</p><button class="secondary" onclick="openForm(&quot;task&quot;)">Add a task</button></div>';
  window.__acts=actList(await all()).slice(0,10);renderActs();
  const sel=$id('perfYear'),thisYear=String(new Date().getFullYear()),cur=sel.value||thisYear,years=new Set([thisYear]);
  [...c.s.map(x=>x.date),...c.ex.map(x=>x.date),...c.h.map(x=>x.date),...c.a.map(x=>x.acquisitionDate)].forEach(d=>{if(d&&/^\d{4}/.test(d))years.add(String(d).slice(0,4))});
@@ -556,15 +834,16 @@ async function renderDashboard(c){
 
 let actAll=false;
 function renderActs(){const it=window.__acts||[],show=actAll?it:it.slice(0,2);
- $id('activity').innerHTML=it.length?show.map(o=>`<div class="act"><div class="aicon" style="background:${o.bg}">${o.ic}</div><div class="abody"><div class="atitle">${o.title}</div><div class="asub">${o.sub}</div></div><div class="awhen">${fmtDate(o.d)}</div></div>`).join('')+(it.length>2?`<button class="morebtn" onclick="actAll=!actAll;renderActs()">${actAll?'Show less':'View more ('+(it.length-2)+')'}</button>`:''):'<div class="empty">No activity yet. Add an animal or record to get started.</div>'}
+ $id('activity').innerHTML=it.length?show.map(o=>`<div class="act"><div class="aicon" style="background:${o.bg}">${iconSvg(o.ic)}</div><div class="abody"><div class="atitle">${o.title}</div><div class="asub">${o.sub}</div></div><div class="awhen">${fmtDate(o.d)}</div></div>`).join('')+(it.length>2?`<button class="morebtn" onclick="actAll=!actAll;renderActs()">${actAll?'Show less':'View more ('+(it.length-2)+')'}</button>`:''):'<div class="empty">No activity yet. Add an animal or record to get started.</div>'}
 function goAnimals(f){['animalSearch','fBreed','fSex','fStatus','fPurpose'].forEach(i=>$id(i).value='');$id('fPeriod').value='all';
  if(f.sex)$id('fSex').value=f.sex;if(f.status)$id('fStatus').value=f.status;animalPage=1;go('animals');renderAnimals()}
 function dashGo(a){
  if(a==='herd')goAnimals({status:'Herd'});else if(a==='female')goAnimals({sex:'Female',status:'Herd'});else if(a==='male')goAnimals({sex:'Male',status:'Herd'});
  else if(a==='sick')goAnimals({status:'Sick'});
  else if(a==='cost')go('expenses');else if(a==='revenue'||a==='sold')go('sales');else if(a==='milk')go('milk');else if(a==='due')go('health');
+ else if(a==='tasks')go('tasks');else if(a==='feed')go('feed');
  else if(a==='net'){repTab='overview';fillPeriod('repPeriod','','last','12m');$id('repPeriod').value='y:'+new Date().getFullYear();repPeriod=$id('repPeriod').value;document.querySelectorAll('#repTabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='overview'));go('reports')}}
-['metrics','metrics2'].forEach(id=>{const el=$id(id);el.addEventListener('click',e=>{const c=e.target.closest('.dcard');if(c)dashGo(c.dataset.act)});
+['metrics'].forEach(id=>{const el=$id(id);el.addEventListener('click',e=>{const c=e.target.closest('.dcard');if(c)dashGo(c.dataset.act)});
  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.dcard');if(c){e.preventDefault();dashGo(c.dataset.act)}}})});
 $id('perfYear').addEventListener('change',renderDashboardChart);
 let __rt;window.addEventListener('resize',()=>{clearTimeout(__rt);__rt=setTimeout(()=>{renderDashboardChart();if($id('reports').classList.contains('active'))renderReports()},150)});
@@ -599,7 +878,7 @@ function renderAnimals(){
  const list=a.filter(x=>(!q||[x.animalId,x.name,x.tag].join(' ').toLowerCase().includes(q))&&(!fb||(x.breed||'Not recorded')===fb)&&(!fs||x.sex===fs)&&(!fst||(fst==='Herd'?!['Sold','Deceased'].includes(x.status):(x.status||'Active')===fst))&&(!fp||x.purpose===fp)&&matchPeriod(addedDate(x),fper));
  const pages=Math.max(1,Math.ceil(list.length/PAGE_SIZE));if(animalPage>pages)animalPage=pages;if(animalPage<1)animalPage=1;
  const start=(animalPage-1)*PAGE_SIZE,slice=list.slice(start,start+PAGE_SIZE);
- $id('animalRows').innerHTML=slice.length?slice.map(x=>`<tr><td><b>${esc(x.name||'—')}</b><br><span class="muted">${esc(x.animalId)}</span></td><td>${esc(x.breed||'Not recorded')}</td><td>${sexPill(x.sex)}</td><td>${esc(x.dob||'—')}</td><td>${ageShort(x.dob)}</td><td><span class="pill purp">${esc(x.purpose||'—')}</span></td><td>${statusPill(x.status)}</td><td style="white-space:nowrap">Sire: ${esc(x.sire||'—')} | Dam: ${esc(x.dam||'—')}</td><td><div class="actions"><button class="rowbtn" onclick="viewAnimal('${x.key}')">👁 View</button><button class="rowbtn" onclick="editAnimal('${x.key}')">✏️ Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div></td></tr>`).join(''):`<tr><td colspan="9" class="empty">${a.length?'No animals match these filters.':'No animals yet. Use “+ Add animal” to register your first one.'}</td></tr>`;
+ $id('animalRows').innerHTML=slice.length?slice.map(x=>`<tr><td><b>${esc(x.name||'—')}</b><br><span class="muted">${esc(x.animalId)}</span></td><td>${esc(x.breed||'Not recorded')}</td><td>${sexPill(x.sex)}</td><td>${esc(x.dob||'—')}</td><td>${ageShort(x.dob)}</td><td><span class="pill purp">${esc(x.purpose||'—')}</span></td><td>${statusPill(x.status)}</td><td style="white-space:nowrap">Sire: ${esc(x.sire||'—')} | Dam: ${esc(x.dam||'—')}</td><td><div class="actions"><button class="rowbtn" onclick="viewAnimal('${x.key}')">${iconSvg('view')} View</button><button class="rowbtn" onclick="editAnimal('${x.key}')">${iconSvg('edit')} Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">${iconSvg('delete')} Archive</button></div></td></tr>`).join(''):`<tr><td colspan="9" class="empty">${a.length?'No animals match these filters.':'No animals yet. Use “+ Add animal” to register your first one.'}</td></tr>`;
  $id('animalPager').innerHTML=pagerHTML(animalPage,list.length,'animals','gotoAnimalPage')}
 ['animalSearch'].forEach(i=>$id(i).addEventListener('input',()=>{animalPage=1;renderAnimals()}));
 ['fBreed','fSex','fStatus','fPurpose','fPeriod'].forEach(i=>$id(i).addEventListener('change',()=>{animalPage=1;renderAnimals()}));
@@ -607,14 +886,14 @@ function renderAnimals(){
 /* ---------- expenses: view / edit / delete ---------- */
 function gotoExpensePage(n){expensePage=n;renderExpenses()}
 function renderExpenses(){const ex=[...D.ex].sort((x,y)=>String(y.date).localeCompare(String(x.date))||String(y.createdAt||'').localeCompare(String(x.createdAt||''))),pages=Math.max(1,Math.ceil(ex.length/PAGE_SIZE));if(expensePage>pages)expensePage=pages;if(expensePage<1)expensePage=1;const start=(expensePage-1)*PAGE_SIZE;
- $id('expenseRows').innerHTML=rows(ex.slice(start,start+PAGE_SIZE).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${esc(x.animalId||'General')}</td><td>${fmt(x.amount)}</td><td><div class="actions"><button class="rowbtn" onclick="viewExpense('${x.key}')">👁 View</button><button class="rowbtn" onclick="editRecord('${x.key}','expense')">✏️ Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div></td></tr>`),6);
+ $id('expenseRows').innerHTML=rows(ex.slice(start,start+PAGE_SIZE).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.description)}</td><td>${esc(x.animalId||'General')}</td><td>${fmt(x.amount)}</td><td><div class="actions"><button class="rowbtn" onclick="viewExpense('${x.key}')">${iconSvg('view')} View</button><button class="rowbtn" onclick="editRecord('${x.key}','expense')">${iconSvg('edit')} Edit</button><button class="rowbtn del" onclick="deleteRecord('${x.key}')">${iconSvg('delete')} Archive</button></div></td></tr>`),6);
  $id('expensePager').innerHTML=pagerHTML(expensePage,ex.length,'expenses','gotoExpensePage')}
 async function editRecord(key,type){const r=(await all()).find(x=>x.key===key);if(r)openForm(type,r)}
 async function viewExpense(key){const x=(await records('expenses')).find(r=>r.key===key);if(!x)return;
  const d=(l,v)=>`<p><span class="muted">${l}</span><br><b>${v}</b></p>`;
  $id('formTitle').textContent='Expense details';
- $id('viewBox').innerHTML=`<div class="panel"><div class="formgrid">${d('Date',fmtDate(x.date))}${d('Category',esc(x.category))}${d('Amount',fmt(x.amount))}${d('Description',esc(x.description))}${d('Related animal',esc(x.animalId||'General farm expense'))}${d('Supplier / paid to',esc(x.supplier||'—'))}</div><p style="margin:6px 0 0"><span class="muted">Notes</span><br>${esc(x.notes||'—')}</p><p class="muted" style="margin:8px 0 0">Recorded on ${fmtDate((x.createdAt||'').slice(0,10))}${x.updatedAt?' · Last edited '+fmtDate(x.updatedAt.slice(0,10)):''}</p></div><div class="actions"><button onclick="editRecord('${x.key}','expense')">✏️ Edit</button><button class="danger" onclick="deleteRecord('${x.key}')">🗑 Delete</button></div>`;
- $id('recordForm').style.display='none';$id('viewBox').style.display='block';$id('modal').classList.add('open')}
+ $id('viewBox').innerHTML=`<div class="panel"><div class="formgrid">${d('Date',fmtDate(x.date))}${d('Category',esc(x.category))}${d('Amount',fmt(x.amount))}${d('Description',esc(x.description))}${d('Related animal',esc(x.animalId||'General farm expense'))}${d('Supplier / paid to',esc(x.supplier||'—'))}</div><p style="margin:6px 0 0"><span class="muted">Notes</span><br>${esc(x.notes||'—')}</p><p class="muted" style="margin:8px 0 0">Recorded on ${fmtDate((x.createdAt||'').slice(0,10))}${x.updatedAt?' · Last edited '+fmtDate(x.updatedAt.slice(0,10)):''}</p></div><div class="actions"><button onclick="editRecord('${x.key}','expense')">${iconSvg('edit')} Edit</button><button class="danger" onclick="deleteRecord('${x.key}')">${iconSvg('delete')} Archive</button></div>`;
+ $id('recordForm').style.display='none';$id('viewBox').style.display='block';openModal()}
 
 /* ---------- breeding + family tree ---------- */
 let treeSel='',treeRoot='',treeManual=false;
@@ -644,7 +923,7 @@ function renderBreeding(){
  const s=a.find(x=>x.key===treeSel);
  if(!s)$id('treeDetails').innerHTML='<h3>Animal details</h3><div class="empty">Select an animal in the tree.</div>';
  else{const calves=a.filter(x=>x.dam===s.animalId||x.sire===s.animalId).sort((x,y)=>String(x.dob||'').localeCompare(String(y.dob||'')));
-  $id('treeDetails').innerHTML=`<div class="phead"><h3>🐄 Animal details</h3><button class="secondary small noprint" onclick="viewAnimal('${s.key}')">View profile →</button></div><div class="dtl"><div class="dtag">${esc(s.animalId)}</div><div class="dname">${esc(s.name||'—')}</div>${sexPill(s.sex)}<p><span>Sire:</span> ${s.sire?lab(F.by[s.sire]||{animalId:s.sire}):'—'}</p><p><span>Dam:</span> ${s.dam?lab(F.by[s.dam]||{animalId:s.dam}):'—'}</p><p><span>Birth date:</span> ${fmtDate(s.dob)}</p><p><span>Status:</span> ${statusPill(s.status)}</p></div><div class="calves"><h4>${s.sex==='Male'?'His':'Her'} calves (${calves.length})</h4>${calves.map(c=>`<div class="calf"><b>${lab(c)}</b><div class="muted">${esc(c.sex||'')} | ${fmtDate(c.dob)}</div></div>`).join('')||'<p class="muted" style="margin:0">No calves recorded.</p>'}</div>`}
+  $id('treeDetails').innerHTML=`<div class="phead"><h3>${iconSvg('cow')} Animal details</h3><button class="secondary small noprint" onclick="viewAnimal('${s.key}')">View profile</button></div><div class="dtl"><div class="dtag">${esc(s.animalId)}</div><div class="dname">${esc(s.name||'—')}</div>${sexPill(s.sex)}<p><span>Sire:</span> ${s.sire?lab(F.by[s.sire]||{animalId:s.sire}):'—'}</p><p><span>Dam:</span> ${s.dam?lab(F.by[s.dam]||{animalId:s.dam}):'—'}</p><p><span>Birth date:</span> ${fmtDate(s.dob)}</p><p><span>Status:</span> ${statusPill(s.status)}</p></div><div class="calves"><h4>${s.sex==='Male'?'His':'Her'} calves (${calves.length})</h4>${calves.map(c=>`<div class="calf"><b>${lab(c)}</b><div class="muted">${esc(c.sex||'')} | ${fmtDate(c.dob)}</div></div>`).join('')||'<p class="muted" style="margin:0">No calves recorded.</p>'}</div>`}
  fillPeriod('evPeriod','','first','all');const evp=$id('evPeriod').value,ev=breedingEvents().filter(e=>matchPeriod(e.d,evp));
  $id('breedEvents').innerHTML=ev.length?ev.map(e=>`<tr><td>${fmtDate(e.d)}</td><td><span class="pill ${e.cls}">${esc(e.ev)}</span></td><td>${esc(e.tag)}</td><td>${esc(e.name)}</td><td>${esc(e.ptag)}</td><td>${esc(e.pname)}</td><td>${esc(e.notes)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No breeding events in this period.</td></tr>'}
 $id('treeBox').addEventListener('click',e=>{const c=e.target.closest('.tcard');if(c){treeSel=c.dataset.key;treeManual=true;renderBreeding()}});
@@ -711,7 +990,7 @@ function repOverview(P){
  const ins=`<div class="insight"><div><div class="muted">Most productive cow</div>${top?`<div class="big">${lab(topA||{animalId:top[0]})}</div><div>${top[1].toFixed(0)} L ${byCowPrev[top[0]]>0?`<span class="sub ${top[1]>=byCowPrev[top[0]]?'up':'down'}">| ${top[1]>=byCowPrev[top[0]]?'+':''}${((top[1]-byCowPrev[top[0]])/byCowPrev[top[0]]*100).toFixed(0)}% vs previous</span>`:''}</div>`:'<div class="muted" style="margin-top:6px">No milk recorded in this period.</div>'}</div><div class="vs"><div class="muted">New calves</div><div class="big">${calves.length}</div><div class="muted">${calves.length?calves.slice(0,3).map(c=>esc(c.animalId)).join(', '):'This period'}</div></div></div>`;
  const acts=actList(D.rec).filter(o=>inK(o.d,P.cur,len)&&o.d<=iso(new Date())).slice(0,5);
  const actT=tbl(['Date','Activity','Details'],acts.map(o=>`<tr><td>${fmtDate(o.d)}</td><td>${o.act}</td><td>${o.det}</td></tr>`),'No activity in this period.');
- return kp+`<div class="rgrid"><div class="panel"><div class="phead"><h3>📈 Milk production trend</h3><div class="legend inl"><span><i style="background:#1b7a4b"></i>Milk (L)</span><span><i style="background:#8fd0a6"></i>Previous period</span></div></div><div id="chMilk"></div></div><div class="panel"><div class="phead"><h3>📊 Animal performance</h3><div class="legend inl"><span><i style="background:#1b7a4b"></i>Now</span><span><i style="background:#8fd0a6"></i>Start of period</span></div></div><div id="chPerf"></div></div><div class="panel"><h3>🐾 Animals by status</h3><div id="chStatus"></div></div></div><div class="rgrid2"><div class="panel"><h3>💚 Top breeding insights</h3>${ins}</div><div class="panel"><h3>🕘 Recent activities</h3>${actT}</div></div>`}
+ return kp+`<div class="rgrid"><div class="panel"><div class="phead"><h3>${iconSvg('chart')} Milk production trend</h3><div class="legend inl"><span><i style="background:#1b7a4b"></i>Milk (L)</span><span><i style="background:#8fd0a6"></i>Previous period</span></div></div><div id="chMilk"></div></div><div class="panel"><div class="phead"><h3>${iconSvg('chart')} Animal performance</h3><div class="legend inl"><span><i style="background:#1b7a4b"></i>Now</span><span><i style="background:#8fd0a6"></i>Start of period</span></div></div><div id="chPerf"></div></div><div class="panel"><h3>${iconSvg('cow')} Animals by status</h3><div id="chStatus"></div></div></div><div class="rgrid2"><div class="panel"><h3>${iconSvg('heart')} Top breeding insights</h3>${ins}</div><div class="panel"><h3>${iconSvg('records')} Recent activities</h3>${actT}</div></div>`}
 function repOverviewCharts(P){const len=P.len,daily=len===10;
  const labels=P.cur.map(k=>len===10?String(+k.slice(8,10)):len===4?k:MONTHS[+k.slice(5,7)-1]+(P.cur.length>12?' '+k.slice(2,4):'')),milkCur=sumBy(D.m,r=>r.date,litres,P.cur,len),milkPrev=sumBy(D.m,r=>r.date,litres,P.prev,len);
  lineChart($id('chMilk'),labels,milkCur,milkPrev);
@@ -737,9 +1016,25 @@ function repCost(P){const len=P.len,all=costItemsFrom(D.ex,D.a),cur=all.filter(i
  return `<div class="stats">${statCard('s-amber','💰','Total cost',fmt(tot),delta(tot,pt,P))}${statCard('s-green','🐄','New cattle (cost of buying)',fmt(newC),`<div class="sub flat">${nAn} animal${nAn===1?'':'s'} bought</div>`)}${statCard('s-blue','👷','Labour',fmt(labour))}${statCard('s-purple','🧾','Other costs',fmt(tot-newC-labour))}</div><div class="rgrid2"><div class="panel"><h3>Cost by category</h3>${barList(cats,fmt)}</div><div class="panel"><h3>Costs in this period</h3>${tbl(['Date','Category','Description','Amount'],cur.sort((x,y)=>String(y.d).localeCompare(String(x.d))).map(i=>`<tr><td>${fmtDate(i.d)}</td><td>${esc(i.cat)}</td><td>${esc(i.desc)}</td><td>${fmt(i.amt)}</td></tr>`),'No costs in this period.')}</div></div>`}
 function repHealth(P){const len=P.len,hh=D.h.filter(r=>inK(r.date,P.cur,len));
  return `<div class="stats">${statCard('s-purple','🩺','Treatments',hh.length)}${statCard('s-amber','⏳','Ongoing / monitoring',hh.filter(r=>r.status!=='Completed').length)}${statCard('s-teal','💰','Treatment cost',fmt(sum(hh.map(r=>+r.cost||0))))}${statCard('s-blue','🐄','Animals treated',new Set(hh.map(r=>r.animalId)).size)}</div><div class="panel"><h3>Health records in this period</h3>${tbl(['Date','Animal','Problem','Treatment','Status','Cost'],hh.sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(r=>`<tr><td>${fmtDate(r.date)}</td><td>${esc(r.animalId)}</td><td>${esc(r.problem)}</td><td>${esc(r.treatment||'—')}</td><td>${esc(r.status||'—')}</td><td>${fmt(r.cost)}</td></tr>`),'No health records in this period.')}</div>`}
+function repWeight(P){
+ const list=(D.rec||[]).filter(x=>x.type==='weight'&&Number.isFinite(+x.weightKg)&&+x.weightKg>0&&inK(x.date,P.cur,P.len)),groups=new Map();
+ list.forEach(x=>{const key=x.animalId||'Animal not recorded';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)});
+ const latest=[...groups.values()].map(a=>a.sort((x,y)=>String(x.date).localeCompare(String(y.date))).at(-1));
+ const average=latest.length?sum(latest.map(x=>+x.weightKg||0))/latest.length:0;
+ const rows=[...groups.entries()].map(([id,a])=>{a.sort((x,y)=>String(x.date).localeCompare(String(y.date)));const first=a[0],last=a[a.length-1],change=+last.weightKg-(+first.weightKg);return `<tr><td>${esc(id)}</td><td>${fmtDate(first.date)} · ${(+first.weightKg).toLocaleString('en-KE')} kg</td><td>${fmtDate(last.date)} · ${(+last.weightKg).toLocaleString('en-KE')} kg</td><td>${change>0?'+':''}${change.toLocaleString('en-KE',{maximumFractionDigits:1})} kg</td><td>${a.length}</td></tr>`}).join('');
+ return `<div class="stats">${statCard('s-green','cow','Animals weighed',latest.length)}${statCard('s-blue','scale','Average latest weight',latest.length?average.toLocaleString('en-KE',{maximumFractionDigits:1})+' kg':'—')}${statCard('s-amber','records','Weight records',list.length)}</div><div class="panel"><h3>Weight changes in this period</h3>${tbl(['Animal','First weight','Latest weight','Change','Readings'],rows,'No dated weight records in this period.')}</div><p class="muted">Trends use recorded weigh dates and values. Add another measurement from an animal profile to build its chart.</p>`;
+}
+function repFeed(P){
+ const used=(D.feedMoves||[]).filter(x=>x.kind==='Used'&&inK(x.date,P.cur,P.len)),milk=(D.m||[]).filter(x=>inK(x.date,P.cur,P.len)),litresTotal=sum(milk.map(litres));
+ const kgFor=x=>{const unit=String(x.unit||'').toLowerCase();if(unit==='kg')return +x.quantity||0;if(unit==='tonne')return (+x.quantity||0)*1000;return null};
+ const mass=used.map(x=>({record:x,kg:kgFor(x)})).filter(x=>x.kg!==null),totalKg=sum(mass.map(x=>x.kg)),byFeed=new Map();
+ mass.forEach(({record,kg})=>{const name=record.feedName||'Feed';byFeed.set(name,(byFeed.get(name)||0)+kg)});
+ const skipped=used.filter(x=>kgFor(x)===null).length,eff=totalKg>0?(litresTotal/totalKg).toFixed(2):'—';
+ return `<div class="stats">${statCard('s-green','milk','Milk recorded',litresTotal.toLocaleString('en-KE',{maximumFractionDigits:1})+' L')}${statCard('s-amber','work','Tracked feed used',totalKg.toLocaleString('en-KE',{maximumFractionDigits:1})+' kg')}${statCard('s-blue','chart','Milk per kg tracked feed',eff==='—'?'—':eff+' L/kg')}</div><div class="notice">This is a farm-level comparison of recorded milk and feed use, not a full ration-efficiency measure. Only kg and tonne feed records are included; ${skipped} movement${skipped===1?'':'s'} in other units ${skipped===1?'is':'are'} excluded.</div><div class="rgrid2"><div class="panel"><h3>Tracked feed use by type</h3>${barList([...byFeed.entries()].sort((a,b)=>b[1]-a[1]),x=>x.toLocaleString('en-KE',{maximumFractionDigits:1})+' kg')}</div><div class="panel"><h3>Feed movements</h3>${tbl(['Date','Feed','Quantity'],used.sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.feedName||'Feed')}</td><td>${(+x.quantity||0).toLocaleString('en-KE',{maximumFractionDigits:2})} ${esc(x.unit||'')}</td></tr>`),'No feed-use movements in this period.')}</div></div>`;
+}
 async function renderReports(){
  fillPeriod('repPeriod','','last','12m');repPeriod=$id('repPeriod').value;D.rec=await all();const P=periodDef(repPeriod);
- const views={overview:repOverview,animals:repAnimals,breeding:repBreeding,milk:repMilk,sales:repSales,cost:repCost,health:repHealth};
+ const views={overview:repOverview,animals:repAnimals,breeding:repBreeding,milk:repMilk,sales:repSales,cost:repCost,health:repHealth,weight:repWeight,feed:repFeed};
  $id('repBody').innerHTML=views[repTab](P);if(repTab==='overview')repOverviewCharts(P)}
 $id('repTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;repTab=b.dataset.tab;document.querySelectorAll('#repTabs button').forEach(x=>x.classList.toggle('on',x===b));renderReports()});
 $id('repPeriod').addEventListener('change',()=>{repPeriod=$id('repPeriod').value;renderReports()});
@@ -765,7 +1060,7 @@ window.appReady=(async()=>{await openDB();await render()})();window.appReady.cat
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,getDocsFromServer} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,getDocsFromServer,waitForPendingWrites} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ====== PASTE YOUR FIREBASE CONFIG HERE (from Firebase > Project settings > Your apps) ====== */
 const firebaseConfig=window.FIREBASE_CONFIG||{apiKey:"PASTE_API_KEY"};
@@ -777,23 +1072,23 @@ const setStatus=(t,cls)=>{const s=$('syncStatus');s.textContent=t;s.className='t
 const configured=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('PASTE');
 
 async function init(){
-  if(!configured){setStatus('☁️ Local only – cloud not set up','warn');return}
+  if(!configured){setStatus('Local only – cloud not set up','warn');return}
   try{await window.appReady}catch(e){return}
-  setStatus('☁️ Connecting…','warn');
+  setStatus('Connecting…','warn');
   const app=initializeApp(firebaseConfig);
   const auth=getAuth(app);
   const fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()}),experimentalAutoDetectLongPolling:true});
   let col=null,unsub=null,uid=null;
   window.cloud={
-    set(obj){if(col)setDoc(doc(col,obj.key),obj).catch(()=>setStatus('⚠️ Sync error – will retry','bad'))},
-    del(key){if(col)deleteDoc(doc(col,key)).catch(()=>setStatus('⚠️ Sync error – will retry','bad'))}
+    set(obj){if(col)setDoc(doc(col,obj.key),obj).catch(()=>setStatus('Sync error – will retry','bad'))},
+    del(key){if(col)deleteDoc(doc(col,key)).catch(()=>setStatus('Sync error – will retry','bad'))}
   };
   const msg=m=>{$('authMsg').textContent=m};
   const friendly=e=>({'auth/invalid-credential':'Wrong email or password.','auth/invalid-email':'That email address looks wrong.','auth/email-already-in-use':'That email already has an account. Use Sign in.','auth/weak-password':'Password must be at least 6 characters.','auth/too-many-requests':'Too many attempts. Wait a few minutes and try again.','auth/network-request-failed':'No internet connection.','auth/operation-not-allowed':'Email/Password sign-in is not enabled in Firebase.','auth/missing-password':'Enter your password.'}[e.code]||e.message);
   $('authForm').addEventListener('submit',async e=>{e.preventDefault();msg('');try{await signInWithEmailAndPassword(auth,$('authEmail').value.trim(),$('authPass').value)}catch(x){msg(friendly(x))}});
   $('signUpBtn').onclick=async()=>{msg('');try{await createUserWithEmailAndPassword(auth,$('authEmail').value.trim(),$('authPass').value)}catch(x){msg(friendly(x))}};
   $('resetBtn').onclick=async()=>{const em=$('authEmail').value.trim();if(!em)return msg('Type your email above first.');try{await sendPasswordResetEmail(auth,em);msg('Password reset email sent. Check your inbox.')}catch(x){msg(friendly(x))}};
-  $('signOutBtn').onclick=async()=>{if((navigator.onLine===false||pending)&&!confirm('You are offline or still have changes waiting to sync. Signing out now can lose them. Sign out anyway?'))return;if(!confirm('Sign out? Your records stay safe in the cloud and come back when you sign in.'))return;await signOut(auth);await idbClear();await render()};
+  $('signOutBtn').onclick=async()=>{if(!confirm('Sign out? Your records stay safe in the cloud and come back when you sign in.'))return;if(!navigator.onLine){alert('Reconnect to the internet before signing out so your local changes can sync.');return}setStatus('Saving changes before sign out…','warn');try{await waitForPendingWrites(fs)}catch(error){setStatus('Changes could not be confirmed as synced','bad');alert('Your local changes have not been confirmed in the cloud. Stay signed in and try again when connected.');return}pending=false;await signOut(auth);await idbClear();await render()};
 
   async function migrateLocal(snap){
     const flag='mf_migrated_'+uid;if(localStorage.getItem(flag))return;
@@ -805,32 +1100,36 @@ async function init(){
 
   const hideBoot=()=>{const b=document.getElementById('boot');if(b){b.classList.add('gone');setTimeout(()=>b.remove(),400)}};
   let pending=false;const offlineNow=()=>navigator.onLine===false;
-  window.addEventListener('offline',()=>{if(auth.currentUser)setStatus('📴 Offline – changes will sync when online','warn')});
-  window.addEventListener('online',()=>{if(auth.currentUser){setStatus('☁️ Back online – syncing…','warn');setTimeout(()=>{if(window.__quietSync)window.__quietSync()},1500)}});
+  window.addEventListener('offline',()=>{if(auth.currentUser)setStatus('Offline – changes will sync when online','warn')});
+  window.addEventListener('online',()=>{if(auth.currentUser){setStatus('Back online – syncing…','warn');setTimeout(()=>{if(window.__quietSync)window.__quietSync()},1500)}});
   onAuthStateChanged(auth,async user=>{
     if(unsub){unsub();unsub=null}
     col=null;
     hideBoot();
-    if(!user){{const em=document.getElementById('menuEmail');if(em)em.textContent='Not signed in'}$('signOutBtn').style.display='none';$('authOverlay').classList.add('open');setStatus('☁️ Signed out','warn');return}
+    if(!user){{const em=document.getElementById('menuEmail');if(em)em.textContent='Not signed in'}$('signOutBtn').style.display='none';$('authOverlay').classList.add('open');setStatus('Signed out','warn');return}
     $('authOverlay').classList.remove('open');$('signOutBtn').style.display='';
     $('authPass').value='';msg('');
     uid=user.uid;{const em=document.getElementById('menuEmail');if(em)em.textContent=user.email||'Signed in'}
     const last=localStorage.getItem('mf_uid');
-    if(last&&last!==uid)await idbClear();
+    if(last&&last!==uid){
+      if(!navigator.onLine){alert('This device has records for another account. Reconnect and sign out of that account before switching users.');await signOut(auth);return}
+      try{await waitForPendingWrites(fs)}catch(error){alert('The previous account still has changes that are not confirmed in the cloud. Sign back in to that account and sync before switching.');await signOut(auth);return}
+      await idbClear();
+    }
     localStorage.setItem('mf_uid',uid);
     col=collection(fs,'users',uid,'records');
 
     const typeName=t=>({animal:'animals',animals:'animals',expense:'expenses',expenses:'expenses',sale:'sales',sales:'sales',milk:'milk records',health:'health records',breeding:'breeding records'}[t]||null);
     const pullServer=async quiet=>{try{
-      if(!quiet)setStatus('☁️ Syncing…','warn');
+      if(!quiet)setStatus('Syncing…','warn');
       const snap=await getDocsFromServer(col),ids=new Set(snap.docs.map(d=>d.id));
       for(const d of snap.docs)await idbPut(d.data());
       let up=0;
       if(!quiet){for(const r of await idbAll()){if(!ids.has(r.key)){await setDoc(doc(col,r.key),r);up++}}}
-      await render();setStatus('☁️ Synced');
+      await render();setStatus('Synced');
       if(!quiet){const c={};for(const r of await idbAll()){const n=typeName(r.type);if(n)c[n]=(c[n]||0)+1}
         alert('Signed in as '+((auth.currentUser||{}).email||'?')+'\n\nRecords in your cloud account: '+(Object.entries(c).map(([k,v])=>v+' '+k).join(', ')||'none')+(up?'\n\n'+up+' record(s) that were only on this device were uploaded to the cloud.':'\n\nNothing new to upload.'))}
-    }catch(e){if(!quiet){setStatus('⚠️ Could not reach the cloud','bad');alert('Could not reach the cloud: '+(e.code||e.message))}}};
+    }catch(e){if(!quiet){setStatus('Could not reach the cloud','bad');alert('Could not reach the cloud: '+(e.code||e.message))}}};
     window.syncNow=()=>col?pullServer(false):alert('Please sign in first.');
     window.__quietSync=()=>{if(col)pullServer(true)};
     setTimeout(()=>{if(col)pullServer(true)},2500);
@@ -840,8 +1139,8 @@ async function init(){
       for(const ch of snap.docChanges()){if(ch.type==='removed')await idbDelete(ch.doc.id);else await idbPut(ch.doc.data())}
       if(first){first=false;await migrateLocal(snap)}
       await render();pending=snap.metadata.hasPendingWrites;
-      setStatus(snap.metadata.hasPendingWrites?'☁️ Saving…':(snap.metadata.fromCache?'☁️ Offline – saved on this device':'☁️ Synced'),snap.metadata.hasPendingWrites||snap.metadata.fromCache?'warn':'');
-    }).catch(e=>console.error(e))},err=>setStatus('⚠️ Sync error: '+(err.code==='permission-denied'?'check Firestore rules':err.message),'bad'));
+      setStatus(snap.metadata.hasPendingWrites?'Saving…':(snap.metadata.fromCache?'Offline – saved on this device':'Synced'),snap.metadata.hasPendingWrites||snap.metadata.fromCache?'warn':'');
+    }).catch(e=>console.error(e))},err=>setStatus('Sync error: '+(err.code==='permission-denied'?'check Firestore rules':err.message),'bad'));
   });
 }
 init();

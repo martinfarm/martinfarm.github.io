@@ -1,51 +1,96 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T17:43:53.494Z",
+  "generatedAt": "2026-12-27T20:05:37Z",
   "title": "Design System: My Farm",
   "extensions": {
     "colorMeta": {
-      "farm-green": {
+      "forest-green": {
         "role": "primary",
-        "displayName": "Farm Green",
-        "canonical": "#0f5f3b",
+        "displayName": "Forest Green",
+        "canonical": "#2E7D32",
         "tonalRamp": [
-          "#10251a",
-          "#173d29",
-          "#0f5f3b",
-          "#217347",
-          "#4b9669",
-          "#80b995",
-          "#b4d7c2",
-          "#edf6f1"
+          "#132316",
+          "#1b3d21",
+          "#25582c",
+          "#2E7D32",
+          "#499b4d",
+          "#75ba79",
+          "#b2d9b5",
+          "#edf6ee"
         ]
       },
-      "farm-green-bright": {
-        "role": "positive",
-        "displayName": "Bright Farm Green",
-        "canonical": "#1b7a4b",
+      "forest-green-deep": {
+        "role": "supporting",
+        "displayName": "Deep Forest Green",
+        "canonical": "#1b5e20",
         "tonalRamp": [
-          "#10251a",
-          "#17452d",
-          "#1b7a4b",
-          "#2d9661",
-          "#58ae7d",
-          "#86c49e",
-          "#badbc7",
-          "#edf6f1"
+          "#101b10",
+          "#1b321b",
+          "#254625",
+          "#1b5e20",
+          "#438047",
+          "#75a378",
+          "#b2ceb3",
+          "#edf5ed"
         ]
       },
-      "canvas": {
+      "warm-brown": {
+        "role": "secondary",
+        "displayName": "Warm Brown",
+        "canonical": "#8D6E63",
+        "tonalRamp": [
+          "#2f241f",
+          "#47352e",
+          "#674b40",
+          "#8D6E63",
+          "#a48c83",
+          "#c0ada5",
+          "#dfd2cd",
+          "#f2ebe7"
+        ]
+      },
+      "maize": {
+        "role": "accent",
+        "displayName": "Golden Maize",
+        "canonical": "#FBC02D",
+        "tonalRamp": [
+          "#302300",
+          "#544000",
+          "#806100",
+          "#b28500",
+          "#D69F00",
+          "#FBC02D",
+          "#fbd86e",
+          "#fcf2c9"
+        ]
+      },
+      "soft-cream": {
         "role": "neutral-background",
-        "displayName": "Canvas",
-        "canonical": "#f2f7f3",
+        "displayName": "Soft Cream",
+        "canonical": "#FAF8F3",
         "tonalRamp": [
-          "#b9c6be",
-          "#ccd7cf",
-          "#dce5df",
-          "#e5ece8",
-          "#edf3ef",
-          "#f2f7f3",
-          "#f7faf8",
+          "#322e26",
+          "#4a453c",
+          "#6d655d",
+          "#9c9487",
+          "#cbc3b6",
+          "#e5ddcf",
+          "#FAF8F3",
+          "#fffdf8"
+        ]
+      },
+      "paper": {
+        "role": "neutral-surface",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#2d2924",
+          "#49433d",
+          "#686159",
+          "#928a81",
+          "#c2bcb4",
+          "#dedad4",
+          "#f2f0ec",
           "#ffffff"
         ]
       }
@@ -78,6 +123,11 @@
         "name": "record-elevation",
         "value": "0 1px 3px #0f2a1c0d",
         "purpose": "Mobile record cards."
+      },
+      {
+        "name": "selectable-tree-card",
+        "value": "0 2px 6px #0f2a1c10",
+        "purpose": "Selectable family-tree cards."
       }
     ],
     "motion": [
@@ -97,6 +147,11 @@
         "name": "compact",
         "value": "700px",
         "purpose": "Table rows become labeled cards and grids collapse."
+      },
+      {
+        "name": "phone",
+        "value": "600px",
+        "purpose": "Dashboard metrics use a two-column layout."
       }
     ]
   },
@@ -107,7 +162,7 @@
       "refersTo": "button-primary",
       "description": "Use for the main action in a view or dialog.",
       "html": "<button class=\"ds-btn-primary\">Save record</button>",
-      "css": ".ds-btn-primary { background: #1b7a4b; color: #ffffff; border: 0; border-radius: 10px; padding: 10px 14px; font: 600 15px/1.45 \"Segoe UI\", system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { filter: brightness(1.06); } .ds-btn-primary:focus-visible { outline: 3px solid #f0a52a; outline-offset: 2px; } .ds-btn-primary:active { filter: brightness(.96); }"
+      "css": ".ds-btn-primary { min-height: 44px; background: #2E7D32; color: #ffffff; border: 0; border-radius: 9px; padding: 10px 14px; font: 600 15px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { filter: brightness(1.06); } .ds-btn-primary:focus-visible { outline: 3px solid #FBC02D; outline-offset: 2px; } .ds-btn-primary:active { filter: brightness(.96); }"
     },
     {
       "name": "Secondary Button",
@@ -115,93 +170,107 @@
       "refersTo": "button-secondary",
       "description": "Use for a secondary but still direct action.",
       "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
-      "css": ".ds-btn-secondary { background: #e6f0ea; color: #0f5f3b; border: 0; border-radius: 10px; padding: 10px 14px; font: 600 15px/1.45 \"Segoe UI\", system-ui, sans-serif; cursor: pointer; } .ds-btn-secondary:hover { background: #dcebe2; } .ds-btn-secondary:focus-visible { outline: 3px solid #f0a52a; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary { min-height: 44px; background: #eee9df; color: #1b5e20; border: 0; border-radius: 9px; padding: 10px 14px; font: 600 15px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; cursor: pointer; } .ds-btn-secondary:hover { filter: brightness(.97); } .ds-btn-secondary:focus-visible { outline: 3px solid #FBC02D; outline-offset: 2px; } .ds-btn-secondary:active { filter: brightness(.93); }"
     },
     {
       "name": "Card",
       "kind": "card",
-      "refersTo": "card",
-      "description": "A standard surface for one self-contained record or summary.",
-      "html": "<article class=\"ds-card\"><h3>Milk production</h3><p>Recorded milk for this period</p></article>",
-      "css": ".ds-card { background: #ffffff; color: #1b2a22; border: 1px solid #e3ebe6; border-radius: 16px; padding: 16px; } .ds-card h3 { margin: 0 0 12px; font: 700 16px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-card p { margin: 0; color: #68786f; font: 400 15px/1.45 \"Segoe UI\", system-ui, sans-serif; }"
+      "refersTo": "panel",
+      "description": "A flat, bordered surface for a record group or summary.",
+      "html": "<article class=\"ds-card\"><h3>Herd overview</h3><p>Values reflect saved farm records.</p></article>",
+      "css": ".ds-card { background: #ffffff; color: #2d2924; border: 1px solid #e8e1d7; border-radius: 12px; padding: 16px; } .ds-card h3 { margin: 0 0 12px; font: 700 16px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-card p { margin: 0; color: #6d655d; font: 400 15px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; }"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
       "description": "A standard text or search field.",
-      "html": "<label class=\"ds-field\">Animal ID<input class=\"ds-input\" type=\"text\" placeholder=\"Search or enter ID\"></label>",
-      "css": ".ds-field { display: block; color: #1b2a22; font: 600 13px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-input { width: 100%; margin-top: 5px; padding: 10px; background: #ffffff; color: #1b2a22; border: 1px solid #cfdcd3; border-radius: 10px; font: 400 15px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-input::placeholder { color: #68786f; } .ds-input:focus-visible { outline: 3px solid #f0a52a; outline-offset: 2px; border-color: #1b7a4b; }"
+      "html": "<label class=\"ds-field\" for=\"ds-animal-id\">Animal ID</label><input class=\"ds-input\" id=\"ds-animal-id\" type=\"text\">",
+      "css": ".ds-field { display: block; margin-bottom: 5px; color: #2d2924; font: 600 13px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-input { width: 100%; min-height: 44px; padding: 10px; background: #ffffff; color: #2d2924; border: 1px solid #cfdcd3; border-radius: 10px; font: 400 15px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-input:focus-visible { outline: 3px solid #FBC02D; outline-offset: 2px; border-color: #2E7D32; }"
     },
     {
       "name": "Status Pill",
       "kind": "chip",
       "refersTo": "tag",
       "description": "Compact status or category label.",
-      "html": "<span class=\"ds-pill ds-pill-ok\">Active</span>",
-      "css": ".ds-pill { display: inline-block; border-radius: 20px; padding: 3px 10px; font: 600 12px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-pill-ok { background: #e0f4e6; color: #177a41; }"
+      "html": "<span class=\"ds-pill ds-pill-ok\">Active</span> <span class=\"ds-pill ds-pill-warn\">Due</span> <span class=\"ds-pill ds-pill-bad\">Overdue</span>",
+      "css": ".ds-pill { display: inline-block; border-radius: 20px; padding: 3px 10px; font: 600 12px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-pill-ok { background: #e4f2ea; color: #1b5e20; } .ds-pill-warn { background: #fff4dc; color: #785400; } .ds-pill-bad { background: #ffeded; color: #8b3028; }"
     },
     {
       "name": "Sidebar Navigation",
       "kind": "nav",
       "refersTo": "sidebar",
       "description": "The primary desktop and mobile navigation surface.",
-      "html": "<nav class=\"ds-sidebar\"><span class=\"ds-sidebar-title\">My Farm</span><a class=\"ds-nav ds-nav-active\" href=\"#\">Dashboard</a><a class=\"ds-nav\" href=\"#\">Animals</a></nav>",
-      "css": ".ds-sidebar { display: flex; width: 236px; flex-direction: column; gap: 4px; padding: 12px; background: linear-gradient(180deg, #0c5a36 0%, #0f6a3f 55%, #23803f 100%); color: #ffffff; } .ds-sidebar-title { margin: 10px 12px 18px; font: 700 23px/1.15 \"Segoe UI\", system-ui, sans-serif; } .ds-nav { padding: 11px 12px; border-radius: 12px; color: #e5f3ea; text-decoration: none; font: 600 15px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-nav-active { background: rgba(255,255,255,.2); color: #ffffff; } .ds-nav:focus-visible { outline: 3px solid #f0a52a; outline-offset: 2px; }"
+      "html": "<nav class=\"ds-sidebar\" aria-label=\"Main navigation\"><span class=\"ds-sidebar-title\">My Farm</span><button class=\"ds-nav ds-nav-active\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 10.5 12 3l9 7.5v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg>Dashboard</button><button class=\"ds-nav\">Animals</button></nav>",
+      "css": ".ds-sidebar { display: flex; width: 236px; flex-direction: column; gap: 4px; padding: 12px; background: #2E7D32; color: #ffffff; } .ds-sidebar-title { margin: 10px 12px 18px; font: 700 23px/1.15 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-nav { display: flex; min-height: 46px; align-items: center; gap: 12px; border: 0; border-radius: 9px; padding: 11px 12px; background: transparent; color: #e5f3ea; text-align: left; font: 600 15px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; cursor: pointer; } .ds-nav:hover { background: #ffffff17; } .ds-nav-active { background: #ffffff24; box-shadow: inset 0 0 0 1px #ffffff36; color: #ffffff; } .ds-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-nav:focus-visible { outline: 3px solid #FBC02D; outline-offset: 2px; }"
     },
     {
       "name": "Data Table",
       "kind": "custom",
       "refersTo": "table",
       "description": "The standard dense record layout.",
-      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th>Date</th><th>Amount (KES)</th></tr></thead><tbody><tr><td>27 Dec 2026</td><td>12,500</td></tr></tbody></table></div>",
-      "css": ".ds-table-wrap { overflow: auto; background: #ffffff; border: 1px solid #e3ebe6; border-radius: 14px; } .ds-table { width: 100%; border-collapse: collapse; } .ds-table th, .ds-table td { padding: 11px 12px; border-bottom: 1px solid #e3ebe6; text-align: left; font: 400 13px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-table th { background: #f5faf6; color: #68786f; font-weight: 600; }"
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th>Feed type</th><th>Balance</th></tr></thead><tbody></tbody></table></div>",
+      "css": ".ds-table-wrap { overflow: auto; background: #ffffff; border: 1px solid #e8e1d7; border-radius: 12px; } .ds-table { width: 100%; border-collapse: collapse; } .ds-table th, .ds-table td { padding: 11px 12px; border-bottom: 1px solid #e8e1d7; text-align: left; font: 400 13px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-table th { background: #f5faf6; color: #6d655d; font-weight: 600; } .ds-table tbody tr:nth-child(even) { background: #FAF8F3; }"
     },
     {
       "name": "Dialog",
       "kind": "custom",
       "refersTo": "dialog",
       "description": "A protected, scrollable task dialog.",
-      "html": "<section class=\"ds-dialog\"><h2>Edit record</h2><p>Update the existing farm record.</p><button class=\"ds-btn-primary\">Save changes</button></section>",
-      "css": ".ds-dialog { max-height: 90vh; overflow: auto; width: min(820px, 100%); padding: 20px; background: #ffffff; border-radius: 18px; } .ds-dialog h2 { margin: 0 0 16px; color: #1b2a22; font: 700 22px/1.15 \"Segoe UI\", system-ui, sans-serif; } .ds-dialog p { color: #68786f; }"
+      "html": "<section class=\"ds-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"ds-dialog-title\"><h2 id=\"ds-dialog-title\">Edit record</h2><p>Update the existing farm record.</p><button class=\"ds-btn-primary\">Save changes</button></section>",
+      "css": ".ds-dialog { max-height: 90vh; overflow: auto; width: min(820px, 100%); padding: 20px; background: #ffffff; border-radius: 18px; } .ds-dialog h2 { margin: 0 0 16px; color: #2d2924; font: 700 22px/1.15 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-dialog p { color: #6d655d; }"
+    },
+    {
+      "name": "Feed Stock Card",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "A record-backed feed balance with a direct movement action.",
+      "html": "<article class=\"ds-feed-card\"><div class=\"ds-feed-copy\"><h3>Feed stock</h3><p>Balance from recorded receipts and use</p></div><button class=\"ds-btn-primary\">Record movement</button></article>",
+      "css": ".ds-feed-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; background: #ffffff; color: #2d2924; border: 1px solid #e8e1d7; border-radius: 12px; } .ds-feed-copy { min-width: 0; } .ds-feed-card h3 { margin: 0 0 4px; font: 700 16px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-feed-card p { margin: 0; color: #6d655d; font: 400 13px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; } .ds-feed-card .ds-btn-primary { min-height: 44px; background: #2E7D32; color: #ffffff; border: 0; border-radius: 9px; padding: 10px 14px; font: 600 15px/1.45 Inter, Roboto, Nunito, \"Segoe UI\", system-ui, sans-serif; cursor: pointer; } .ds-feed-card .ds-btn-primary:hover { filter: brightness(1.06); } .ds-feed-card .ds-btn-primary:focus-visible { outline: 3px solid #FBC02D; outline-offset: 2px; } .ds-feed-card .ds-btn-primary:active { filter: brightness(.96); }"
     }
   ],
   "narrative": {
     "northStar": "The Working Farm Ledger",
-    "overview": "My Farm presents the business of running a cattle farm as a practical, trustworthy operations record. The visual language is professional and field-oriented: clear green navigation, calm pale surfaces, compact data, and direct controls. Information density should feel useful rather than decorative, and every screen should support a quick record check or a complete management task.\n\nThe system rejects glossy finance-app ornament, playful farm illustration, and childish character cues. It favors the familiar conventions of a well-run office ledger adapted for a phone or laptop in the field.",
+    "overview": "My Farm presents cattle-farm operations as a practical, trustworthy record for a manager in the field or at a desk. Herd and health information leads; tasks, feed movements, production, breeding, and finance remain easy to reach without making the dashboard feel decorative. Information density should earn its place by helping someone check a record or complete a real task.\n\nThe visual language is grounded in forest green, warm brown, maize, and soft cream. It favors flat, bordered surfaces, line icons, readable labels, and direct actions over glossy effects, abstract AI imagery, or invented farm metrics.\n\nThe interface works offline and reports local/cloud sync state alongside the last-updated time. An optional dark theme keeps the same restrained hierarchy while shifting work surfaces and text for low-light use.",
     "keyCharacteristics": [
-      "Green establishes identity and navigation hierarchy.",
-      "Pale, neutral backgrounds keep dense operational information readable.",
-      "Rounded panels and controls create approachability without reducing professionalism.",
-      "Status, alerts, and financial data use compact color-coded labels."
+      "Forest green anchors navigation, primary actions, and active states.",
+      "Cream and quiet earth-toned surfaces keep operational records readable.",
+      "Panels organize related work without nested card decoration.",
+      "Maize and red identify real focus, warning, and overdue states.",
+      "Empty states invite a real record; the interface does not seed sample farm data."
     ],
     "rules": [
       {
         "name": "The Operational Color Rule",
-        "body": "Green communicates brand, positive status, and active controls; muted green grays are reserved for supporting copy. Red and amber are alert colors, not decorative accents.",
+        "body": "Green identifies the farm and successful action; brown and maize support the work; red and amber are reserved for meaningful status.",
         "section": "colors"
+      },
+      {
+        "name": "The Record-First Rule",
+        "body": "A metric or trend appears only when it can be traced to saved farm records; empty states explain what record would make it useful.",
+        "section": "overview"
       }
     ],
     "dos": [
-      "Do use green as the identity, navigation, positive-state, and interactive foundation.",
+      "Do use forest green (#2E7D32), warm brown (#8D6E63), maize (#FBC02D), and soft cream (#FAF8F3) for their established roles.",
+      "Do put herd and health checks ahead of secondary farm analytics.",
       "Do keep farm records in compact tables or clearly labeled panels.",
-      "Do use calm tint gradients for summary states, but reserve white panels for detailed records.",
       "Do preserve KES currency context and cattle-specific terminology.",
-      "Do keep action labels direct and recovery-oriented.",
-      "Do preserve keyboard focus and labeled controls in responsive layouts."
+      "Do keep offline records on-device and make cloud-sync status visible.",
+      "Do preserve keyboard focus, labeled controls, and phone-sized actions."
     ],
     "donts": [
-      "Don't use glossy finance-app decoration or playful or childish farm illustration.",
-      "Don't introduce expressive display typography or generic technical monospace styling.",
-      "Don't use a single accent bar to decorate a rounded card.",
-      "Don't rely on shadow alone to communicate grouping.",
-      "Don't use decorative gradients as a substitute for clear hierarchy.",
+      "Don't use glossy finance-app decoration, neon gradients, or abstract AI imagery.",
+      "Don't use emoji as interface icons; use the shared line-icon treatment.",
+      "Don't show invented herd counts, production values, or efficiency claims.",
+      "Don't combine feed quantities recorded in different units.",
+      "Don't use shadows alone to communicate grouping or status.",
       "Don't replace familiar record-management patterns with purely ornamental interactions."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "5d42b21e5f8f2bff0779540dde4e6428d05f12ec3f470b56fc30a6f19c929915"
+    "digest": "00b92caf4c4e12ec932353c361cf7fc1029131557af234a0950bc08326e56e0b"
   }
 }

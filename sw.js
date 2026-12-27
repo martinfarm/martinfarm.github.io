@@ -1,5 +1,5 @@
 // My Farm service worker: lets the app open offline and always prefers the newest version when online.
-const CACHE = 'myfarm-v8';
+const CACHE = 'myfarm-v9';
 const FB = ['app','auth','firestore'].map(n => 'https://www.gstatic.com/firebasejs/10.14.1/firebase-' + n + '.js');
 // Save Firebase code (and the files it imports) so the app can start with no internet.
 async function cacheModule(cache, url, seen) {
