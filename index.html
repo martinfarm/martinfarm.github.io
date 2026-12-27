@@ -85,6 +85,7 @@ table.mini{min-width:0}table.mini th,table.mini td{padding:7px 8px}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
 .tag{display:inline-block;border-radius:20px;padding:3px 10px;background:#e4f2ea;color:var(--green);font-size:12px;font-weight:600}.tag.warn{background:#fff4dc;color:var(--amber)}.tag.bad{background:#ffeded;color:var(--red)}
 .notice{padding:12px;border-radius:10px;background:#eef5f0;color:#365c48;margin:12px 0;font-size:13px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:70;display:none;align-items:center;gap:12px;width:min(420px,calc(100vw - 32px));padding:12px 14px;border:1px solid #c9dcd1;border-radius:12px;background:#fff;color:var(--ink);box-shadow:0 12px 30px #0f2a1c26}.toast.show{display:flex}.toast span{flex:1}.toast button{padding:7px 10px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30px}
 .tree,.tree ul{list-style:none;margin:0;padding-left:24px;border-left:2px solid #cfe0d6}.tree{border-left:0;padding-left:0}
 .tree li{margin:8px 0}
@@ -192,6 +193,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
  <div class="sidehills"><svg viewBox="0 0 236 120" preserveAspectRatio="xMidYMax slice"><path d="M0 70 Q60 30 120 62 T236 54 V120 H0Z" fill="#2f8f45" opacity=".55"/><path d="M0 92 Q70 60 130 88 T236 80 V120 H0Z" fill="#1c6f3a" opacity=".8"/><rect x="40" y="52" width="4" height="26" fill="#0b3f24"/><circle cx="42" cy="46" r="15" fill="#0f5a31"/><circle cx="54" cy="52" r="11" fill="#0f5a31"/><circle cx="31" cy="54" r="10" fill="#0f5a31"/><path d="M150 96h50" stroke="#0b3f24" stroke-width="2"/><path d="M155 96v-10M170 96v-10M185 96v-10M198 96v-10" stroke="#0b3f24" stroke-width="2"/></svg></div>
 </aside>
 <div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="toastUndo" type="button" style="display:none">Undo</button></div>
 <div class="content">
 <header class="topbar">
  <div class="ptitle"><button class="burger" id="burger" aria-label="Menu">☰</button><div class="picon" id="pIcon">📊</div><div><h1 id="pTitle">Dashboard</h1><p id="pSub">Overview of your farm today</p></div></div>
@@ -265,10 +267,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px 30p
 <script src="firebase-config.js"></script>
 <script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 <script>
+const $id=x=>document.getElementById(x);
 const DB_NAME='SahiwalFarmManager', STORE='records'; // DB name kept so existing data carries over
 let db, currentType='', editing=null;
 function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'key'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
-function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result.filter(x=>!x._deleted));r.onerror=()=>rej(r.error)})}
 function idbPut(obj){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(obj);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
 function idbClear(){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
 const idbAll=()=>all();
@@ -396,15 +399,70 @@ async function viewAnimal(key){
   document.getElementById('recordForm').style.display='none';document.getElementById('viewBox').style.display='block';
   document.getElementById('modal').classList.add('open');
 }
-async function deleteRecord(key){if(confirm('Delete this record? This cannot be undone unless you have a backup.')){await remove(key);closeModal();await render()}}
+let toastTimer=null,undoToast=null;
+function showToast(message,undoAction=null){
+ const toast=$id('toast'),undo=$id('toastUndo');
+ clearTimeout(toastTimer);undoToast=undoAction;$id('toastText').textContent=message;
+ undo.style.display=undoAction?'':'none';toast.classList.add('show');
+ toastTimer=setTimeout(()=>{toast.classList.remove('show');undoToast=null},undoAction?10000:5000);
+}
+$id('toastUndo').onclick=async()=>{if(!undoToast)return;const action=undoToast;undoToast=null;$id('toast').classList.remove('show');await action()};
 
-document.getElementById('exportBtn').onclick=async()=>{let data=await all(),blob=new Blob([JSON.stringify({app:'Martin Farm',version:2,exportedAt:new Date().toISOString(),records:data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='martin-farm-backup.json';a.click();URL.revokeObjectURL(a.href)};
+async function deleteRecord(key){
+ const record=(await all()).find(x=>x.key===key);if(!record)return;
+ const label=record.animalId||(record.description||record.problem||record.event||record.type||'record');
+ if(!confirm('Archive this record?\\n\\n'+label+' will be removed from the active farm list. You can undo this action afterward.'))return;
+ const archived={...record,_deleted:true,_deletedAt:new Date().toISOString()};
+ await save(archived);closeModal();await render();
+ showToast('Record archived.',async()=>{
+  const restored={...archived};delete restored._deleted;delete restored._deletedAt;
+  await save(restored);await render();showToast('Archive undone.');
+ });
+}
+
+document.getElementById('exportBtn').onclick=async()=>{let data=await all(),blob=new Blob([JSON.stringify({app:'My Farm',version:2,exportedAt:new Date().toISOString(),records:data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-farm-backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.records))throw Error();if(!confirm('Restore backup? Existing records with matching IDs will be replaced.'))return;let have=await records('animals');for(let r of obj.records){if(r.type==='animal'||r.type==='animals'){for(let o of have.filter(x=>x.animalId===r.animalId&&x.key!==r.key))await remove(o.key)}await save(r)}await render();alert('Backup restored.')}catch{alert('This backup file could not be read.')}e.target.value=''};
-async function exportCSV(){let data=await all(),lines=['Type,Date,Animal ID,Description,Amount KES,Details'];for(let x of data){let vals=[x.type,x.date||x.dob||'',x.animalId||'',x.description||x.problem||x.event||'',x.amount||x.price||x.purchasePrice||'',JSON.stringify(x)];lines.push(vals.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));}let blob=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='martin-farm-records.csv';a.click();URL.revokeObjectURL(a.href)}
+let restoreSnapshot=null;
+document.getElementById('importFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>10*1024*1024)throw new Error('The backup is larger than 10 MB.');
+  const obj=JSON.parse(await f.text());
+  if(!['My Farm','Martin Farm'].includes(obj.app)||obj.version!==2||!Array.isArray(obj.records))throw new Error('This is not a supported My Farm backup.');
+  if(obj.records.length>20000)throw new Error('The backup contains too many records.');
+  const allowed=new Set(['animal','animals','milk','health','breeding','expense','expenses','sale','sales','settings']);
+  const keys=new Set();
+  for(const r of obj.records){
+   if(!r||typeof r!=='object'||Array.isArray(r))throw new Error('The backup contains an invalid record.');
+   if(typeof r.key!=='string'||!r.key||r.key.length>200)throw new Error('The backup contains a record without a valid ID.');
+   if(keys.has(r.key))throw new Error('The backup contains duplicate record IDs.');
+   keys.add(r.key);
+   if(!allowed.has(r.type))throw new Error('The backup contains an unsupported record type.');
+  }
+  const counts={};obj.records.forEach(r=>{const name=r.type==='animals'?'animal':r.type==='expenses'?'expense':r.type==='sales'?'sale':r.type;counts[name]=(counts[name]||0)+1});
+  const summary=Object.entries(counts).map(([k,v])=>v+' '+k).join(', ')||'no records';
+  if(!confirm('Restore this backup?\\n\\n'+summary+'\\n\\nExisting matching records will be replaced. A one-time Undo will be available after restore.'))return;
+  restoreSnapshot=await all();
+  const existing=await all();
+  for(const r of existing){await idbDelete(r.key);if(window.cloud&&window.cloud.del)window.cloud.del(r.key)}
+  for(const r of obj.records)await save(r);
+  await render();
+  showToast('Backup restored.',async()=>{
+   if(!restoreSnapshot)return;
+   const snapshot=restoreSnapshot;restoreSnapshot=null;
+   for(const r of await all()){await idbDelete(r.key);if(window.cloud&&window.cloud.del)window.cloud.del(r.key)}
+   for(const r of snapshot)await save(r);
+   await render();showToast('Restore undone.');
+  });
+ }catch(error){
+  alert(error instanceof Error?error.message:'This backup file could not be read.');
+ }finally{
+  e.target.value='';
+ }
+};
+async function exportCSV(){let data=await all(),lines=['Type,Date,Animal ID,Description,Amount KES,Details'];for(let x of data){let vals=[x.type,x.date||x.dob||'',x.animalId||'',x.description||x.problem||x.event||'',x.amount||x.price||x.purchasePrice||'',JSON.stringify(x)];lines.push(vals.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(','));}let blob=new Blob([lines.join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-farm-records.csv';a.click();URL.revokeObjectURL(a.href)}
 /* ---------- My Farm UI: navigation, user menu, dashboard, animals, breeding, reports ---------- */
 const PAGES={dashboard:['📊','Dashboard','Overview of your farm today'],animals:['🐄','Animals','View and manage your farm animals'],milk:['🥛','Milk','Track daily milk production'],health:['🩺','Health & Treatment','Treatments, diagnoses and reminders'],breeding:['🌱','Breeding & Family Tree','Explore lineage and breeding history'],expenses:['💳','Expenses','Record and review farm spending'],sales:['🛒','Sales','Animal sales and payments'],reports:['📈','Reports & Analytics','Track performance and get insights about your farm']};
-const $id=x=>document.getElementById(x);
 window.D={a:[],m:[],h:[],b:[],ex:[],s:[]};
 function closeSide(){$id('sidebar').classList.remove('open');$id('scrim').classList.remove('show')}
 function go(p,fromHash){if(!PAGES[p])p='dashboard';
@@ -714,6 +772,7 @@ const firebaseConfig=window.FIREBASE_CONFIG||{apiKey:"PASTE_API_KEY"};
 /* ============================================================================================= */
 
 const $=id=>document.getElementById(id);
+const $id=id=>document.getElementById(id);
 const setStatus=(t,cls)=>{const s=$('syncStatus');s.textContent=t;s.className='tag'+(cls?' '+cls:'')};
 const configured=firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('PASTE');
 
@@ -744,21 +803,14 @@ async function init(){
     if(n)alert(n+' existing record(s) from this device were uploaded to your cloud account.');
   }
 
-  const IDLE_MS=5*60*1000,LK='mf_last';let idleT=null,lastW=0,authSeen=false;
   const hideBoot=()=>{const b=document.getElementById('boot');if(b){b.classList.add('gone');setTimeout(()=>b.remove(),400)}};
   let pending=false;const offlineNow=()=>navigator.onLine===false;
-  const idleOut=async()=>{if(offlineNow()||pending){clearTimeout(idleT);idleT=setTimeout(checkIdle,30000);return}try{await signOut(auth);await idbClear();await render();alert('You were signed out after 5 minutes of inactivity. Sign in again to continue.')}catch(e){}};
-  const touch=()=>{const n=Date.now();if(!auth.currentUser)return;if(n-lastW>3000){lastW=n;try{localStorage.setItem(LK,String(n))}catch(e){}}clearTimeout(idleT);idleT=setTimeout(checkIdle,IDLE_MS+500)};
-  const checkIdle=()=>{if(!auth.currentUser)return;let l=0;try{l=+localStorage.getItem(LK)||0}catch(e){}if(l&&Date.now()-l>=IDLE_MS)idleOut();else{clearTimeout(idleT);idleT=setTimeout(checkIdle,Math.max(1000,IDLE_MS-(Date.now()-l)+500))}};
-  ['click','keydown','touchstart','touchmove','scroll','mousemove','input'].forEach(ev=>window.addEventListener(ev,touch,{passive:true,capture:true}));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkIdle()});
   window.addEventListener('offline',()=>{if(auth.currentUser)setStatus('📴 Offline – changes will sync when online','warn')});
   window.addEventListener('online',()=>{if(auth.currentUser){setStatus('☁️ Back online – syncing…','warn');setTimeout(()=>{if(window.__quietSync)window.__quietSync()},1500)}});
   onAuthStateChanged(auth,async user=>{
     if(unsub){unsub();unsub=null}
     col=null;
-    if(user){let l=0;try{l=+localStorage.getItem(LK)||0}catch(e){}if(!authSeen&&l&&Date.now()-l>=IDLE_MS&&!offlineNow()){authSeen=true;try{localStorage.removeItem(LK)}catch(e){}hideBoot();try{await signOut(auth);await idbClear();await render()}catch(e){}return}try{localStorage.setItem(LK,String(Date.now()))}catch(e){}lastW=Date.now();clearTimeout(idleT);idleT=setTimeout(checkIdle,IDLE_MS+500)}else{clearTimeout(idleT);try{localStorage.removeItem(LK)}catch(e){}}
-    authSeen=true;hideBoot();
+    hideBoot();
     if(!user){{const em=document.getElementById('menuEmail');if(em)em.textContent='Not signed in'}$('signOutBtn').style.display='none';$('authOverlay').classList.add('open');setStatus('☁️ Signed out','warn');return}
     $('authOverlay').classList.remove('open');$('signOutBtn').style.display='';
     $('authPass').value='';msg('');

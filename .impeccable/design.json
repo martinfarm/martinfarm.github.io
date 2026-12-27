@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T17:43:53.494Z",
+  "title": "Design System: My Farm",
+  "extensions": {
+    "colorMeta": {
+      "farm-green": {
+        "role": "primary",
+        "displayName": "Farm Green",
+        "canonical": "#0f5f3b",
+        "tonalRamp": [
+          "#10251a",
+          "#173d29",
+          "#0f5f3b",
+          "#217347",
+          "#4b9669",
+          "#80b995",
+          "#b4d7c2",
+          "#edf6f1"
+        ]
+      },
+      "farm-green-bright": {
+        "role": "positive",
+        "displayName": "Bright Farm Green",
+        "canonical": "#1b7a4b",
+        "tonalRamp": [
+          "#10251a",
+          "#17452d",
+          "#1b7a4b",
+          "#2d9661",
+          "#58ae7d",
+          "#86c49e",
+          "#badbc7",
+          "#edf6f1"
+        ]
+      },
+      "canvas": {
+        "role": "neutral-background",
+        "displayName": "Canvas",
+        "canonical": "#f2f7f3",
+        "tonalRamp": [
+          "#b9c6be",
+          "#ccd7cf",
+          "#dce5df",
+          "#e5ece8",
+          "#edf3ef",
+          "#f2f7f3",
+          "#f7faf8",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default operating copy and form values."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Page headers and substantial section headings."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Major dashboard messages and short page statements."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, table headers, controls, and status terms."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-elevation",
+        "value": "0 12px 30px #0f2a1c26",
+        "purpose": "Elevated menus and overlays."
+      },
+      {
+        "name": "record-elevation",
+        "value": "0 1px 3px #0f2a1c0d",
+        "purpose": "Mobile record cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "standard-ui",
+        "value": "250ms ease",
+        "purpose": "Sidebar and ordinary interface state transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": "900px",
+        "purpose": "Sidebar changes to an off-canvas drawer."
+      },
+      {
+        "name": "compact",
+        "value": "700px",
+        "purpose": "Table rows become labeled cards and grids collapse."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Use for the main action in a view or dialog.",
+      "html": "<button class=\"ds-btn-primary\">Save record</button>",
+      "css": ".ds-btn-primary { background: #1b7a4b; color: #ffffff; border: 0; border-radius: 10px; padding: 10px 14px; font: 600 15px/1.45 \"Segoe UI\", system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { filter: brightness(1.06); } .ds-btn-primary:focus-visible { outline: 3px solid #f0a52a; outline-offset: 2px; } .ds-btn-primary:active { filter: brightness(.96); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Use for a secondary but still direct action.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary { background: #e6f0ea; color: #0f5f3b; border: 0; border-radius: 10px; padding: 10px 14px; font: 600 15px/1.45 \"Segoe UI\", system-ui, sans-serif; cursor: pointer; } .ds-btn-secondary:hover { background: #dcebe2; } .ds-btn-secondary:focus-visible { outline: 3px solid #f0a52a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A standard surface for one self-contained record or summary.",
+      "html": "<article class=\"ds-card\"><h3>Milk production</h3><p>Recorded milk for this period</p></article>",
+      "css": ".ds-card { background: #ffffff; color: #1b2a22; border: 1px solid #e3ebe6; border-radius: 16px; padding: 16px; } .ds-card h3 { margin: 0 0 12px; font: 700 16px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-card p { margin: 0; color: #68786f; font: 400 15px/1.45 \"Segoe UI\", system-ui, sans-serif; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A standard text or search field.",
+      "html": "<label class=\"ds-field\">Animal ID<input class=\"ds-input\" type=\"text\" placeholder=\"Search or enter ID\"></label>",
+      "css": ".ds-field { display: block; color: #1b2a22; font: 600 13px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-input { width: 100%; margin-top: 5px; padding: 10px; background: #ffffff; color: #1b2a22; border: 1px solid #cfdcd3; border-radius: 10px; font: 400 15px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-input::placeholder { color: #68786f; } .ds-input:focus-visible { outline: 3px solid #f0a52a; outline-offset: 2px; border-color: #1b7a4b; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Compact status or category label.",
+      "html": "<span class=\"ds-pill ds-pill-ok\">Active</span>",
+      "css": ".ds-pill { display: inline-block; border-radius: 20px; padding: 3px 10px; font: 600 12px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-pill-ok { background: #e0f4e6; color: #177a41; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "sidebar",
+      "description": "The primary desktop and mobile navigation surface.",
+      "html": "<nav class=\"ds-sidebar\"><span class=\"ds-sidebar-title\">My Farm</span><a class=\"ds-nav ds-nav-active\" href=\"#\">Dashboard</a><a class=\"ds-nav\" href=\"#\">Animals</a></nav>",
+      "css": ".ds-sidebar { display: flex; width: 236px; flex-direction: column; gap: 4px; padding: 12px; background: linear-gradient(180deg, #0c5a36 0%, #0f6a3f 55%, #23803f 100%); color: #ffffff; } .ds-sidebar-title { margin: 10px 12px 18px; font: 700 23px/1.15 \"Segoe UI\", system-ui, sans-serif; } .ds-nav { padding: 11px 12px; border-radius: 12px; color: #e5f3ea; text-decoration: none; font: 600 15px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-nav-active { background: rgba(255,255,255,.2); color: #ffffff; } .ds-nav:focus-visible { outline: 3px solid #f0a52a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Data Table",
+      "kind": "custom",
+      "refersTo": "table",
+      "description": "The standard dense record layout.",
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th>Date</th><th>Amount (KES)</th></tr></thead><tbody><tr><td>27 Dec 2026</td><td>12,500</td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap { overflow: auto; background: #ffffff; border: 1px solid #e3ebe6; border-radius: 14px; } .ds-table { width: 100%; border-collapse: collapse; } .ds-table th, .ds-table td { padding: 11px 12px; border-bottom: 1px solid #e3ebe6; text-align: left; font: 400 13px/1.45 \"Segoe UI\", system-ui, sans-serif; } .ds-table th { background: #f5faf6; color: #68786f; font-weight: 600; }"
+    },
+    {
+      "name": "Dialog",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "A protected, scrollable task dialog.",
+      "html": "<section class=\"ds-dialog\"><h2>Edit record</h2><p>Update the existing farm record.</p><button class=\"ds-btn-primary\">Save changes</button></section>",
+      "css": ".ds-dialog { max-height: 90vh; overflow: auto; width: min(820px, 100%); padding: 20px; background: #ffffff; border-radius: 18px; } .ds-dialog h2 { margin: 0 0 16px; color: #1b2a22; font: 700 22px/1.15 \"Segoe UI\", system-ui, sans-serif; } .ds-dialog p { color: #68786f; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Working Farm Ledger",
+    "overview": "My Farm presents the business of running a cattle farm as a practical, trustworthy operations record. The visual language is professional and field-oriented: clear green navigation, calm pale surfaces, compact data, and direct controls. Information density should feel useful rather than decorative, and every screen should support a quick record check or a complete management task.\n\nThe system rejects glossy finance-app ornament, playful farm illustration, and childish character cues. It favors the familiar conventions of a well-run office ledger adapted for a phone or laptop in the field.",
+    "keyCharacteristics": [
+      "Green establishes identity and navigation hierarchy.",
+      "Pale, neutral backgrounds keep dense operational information readable.",
+      "Rounded panels and controls create approachability without reducing professionalism.",
+      "Status, alerts, and financial data use compact color-coded labels."
+    ],
+    "rules": [
+      {
+        "name": "The Operational Color Rule",
+        "body": "Green communicates brand, positive status, and active controls; muted green grays are reserved for supporting copy. Red and amber are alert colors, not decorative accents.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use green as the identity, navigation, positive-state, and interactive foundation.",
+      "Do keep farm records in compact tables or clearly labeled panels.",
+      "Do use calm tint gradients for summary states, but reserve white panels for detailed records.",
+      "Do preserve KES currency context and cattle-specific terminology.",
+      "Do keep action labels direct and recovery-oriented.",
+      "Do preserve keyboard focus and labeled controls in responsive layouts."
+    ],
+    "donts": [
+      "Don't use glossy finance-app decoration or playful or childish farm illustration.",
+      "Don't introduce expressive display typography or generic technical monospace styling.",
+      "Don't use a single accent bar to decorate a rounded card.",
+      "Don't rely on shadow alone to communicate grouping.",
+      "Don't use decorative gradients as a substitute for clear hierarchy.",
+      "Don't replace familiar record-management patterns with purely ornamental interactions."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "5d42b21e5f8f2bff0779540dde4e6428d05f12ec3f470b56fc30a6f19c929915"
+  }
+}
