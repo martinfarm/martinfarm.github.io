@@ -492,15 +492,46 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <script>
 const $id=x=>document.getElementById(x);
 const DB_NAME='SahiwalFarmManager', STORE='records'; // DB name kept so existing data carries over
-let db, currentType='', editing=null;
-function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'key'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
-function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result.filter(x=>!x._deleted));r.onerror=()=>rej(r.error)})}
-function idbPut(obj){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(obj);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
-function idbClear(){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).clear();tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+let db, dbReady=null, currentType='', editing=null;
+function openDB(){
+ if(db)return Promise.resolve(db);
+ if(dbReady)return dbReady;
+ dbReady=new Promise((resolve,reject)=>{
+  let request;
+  try{request=indexedDB.open(DB_NAME,1)}catch(error){dbReady=null;reject(new Error('The browser rejected access to the local database: '+error.message));return}
+  request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(STORE))request.result.createObjectStore(STORE,{keyPath:'key'})};
+  request.onblocked=()=>{
+   const status=$id('syncStatus');if(status){status.textContent='Database busy — close other My Farm tabs';status.className='tag warn'}
+   showToast('The local database is waiting for another My Farm tab. Close other tabs to continue.');
+  };
+  request.onerror=()=>{const error=request.error||new Error('The browser rejected the database request.');dbReady=null;reject(new Error('The browser could not open the database: '+error.message))};
+  request.onsuccess=()=>{
+   db=request.result;
+   if(!db.objectStoreNames.contains(STORE)){db.close();db=null;dbReady=null;reject(new Error('The local farm database is missing its records store. No data was changed.'));return}
+   db.onversionchange=()=>{db.close();db=null;dbReady=null;showToast('The local database changed in another tab. Refresh My Farm to continue.')};
+   resolve(db);
+  };
+ });
+ return dbReady;
+}
+function idbTransaction(mode,operation){
+ return openDB().then(database=>new Promise((resolve,reject)=>{
+  let tx,request;
+  try{tx=database.transaction(STORE,mode);request=operation(tx.objectStore(STORE))}
+  catch(error){if(tx)tx.abort();reject(error);return}
+  tx.oncomplete=()=>resolve(request?request.result:undefined);
+  tx.onerror=()=>reject(tx.error||new Error('The local database transaction failed.'));
+  tx.onabort=()=>reject(tx.error||new Error('The local database transaction was aborted.'));
+ }));
+}
+function idbReadAll(){return idbTransaction('readonly',store=>store.getAll())}
+function all(){return idbReadAll().then(rows=>rows.filter(x=>!x._deleted))}
+function idbPut(obj){return idbTransaction('readwrite',store=>store.put(obj))}
+function idbClear(){return idbTransaction('readwrite',store=>store.clear())}
 const idbAll=()=>all();
 window.cloud={set(){},del(){}};
 async function save(obj){await idbPut(obj);window.cloud.set(obj)}
-function idbDelete(key){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+function idbDelete(key){return idbTransaction('readwrite',store=>store.delete(key))}
 async function remove(key){await idbDelete(key);window.cloud.del(key)}
 const fmt=n=>'KES '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -755,6 +786,7 @@ let restoreSnapshot=null;
 document.getElementById('importFile').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{
+  await openDB();
   if(f.size>10*1024*1024)throw new Error('The backup is larger than 10 MB.');
   const obj=JSON.parse(await f.text());
   if(!['My Farm','Martin Farm'].includes(obj.app)||obj.version!==2||!Array.isArray(obj.records))throw new Error('This is not a supported My Farm backup.');
@@ -777,16 +809,16 @@ document.getElementById('importFile').onchange=async e=>{
   }
   const counts={};obj.records.forEach(r=>{const name=r.type==='animals'?'animal':r.type==='expenses'?'expense':r.type==='sales'?'sale':r.type;counts[name]=(counts[name]||0)+1});
   const summary=Object.entries(counts).map(([k,v])=>v+' '+k).join(', ')||'no records';
-  if(!confirm('Restore this backup?\\n\\n'+summary+'\\n\\nExisting matching records will be replaced. A one-time Undo will be available after restore.'))return;
-  restoreSnapshot=await all();
-  const existing=await all();
-  for(const r of existing){await idbDelete(r.key);if(window.cloud&&window.cloud.del)window.cloud.del(r.key)}
+  if(!confirm('Restore this backup?\\n\\n'+summary+'\\n\\nMatching records will be replaced; other existing records will remain. A one-time Undo will be available after restore.'))return;
+  restoreSnapshot=await idbReadAll();
   for(const r of obj.records)await save(r);
   await render();
   showToast('Backup restored.',async()=>{
    if(!restoreSnapshot)return;
    const snapshot=restoreSnapshot;restoreSnapshot=null;
-   for(const r of await all()){await idbDelete(r.key);if(window.cloud&&window.cloud.del)window.cloud.del(r.key)}
+   const snapshotKeys=new Set(snapshot.map(r=>r.key));
+   const importedKeys=new Set(obj.records.map(r=>r.key));
+   for(const r of await idbReadAll())if(importedKeys.has(r.key)&&!snapshotKeys.has(r.key)){await idbDelete(r.key);if(window.cloud&&window.cloud.del)window.cloud.del(r.key)}
    for(const r of snapshot)await save(r);
    await render();showToast('Restore undone.');
   });
@@ -908,10 +940,6 @@ function renderFeed(){
  const drawTrend=(items,keys)=>items.map(item=>{const vals=keys.map(m=>moves.filter(x=>x.feedKey===item.key&&x.kind==='Used'&&String(x.date).slice(0,7)===m).reduce((n,x)=>n+(+x.quantity||0),0)),max=Math.max(0,...vals);return vals.some(v=>v>0)?`<div class="feed-trend-group"><div class="phead"><b>${esc(item.name)}</b><span class="muted">${esc(item.unit)} used</span></div><div class="trend-bars">${vals.map((v,i)=>`<div class="trend-row"><span>${MONTHS[+keys[i].slice(5)-1]}</span><div class="trend-bar"><span style="width:${max?Math.max(v?4:0,v/max*100):0}%"></span></div><b>${v.toLocaleString('en-KE',{maximumFractionDigits:2})} ${esc(item.unit)}</b></div>`).join('')}</div></div>`:''}).filter(Boolean);
  const trend=drawTrend(feed,months);
  $id('feedTrend').innerHTML=trend.length?trend.join(''):'<div class="empty">No feed-use records for the last six months.</div>';
- const previewMonths=months.slice(-3),previewItems=feed.filter(item=>moves.some(x=>x.feedKey===item.key&&x.kind==='Used'&&previewMonths.includes(String(x.date).slice(0,7)))).slice(0,2);
- const preview=drawTrend(previewItems,previewMonths);
- $id('feedTrendPreview').innerHTML=preview.length?preview.join(''):'<div class="empty">No feed-use records for the last three months.</div>';
- $id('feedPreview').innerHTML=feed.length?feed.slice(0,4).map(x=>{const balance=feedBalance(x,moves),isLow=balance<=0||(+x.reorderLevel>0&&balance<=+x.reorderLevel);return `<div class="feed-stock-row"><div><strong>${esc(x.name)}</strong><small>${isLow?'Below reorder level':'Current stock'}</small></div><b class="stock-status ${isLow?'low':'ok'}">${balance.toLocaleString('en-KE',{maximumFractionDigits:2})} ${esc(x.unit)}</b></div>`}).join(''):'<div class="empty-action"><p>No feed stock recorded.</p><button class="secondary" onclick="openForm(&quot;feedStock&quot;)">Add feed type</button></div>';
 }
 async function setTaskDone(key){
  const task=(await records('task')).find(x=>x.key===key);if(!task){showToast('This task is no longer available.');return}
@@ -926,7 +954,7 @@ function taskAction(event){
  else if(archive)deleteRecord(archive.dataset.archiveRecord);
  else if(animal)viewAnimalById(animal.dataset.viewAnimal);
 }
-['taskRows','taskPreview','taskHealthList'].forEach(id=>$id(id).addEventListener('click',taskAction));
+['taskRows','taskHealthList'].forEach(id=>$id(id).addEventListener('click',taskAction));
 $id('taskFilter').addEventListener('change',renderTasks);
 $id('viewBox').addEventListener('click',e=>{const b=e.target.closest('[data-record-weight]');if(b)openForm('weight',null,{animalId:b.dataset.recordWeight})});
 $id('feedStockRows').addEventListener('click',e=>{const b=e.target.closest('[data-edit-stock]');if(b)editRecord(b.dataset.editStock,'feedStock')});
@@ -1254,7 +1282,7 @@ go(location.hash.slice(1)||'dashboard',true);
 (function(){const lab=()=>{document.querySelectorAll('.page:not(#reports) .tablewrap table').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>{[...tr.children].forEach((td,i)=>{if(td.colSpan>1||!hs[i])td.removeAttribute('data-label');else{if(td.dataset.label!==hs[i])td.dataset.label=hs[i];const v=td.textContent.trim();if((v===''||v==='—'||v==='-')&&i>0&&!td.querySelector('button'))td.setAttribute('data-empty','1');else td.removeAttribute('data-empty')}})})})};
 let q=0;new MutationObserver(()=>{if(q)return;q=setTimeout(()=>{q=0;lab()},30)}).observe(document.body,{childList:true,subtree:true});lab()})();
 
-window.appReady=(async()=>{await openDB();await render()})();window.appReady.catch(e=>alert('Could not open the local farm database: '+e.message));
+window.appReady=(async()=>{await openDB();await render()})();window.appReady.catch(e=>{const status=$id('syncStatus');if(status){status.textContent='Local database unavailable';status.className='tag bad'}alert('Could not open the local farm database. Your saved records were not changed. '+e.message)});
 
 </script>
 <script type="module">
