@@ -5,32 +5,39 @@ primary_target: "index.html"
 related_targets: []
 ---
 
-# My Farm dashboard and field workflows
+---
+version: 1
+slug: "index-html"
+primary_target: "index.html"
+related_targets: []
+---
+
+# My Farm beef cattle dashboard
 
 Mode: Operate. Primary target: `index.html`.
 
-Scope: Refresh the existing static PWA and add practical task, feed inventory, and consumption-record workflows. Keep the existing dashboard, animal profiles, health, breeding, milk, finance, reports, IndexedDB, and Firebase sync working. Do not add a separate React or native app.
+Scope: Redesign the existing static offline-first PWA dashboard and its navigation for beef/commercial cattle. Keep IndexedDB, Firebase sync, existing animal and finance records, backup/export, and responsive navigation. Add farm-asset records and the calculations needed to show commercial-animal costs and profit. Retain old milk, feed, task, and breeding-event records but remove those workflows from the visible app.
 
-Audience: Martin and other farm managers checking records on a phone in the yard or at a desk.
+Audience: Martin, managing a free-pasture beef cattle farm in Kenya on a phone or desktop.
 
-Job: Check the active herd and urgent animal care first, then complete today's tasks and record feed received or used. Review stock and consumption without connectivity.
+Job: Review herd composition, animal-level investment, farm expenses/assets, sales, health follow-ups, births, and overall profit/loss, then quickly add the corresponding record.
 
-Proof: Use actual IndexedDB/Firestore records, derived counts, and real empty states. New feed, feed-movement, and task records must persist offline and sync through the existing generic record path. Never invent farm data or performance claims.
+Proof: All counts and KES values derive from saved records. Animal total cost is purchase price (zero for farm-born calves), its own treatment costs, and equal shares of dated shared expenses across all animals present on the farm on that date, including breeding animals and calves. Cost shares begin on birth or purchase and stop after sale or death; health costs are counted once. Farm profit/loss is sales less animal purchases and running expenses; assets are tracked separately. Show honest empty states; never seed sample data.
 
-Constraints: Preserve existing data and workflows, KES and cattle-specific terms, responsive navigation, backup/export, and offline behavior. Use the requested forest green, brown, maize, and cream palette; practical humanist sans type; labeled, keyboard-accessible controls; large phone targets; clear success/error recovery.
+Constraints: Preserve existing data and offline behavior. No milk, feed, pasture, task, or breeding-timeline interface. Commercial has for-sale, purchases, and sales views. Breeding has newborns, records derived only from saved births, and a selectable family tree; saving a birth creates one animal record with its parentage. Keep records in the existing framework and generic persistence/sync path. Accessible controls, KES formatting, horizontally scrollable tables, phone-stacked panels.
 
-Open decisions: None. User selected the assigned feed-stock-card direction and requested functional offline-first records.
+Open decisions: None. User confirmed to proceed from written specification, preserve legacy data while hiding its workflows, and track assets with name, purchase date, value, condition, and notes.
 
 ## Direction contract
 
-**THESIS:** A clear feed-room stock card keeps herd care and feed movements visible together, refusing decorative metrics with no traceable record.
+**THESIS:** A cattle investment ledger connects every animal's recorded cost to its expected or realized value, instead of presenting activity metrics without financial context.
 
-**OWN-WORLD:** Use forest green `#2E7D32`, warm brown `#8D6E63`, maize `#FBC02D`, and cream `#FAF8F3` for navigation, supporting details, due/selected states, and the work surface. Use a readable system sans stack, flat bordered panels, compact record rows, and consistent line icons. Red and amber remain reserved for real urgency.
+**OWN-WORLD:** Use the requested navy `#06184A`, active blue `#0B5ED7`, pale blue-gray `#F3F5FB`, white bordered panels, and distinct data colors for revenue, cost, and status. Compact tables and simple line icons keep operating records clear; gradient KPI cards carry the six key totals.
 
-**STORY:** A manager sees herd and health first, follows a due care item to its animal, records a task or feed movement, and can tell whether changes are saved locally or synced. Feed balances are derived from receipt/use movements, not guessed.
+**STORY:** Martin checks the live herd and yearly position, sees revenue against cost, understands animal-level spend before sale, reviews treatments and assets, then records a purchase, birth, sale, health treatment, or expense.
 
-**FIRST VIEWPORT:** Retain the familiar sidebar and sticky header. Show page title, sync state, and last-updated time above herd and health summaries. Place care due/overdue beside today's tasks; put feed stock and its latest movements directly below, with one clear record action. On phones, keep each row intact and make its controls easy to tap.
+**FIRST VIEWPORT:** A 72px navy header with brand, menu, search, notifications, and profile sits above a 180px navy navigation rail. The work area opens with “Welcome back, Martin”, five record actions, six gradient KPIs, then a three-panel monthly performance / expense-category / herd-summary row. Below it are commercial animal costs, health reminders, assets, and three recent-record panels. Cards stack on mobile; every wide table scrolls horizontally.
 
-**FORM:** Build candidate 6, Feed stock card; assigned by `seed:64655df32cf6ffc3`. Signature interaction: a dated receipt/use movement updates the feed balance and its consumption trend. The top grounded alternative was Vet register; it was not selected.
+**FORM:** `seed: none (pinned)` — the user pinned the palette, dimensions, card order, labels, and data roles: “Header and sidebar: dark navy #06184A; active menu item: bright blue #0B5ED7” and the complete four-row dashboard specification in the request. The visual world and first-surface experience are already specified.
 
 **FINISH:** "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

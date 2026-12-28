@@ -2,200 +2,161 @@
 
 ---
 name: My Farm
-description: A practical, offline-first cattle-farm operations ledger
+description: A focused, offline-first beef-cattle investment and operations ledger
 colors:
-  forest-green: "#2E7D32"
-  forest-green-deep: "#1b5e20"
-  warm-brown: "#8D6E63"
-  maize: "#FBC02D"
-  soft-cream: "#FAF8F3"
-  paper: "#ffffff"
-  ink: "#2d2924"
-  muted: "#6d655d"
-  line: "#e8e1d7"
-  soft-earth: "#eee9df"
-  field-green: "#eaf1e6"
-  positive-surface: "#e4f2ea"
-  warning-surface: "#fff4dc"
-  danger-surface: "#ffeded"
-  table-head: "#f5faf6"
-  input-border: "#cfdcd3"
-  red: "#8b3028"
-  amber: "#785400"
+  navy: "#06184A"
+  active-blue: "#0B5ED7"
+  blue: "#1A73E8"
+  page: "#F3F5FB"
+  white: "#FFFFFF"
+  ink: "#0F1B4C"
+  muted: "#6B7390"
+  line: "#E6E9F2"
+  green: "#22B33A"
+  orange: "#FF9800"
+  purple: "#7B4DE8"
+  pink: "#EC1E79"
+  teal: "#10B5B0"
+  red: "#E5243B"
 typography:
-  display:
-    fontFamily: "Inter, Roboto, Nunito, Segoe UI, system-ui, -apple-system, Arial, sans-serif"
-    fontSize: "24px"
-    fontWeight: 700
-    lineHeight: 1.2
-  title:
-    fontFamily: "Inter, Roboto, Nunito, Segoe UI, system-ui, -apple-system, Arial, sans-serif"
+  family: "Inter, Poppins, sans-serif"
+  page-title:
     fontSize: "22px"
     fontWeight: 700
-    lineHeight: 1.15
-  body:
-    fontFamily: "Inter, Roboto, Nunito, Segoe UI, system-ui, -apple-system, Arial, sans-serif"
-    fontSize: "15px"
-    fontWeight: 400
-    lineHeight: 1.45
-  label:
-    fontFamily: "Inter, Roboto, Nunito, Segoe UI, system-ui, -apple-system, Arial, sans-serif"
-    fontSize: "13px"
+  card-title:
+    fontSize: "14px"
     fontWeight: 600
-    lineHeight: 1.45
+  body:
+    fontSize: "12px"
+    fontWeight: 400
+  kpi:
+    fontSize: "24px"
+    fontWeight: 700
 rounded:
-  button: "9px"
-  control: "10px"
-  panel: "12px"
-  dialog: "18px"
-  pill: "20px"
+  control: "8px"
+  card: "10px"
 spacing:
   xs: "6px"
-  sm: "10px"
-  md: "14px"
-  lg: "26px"
+  sm: "8px"
+  md: "12px"
+  card-padding: "16px"
 components:
-  button-primary:
-    backgroundColor: "{colors.forest-green}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.button}"
-    padding: "10px 14px"
-  button-secondary:
-    backgroundColor: "{colors.soft-earth}"
-    textColor: "{colors.forest-green-deep}"
-    rounded: "{rounded.button}"
-    padding: "10px 14px"
+  navigation:
+    backgroundColor: "{colors.navy}"
+    activeColor: "{colors.active-blue}"
   panel:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.panel}"
-    padding: "16px"
-  input:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "10px"
+    backgroundColor: "{colors.white}"
+    borderColor: "{colors.line}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card-padding}"
+  page:
+    backgroundColor: "{colors.page}"
+    padding: "{spacing.md}"
 ---
 
 ## Overview
 
-**Creative North Star: "The Working Farm Ledger"**
+**Creative North Star: "The Cattle Investment Ledger"**
 
-My Farm presents cattle-farm operations as a practical, trustworthy record for a manager in the field or at a desk. Herd and health information leads; tasks, feed movements, production, breeding, and finance remain easy to reach without making the dashboard feel decorative. Information density should earn its place by helping someone check a record or complete a real task.
+My Farm presents an honest financial view of a free-pasture beef cattle farm. The dashboard connects each animal's saved purchase, direct costs, shared-cost allocation, and expected or realized sale value. Record counts and KES totals come from the farm's records; empty data is stated plainly rather than replaced with samples.
 
-The visual language is grounded in forest green, warm brown, maize, and soft cream. It favors flat, bordered surfaces, line icons, readable labels, and direct actions over glossy effects, abstract AI imagery, or invented farm metrics.
+The interface is an operational tool for Martin, used at a desk and in the field. Its navy navigation keeps orientation stable, while a pale blue-gray work surface, compact white panels, and restrained chart colors make dense financial records easy to scan.
 
-The interface works offline and reports local/cloud sync state alongside the last-updated time. An optional dark theme keeps the same restrained hierarchy while shifting work surfaces and text for low-light use.
+**Key characteristics:**
+- Navy is reserved for the application frame; active navigation and primary actions use blue.
+- A consistent Inter type system emphasizes values without oversized decorative metrics.
+- Six colorful KPI cards quickly summarize current cattle and the selected year's farm position.
+- Compact data tables expose costs and profitability directly, with green and red status cues.
+- No milk, feed, pasture, task, or breeding-timeline workflows appear in the interface.
 
-**Key Characteristics:**
-- Forest green anchors navigation, primary actions, and active states.
-- Cream and quiet earth-toned surfaces keep operational records readable.
-- Panels organize related work without nested card decoration.
-- Maize and red identify real focus, warning, and overdue states.
-- Empty states invite a real record; the interface does not seed sample farm data.
-
-## Colors
-
-The palette pairs the requested forest green, warm brown, and maize with a soft cream work surface; white panels keep dense records clear.
+## Color
 
 ### Primary
-- **Forest Green** (#2E7D32): Sidebar, primary actions, selected navigation, and positive emphasis.
-- **Deep Forest Green** (#1b5e20): Supporting text and readable green states on pale surfaces.
+- **Navy** (#06184A): Header, sidebar, and primary text emphasis.
+- **Active Blue** (#0B5ED7): Selected navigation item.
+- **Blue** (#1A73E8): Primary actions, links, and selected controls.
 
-### Secondary
-- **Warm Brown** (#8D6E63): Feed-consumption bars and supporting agricultural detail.
-- **Maize** (#FBC02D): Keyboard focus, selected tree nodes, and accent emphasis; use darker text for legibility.
+### Data and Status
+- **Green** (#22B33A): Revenue, profit, and positive outcomes.
+- **Orange** (#FF9800): Costs and animal purchases.
+- **Purple** (#7B4DE8): Active cattle and key herd totals.
+- **Pink** (#EC1E79): Annual running expenses.
+- **Teal** (#10B5B0): Positive net farm result.
+- **Red** (#E5243B): Losses, overdue care, and negative outcomes.
 
-### Neutral
-- **Soft Cream** (#FAF8F3): Main page background.
-- **Paper** (#ffffff): Panels, tables, menus, dialogs, and inputs.
-- **Ink** (#2d2924): Primary copy and values.
-- **Muted** (#6d655d): Supporting copy, labels, and captions.
-- **Rule** (#e8e1d7): Borders, dividers, and chart guides.
-- **Soft Earth** (#eee9df) and **Field Green** (#eaf1e6): Secondary controls and quiet status surfaces.
-- **Red** (#8b3028) and **Amber** (#785400): Real danger, overdue, or warning states only.
+### Neutrals
+- **Page** (#F3F5FB): Main work surface.
+- **White** (#FFFFFF): Cards, tables, and form controls.
+- **Ink** (#0F1B4C): Main copy and values.
+- **Muted** (#6B7390): Supporting copy, labels, and captions.
+- **Line** (#E6E9F2): Card borders, table rules, and chart guides.
 
-### Named Rules
-
-**The Operational Color Rule.** Green identifies the farm and successful action; brown and maize support the work; red and amber are reserved for meaningful status.
-
-**The Record-First Rule.** A metric or trend appears only when it can be traced to saved farm records; empty states explain what record would make it useful.
+Status is never communicated by color alone: labels and signed amounts remain visible.
 
 ## Typography
 
-**Display / Body / Label Fonts:** Inter, Roboto, Nunito, then Segoe UI and system sans-serif fallbacks. The stack is familiar and human-readable, with firm weight changes and clear numerals for field records.
+Use the self-hosted Inter font with a sans-serif fallback.
 
-### Hierarchy
-- **Display** (24px, weight 700, 1.2 line-height): Short dashboard and prominent page messages.
-- **Title** (22px, weight 700, 1.15 line-height): Page headers and profile titles.
-- **Body** (15px, weight 400, 1.45 line-height): Forms, records, and supporting explanations.
-- **Label** (13px, weight 600, 1.45 line-height): Table headers, controls, captions, and status terms.
+- **Page titles:** 22px, weight 700.
+- **Card titles:** 14px, weight 600.
+- **Body and labels:** 12px, weight 400; use 600 for compact table headers.
+- **KPI values:** 24px, weight 700, tabular numerals for money and counts.
 
 ## Layout
 
-The desktop app uses a fixed 236px sidebar and a centered content area capped at 1280px, with 26px horizontal padding. At 900px the sidebar becomes a drawer; at 700px dense tables become labeled rows and report grids collapse; at 600px dashboard metrics use a two-column layout.
+The 72px navy header and 180px navy navigation rail frame the dashboard. The work area uses 12px page padding and a 12px grid gap. Cards have 16px internal padding and 10px corners.
 
-The dashboard puts herd and care reminders before tasks, stock, and recent feed use. Panels use a 14px working gap and 16px internal padding. Forms use responsive columns; action controls keep a 44px minimum height for phone use. Feed balances are derived from opening stock and recorded movements, while feed units remain separate in consumption charts.
+The first dashboard row contains six KPIs. Performance, expense categories, and herd composition share the next row; commercial animals, health reminders, and assets follow. Three recent-record panels close the page. On narrow screens, panels stack and wide tables retain their column structure inside horizontal scroll containers.
 
-## Elevation & Depth
-
-Ordinary panels are flat and separated by borders and surface tone. Shadows clarify only menus, toasts, and small selectable family-tree cards; the sticky header has no backdrop blur.
-
-**Shadow Vocabulary:**
-- `0 12px 30px #0f2a1c26`: User menu and toast overlays.
-- `0 2px 6px #0f2a1c10`: Selectable family-tree cards.
-- `0 1px 3px #0f2a1c0d`: Compact mobile record rows.
-
-**The Structural Depth Rule.** If a border or surface tint can group a record, do not add a shadow.
-
-## Shapes
-
-Primary buttons use a 9px radius; inputs use 10px; panels use 12px; dialogs use 18px; status pills use 20px. Thin full borders and soft tinted fills create grouping. Maize outlines indicate keyboard focus or a selected family-tree node; color is not the only status cue.
+The sidebar becomes an off-canvas drawer at the compact breakpoint. On desktop, its menu control collapses or restores the rail. Interactive controls retain visible keyboard focus and touch-sized mobile targets.
 
 ## Components
 
-### Navigation
+### Navigation and Header
 
-The sidebar is the app's signature orientation surface: forest-green, text-forward, and paired with consistent line icons. Its active item uses a pale overlay and border; on phones it becomes an off-canvas drawer with a scrim.
+The top bar contains a personalized “Welcome back, [user name]” greeting, menu toggle, record search, notifications, and the user's profile. The dark navy rail uses white icons and labels; the active destination is bright blue. Its farm introduction reads “My Farm” and “Plan • Manage • Grow.”
 
-### Buttons
+### Actions
 
-Primary actions use forest green with white text; secondary actions use soft earth with deep-green text; danger actions use a pale red fill. Buttons have clear action names, keyboard focus rings, and a 44px minimum height for field use.
+The dashboard's direct actions add an animal, record a birth, buy or sell cattle, record health, and add an expense. Primary actions are blue; secondary actions use white surfaces, navy text, and a full border. Controls name their action and retain keyboard focus styling.
 
-### Panels and Summary Cards
+### Cards and Tables
 
-Panels use white surfaces, a 1px rule, 12px corners, and 16px padding. Summary cards remain flat and readable rather than using gradients; figures come from stored records.
+Panels use a white surface, full 1px border, 10px radius, and 16px padding. KPI cards use the dashboard's six specified solid-to-tinted gradients with white type and record-derived sparkline trends. Tables use compact typography, clear column headings, and horizontal scrolling rather than truncating financial detail.
 
-### Inputs and Forms
+### Charts
 
-Inputs use white surfaces, a 1px `#cfdcd3` border, 10px corners, and 10px padding. Labels are programmatically associated with fields. Dialog forms focus their first field, contain keyboard focus, close on Escape, and restore focus to the opener.
+Farm performance compares monthly revenue and costs with a year selector. Expense categories show recorded animal purchases, labour, health, and other costs. Empty charts explain that records are needed; they do not invent amounts.
 
-### Chips and Status Pills
+## Financial Rules
 
-Tags and status pills use compact text and 20px corners. Green denotes active/positive status; maize and amber denote warning or due status; red denotes urgent or overdue status. Status remains textual as well as colored.
+- Animal total cost equals purchase price (zero for a farm-born animal), its own treatment costs, and equal shares of shared expenses among all animals present on each expense date. Animals start receiving shares on their birth or purchase date and stop after sale or death.
+- Profit for a sold animal equals sale price less total spend.
+- Farm profit/loss equals cattle sales less cattle purchases and running expenses.
+- Health costs are counted once; asset purchases are tracked separately and excluded from running expenses.
+- Currency displays as KES. Expected profit on unsold commercial cattle depends on a saved expected sale price.
 
-### Tables
+## Record sections
 
-Tables use pale headers, thin horizontal rules, 13px text, and horizontal overflow on wide screens. On phones, each row becomes a labeled card with its actions retained.
+- Commercial separates animals for sale, purchases, and sales; each view reports the animal's total spend and the appropriate expected or realized profit/loss.
+- Breeding separates newborns, records derived from saved births, and a selectable family tree showing parents, grandparents, and offspring. A birth is saved once as an animal record; it does not create a separate breeding event.
+- Total animal cost is visible in the Animals list, animal profile, and Commercial table.
 
-### Feed Stock Card
+## Responsive and Empty States
 
-The feed stock view is the signature operational surface: recorded opening stock plus received and used movements produce the balance; low stock is compared with a user-entered reorder level. Consumption is charted by feed type without combining unlike units. A feed unit is locked after movements exist.
+Cards stack on mobile, compact actions form a two-column grid, and each wide table scrolls sideways. Empty states identify the relevant record to add and preserve dashboard structure without showing placeholder totals as real data.
 
-## Do's and Don'ts
+## Do and Don't
 
-### Do:
-- **Do** use forest green (#2E7D32), warm brown (#8D6E63), maize (#FBC02D), and soft cream (#FAF8F3) for their established roles.
-- **Do** put herd and health checks ahead of secondary farm analytics.
-- **Do** keep farm records in compact tables or clearly labeled panels.
-- **Do** preserve KES currency context and cattle-specific terminology.
-- **Do** keep offline records on-device and make cloud-sync status visible.
-- **Do** preserve keyboard focus, labeled controls, and phone-sized actions.
+### Do
+- Keep every financial figure traceable to saved records.
+- Show KES amounts and signed profit/loss consistently.
+- Keep sales, expenses, and assets distinct in both navigation and calculations.
+- Preserve offline records, synchronization status, and backup/restore behavior.
+- Use text alongside color for health and financial states.
 
-### Don't:
-- **Don't** use glossy finance-app decoration, neon gradients, or abstract AI imagery.
-- **Don't** use emoji as interface icons; use the shared line-icon treatment.
-- **Don't** show invented herd counts, production values, or efficiency claims.
-- **Don't** combine feed quantities recorded in different units.
-- **Don't** use shadows alone to communicate grouping or status.
-- **Don't** replace familiar record-management patterns with purely ornamental interactions.
+### Don't
+- Add milk, feed, pasture, task, or breeding-timeline workflows.
+- Seed fake cattle, costs, charts, or activity.
+- Count a health expense twice or classify asset purchases as running expenses.
+- Hide table columns on phones; allow horizontal scrolling instead.

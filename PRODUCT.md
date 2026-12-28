@@ -16,13 +16,13 @@ The primary user is the farm manager/owner who uses My Farm to manage a cattle f
 
 ## Product Purpose
 
-My Farm keeps farm records in one place and makes it possible to record cattle and calves, purchases, sales, milk production, health treatments, breeding and family lineage, expenses, and reports.
+My Farm keeps records for a free-pasture beef and commercial cattle farm in one place: animals and calves, purchases and sales, health treatments, animal costs, farm assets, expenses, and profit/loss reports. Family relationships are recorded with each calf at birth, not as a breeding timeline.
 
 Its user interface should clearly show realistic performance analytics, including profit/loss margins, trends, variations, filters, and action-oriented summary cards.
 
 ## Positioning
 
-An approachable cattle-farm operations record that combines herd management, production and breeding history, health reminders, finance, and offline-first cloud-synced records without requiring users to maintain separate spreadsheets.
+An approachable cattle-farm ledger connecting herd records, animal costs, health, asset values, sales, and farm finances while supporting offline-first cloud sync.
 
 ## Operating Context
 
@@ -34,15 +34,20 @@ An approachable cattle-farm operations record that combines herd management, pro
 
 ## Capabilities and Constraints
 
-- Confirmed record areas: cattle and calves, milk, health and treatment, breeding and family trees, expenses, sales, and reports.
+- Confirmed record areas: cattle and calves, commercial purchases and sales, health and treatment, calf parentage, farm assets, expenses, per-animal costs, and profit/loss reports.
+- The farm uses free pasture; it does not need pasture records. Milk, feed, task, and breeding-event workflows are out of scope. Existing records in these categories must remain stored for compatibility and backup/export.
+- Breeding contains Newborns, birth-derived Breeding records, and a selectable Family tree. A saved birth creates one animal record with its parentage; no separate breeding event or timeline is written.
+- Farm asset records include name, purchase date, value, condition, and notes. Asset purchases are shown separately from running expenses.
+- Animal total cost is purchase price (zero for farm-born calves), its own treatment costs, and equal shares of dated shared expenses. All animals present on an expense date, including breeding animals and calves, share that cost equally. Animals receive shares only from their birth or purchase date and stop receiving them after sale or death; past costs remain unchanged. Health costs are counted once.
+- Commercial tracks animals for sale, purchases, sales, total spend per animal, and expected or realized profit/loss. Farm profit/loss is animal sales less animal purchases and running expenses; asset purchases are separate and never counted as running expenses.
 - Confirmed operational requirements: offline use, later cloud synchronization, backup/restore, CSV export, and individual record management.
 - Current implementation is a static PWA with Firebase configured for authentication and Firestore synchronization.
-- Future features are open to proposal, but should remain relevant to cattle-farm operations and preserve the existing record model and offline behavior.
+- New records should remain relevant to beef cattle operations and preserve the existing framework, saved data, and offline behavior.
 
 ## Brand Commitments
 
-- The application name is My Farm.
-- The incumbent interface uses a green, farm-oriented identity and the manager profile "Martin".
+- The application name remains My Farm; the header greeting uses “Welcome back, [user name]” from the saved profile.
+- The dashboard uses a navy and blue identity and the manager profile "Martin".
 - Confirmed binding voice: practical, direct, and user-friendly.
 
 ## Evidence on Hand
