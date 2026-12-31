@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="title desc">
+  <title id="title">Boran cattle beneath leafy trees</title>
+  <desc id="desc">Nine reddish-brown cattle stand facing forward in warm daylight, with dense green trees, glimpses of blue sky, and sandy ground.</desc>
+  <defs>
+    <symbol id="boran" viewBox="0 0 160 300">
+      <g stroke="#563322" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 135Q12 126 11 151l3 50-7 81q-1 10 8 10h14q9 0 8-11l4-77 9-51M93 151l9 54 4 77q0 10 9 10h14q9 0 8-11l-2-82 3-54" fill="currentColor" stroke-width="3"/>
+        <path d="M50 183l-3 25-2 73q0 10 9 10h13q9 0 8-11l1-82 5-23M102 179l11 25 8 77q1 10 10 9l12-2q8-1 6-12l-13-86-8-28" fill="currentColor" stroke-width="3"/>
+        <ellipse cx="76" cy="156" rx="54" ry="70" fill="currentColor" stroke-width="4"/>
+        <path d="M83 96Q83 67 99 58q18-10 28 5l8 40-3 42q-6 28-27 30-19-3-24-25z" fill="currentColor" stroke-width="4"/>
+        <path d="M77 91q-12-29 1-51 9-16 31-12 24 6 25 32l-2 28q-8-16-26-16-19 0-29 19z" fill="currentColor" stroke-width="4"/>
+        <path d="M84 55Q64 41 54 49q-8 7 0 17l22 18M125 54q19-16 29-8 7 7-1 17l-20 20" fill="currentColor" stroke-width="4"/>
+        <path d="M54 50q-1-12-7-17 13 0 17 10m61 7q3-12 9-16-13 1-17 11" fill="#d5b17d" stroke-width="3"/>
+        <path d="M84 140q18 5 38 0l1 20q-2 23-19 28-18-4-22-25z" fill="#d6b17e" stroke="#8a6040" stroke-width="2"/>
+        <path d="M86 134q8-7 20-6 13 1 19 9l-3 16q-8 11-18 10-13-1-19-11z" fill="#34251d" stroke="#493126" stroke-width="3"/>
+        <path d="M94 140q2-3 5 0m14 0q2-3 5 0" fill="none" stroke="#d7c6a9" stroke-width="2"/>
+        <ellipse cx="91" cy="106" rx="3.5" ry="4.5" fill="#241b16" stroke="none"/>
+        <ellipse cx="121" cy="106" rx="3.5" ry="4.5" fill="#241b16" stroke="none"/>
+        <path d="M92 96q5-4 10-1m14 0q5-3 10 1" fill="none" stroke="#563322" stroke-width="3"/>
+        <path d="M14 195q9 8 20 2m-5 75q8 6 14 0m65-65q8 8 18 2m13 62q7 6 14-1" fill="none" stroke="#d19162" stroke-width="3"/>
+        <path d="M43 112q-5 29 1 54m34-37q7 21 3 39" fill="none" stroke="#c58056" stroke-width="3" opacity=".8"/>
+        <path d="M23 130q-7 12-4 24m113-24q7 12 3 24" fill="none" stroke="#693b28" stroke-width="3"/>
+      </g>
+      <path d="M28 148q-7 3-9 10m114-10q6 3 8 10" fill="none" stroke="#4b2d21" stroke-width="3"/>
+    </symbol>
+    <symbol id="tree" viewBox="0 0 180 320">
+      <path d="M0 320q23-100 10-220h24q-2 120 18 220z" fill="#735238"/>
+      <path d="M18 185Q-28 144-8 98q-28-61 25-92Q70-22 95 22q59-7 67 45 39 33 12 81-3 49-58 58-43 34-98-21z" fill="#527447"/>
+      <path d="M-2 116Q8 71 42 68q9-46 55-32 31-16 49 15 38 14 27 52 21 35-18 56-23 42-69 19-43 21-70-17-31-13-18-45z" fill="#8d9f80" opacity=".9"/>
+      <path d="M12 73Q25 37 56 48q22-30 47-8 23-22 43 2 38-5 39 30 29 21 1 49-14 40-53 34-25 31-58 8-37 16-52-18-37-22-11-55z" fill="#718d65"/>
+      <g fill="#aeb9a3" opacity=".82">
+        <circle cx="13" cy="83" r="18"/><circle cx="47" cy="46" r="22"/><circle cx="90" cy="53" r="20"/><circle cx="130" cy="79" r="23"/><circle cx="93" cy="125" r="25"/><circle cx="44" cy="124" r="18"/>
+      </g>
+      <g fill="#647e58">
+        <circle cx="-2" cy="123" r="18"/><circle cx="33" cy="83" r="18"/><circle cx="71" cy="96" r="21"/><circle cx="113" cy="42" r="17"/><circle cx="152" cy="112" r="23"/><circle cx="64" cy="151" r="17"/>
+      </g>
+      <g fill="#bac3b4" opacity=".72">
+        <circle cx="22" cy="105" r="8"/><circle cx="57" cy="59" r="9"/><circle cx="106" cy="78" r="10"/><circle cx="132" cy="130" r="8"/><circle cx="82" cy="143" r="7"/>
+      </g>
+    </symbol>
+  </defs>
+  <rect width="1440" height="960" fill="#afd1df"/>
+  <path d="M0 0h1440v264q-112 35-221 7-131-33-253 9-137 47-278 7-152-44-287-3Q191 317 0 278z" fill="#c8dce2"/>
+  <circle cx="1240" cy="116" r="49" fill="#f7d88e" opacity=".85"/>
+  <path d="M0 281q110-41 209-3m205-78q107-54 207-10m407 4q111-41 223 4m68 92q55-22 121-8" fill="none" stroke="#e3ece5" stroke-width="30" opacity=".65"/>
+  <g opacity=".98">
+    <use href="#tree" x="-38" y="102" width="310" height="498"/>
+    <use href="#tree" x="188" y="48" width="340" height="548"/>
+    <use href="#tree" x="455" y="90" width="306" height="494"/>
+    <use href="#tree" x="694" y="20" width="376" height="606"/>
+    <use href="#tree" x="986" y="74" width="332" height="535"/>
+    <use href="#tree" x="1220" y="100" width="300" height="483"/>
+  </g>
+  <g opacity=".55" fill="#b9c5b4">
+    <circle cx="75" cy="307" r="68"/><circle cx="167" cy="246" r="58"/><circle cx="343" cy="330" r="62"/><circle cx="506" cy="249" r="70"/><circle cx="659" cy="329" r="68"/><circle cx="845" cy="236" r="64"/><circle cx="1000" cy="310" r="73"/><circle cx="1164" cy="254" r="58"/><circle cx="1348" cy="320" r="75"/>
+  </g>
+  <path d="M0 728q168-26 338 5 152 28 315-2 175-34 351 0 219 41 436-2v231H0z" fill="#c9a979"/>
+  <path d="M0 809q234-31 480 3 211 30 431-7 246-40 529 6v149H0z" fill="#d9bd8e"/>
+  <path d="M0 841q188-22 347 3m142 39q175-31 343-3m153-52q217-25 455 10" fill="none" stroke="#b38c5d" stroke-width="4" opacity=".55"/>
+  <g opacity=".9">
+    <use href="#boran" x="92" y="493" width="126" height="236" style="color:#995a3a"/>
+    <use href="#boran" x="354" y="477" width="137" height="257" style="color:#875036"/>
+    <use href="#boran" x="635" y="488" width="129" height="242" style="color:#a76643"/>
+    <use href="#boran" x="920" y="470" width="141" height="264" style="color:#925337"/>
+  </g>
+  <g>
+    <use href="#boran" x="-28" y="486" width="178" height="334" style="color:#a65e3b"/>
+    <use href="#boran" x="254" y="505" width="166" height="311" style="color:#8f4e32"/>
+    <use href="#boran" x="526" y="483" width="181" height="340" style="color:#a76542"/>
+    <use href="#boran" x="824" y="500" width="169" height="317" style="color:#965334"/>
+    <use href="#boran" x="1114" y="479" width="180" height="338" style="color:#a05a38"/>
+  </g>
+  <g fill="#68402a" opacity=".95">
+    <path d="M54 551q10-20 20-2l-5 13z"/><path d="M632 548q11-20 21-2l-5 13z"/><path d="M1215 543q10-18 19-2l-5 12z"/>
+  </g>
+  <g fill="#d3b17f" opacity=".8">
+    <ellipse cx="62" cy="789" rx="86" ry="12"/><ellipse cx="335" cy="792" rx="79" ry="11"/><ellipse cx="621" cy="795" rx="86" ry="12"/><ellipse cx="911" cy="790" rx="80" ry="11"/><ellipse cx="1203" cy="793" rx="86" ry="12"/>
+  </g>
+</svg>
